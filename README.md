@@ -91,6 +91,8 @@ The one-sided as-of audit in the paper's Appendix B used the probe's `ASOF_BLOCK
 
 See [results/README.md](results/README.md) for the frozen analysis outputs behind the paper's numbers.
 
+The confirmatory hypotheses of the paper's Appendix C are made precise in [ADDENDUM_v2.md](ADDENDUM_v2.md), committed before the corresponding results were analysed.
+
 ## Repository layout
 
 ```
