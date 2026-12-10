@@ -1,4 +1,4 @@
-"""Appendix table of the paper: the gap S-G at cut-offs q = 0.6, 0.7, 0.8, from the frozen gt_analyze3 outputs.
+"""Appendix table of Paper 1: the gap S-G at cut-offs q = 0.6, 0.7, 0.8, from the frozen gt_analyze3 outputs.
 
 usage: python -I gen_cutoff.py <out .tex> <gt_an3 q60 text> <gt_an3 q70 text> <gt_an3 q80 text>
 Writes <out>.tex (table tab:cutoff) and <out>_numbers.tex (macros cutLo, cutHi, cutNeg, cutAll).
@@ -35,8 +35,8 @@ for ds in DS:
         pr = d.get("ours", {}).get("std-gt")
         sq = [d[m]["std-gt"][0] for m in SEQ if "std-gt" in d.get(m, {})]
         allg += ([pr[0]] if pr else []) + sq
-        pc.append(f"{pr[0]:+.2f} [{pr[1]:+.2f}, {pr[2]:+.2f}]" if pr else "--")
-        sc.append(f"{min(sq):+.2f} to {max(sq):+.2f} ({len(sq)})" if sq else "--")
+        pc.append(f"{pr[0]:+.2f} [{pr[1]:+.2f}, {pr[2]:+.2f}]".replace("-", "$-$") if pr else "--")
+        sc.append((f"{min(sq):+.2f} to {max(sq):+.2f}".replace("-", "$-$") + f" ({len(sq)})") if sq else "--")
     rows.append(f"{DSN[ds]} & Probe & " + " & ".join(pc) + r" \\")
     rows.append(r" & Sequence models & " + " & ".join(sc) + r" \\ \addlinespace")
 

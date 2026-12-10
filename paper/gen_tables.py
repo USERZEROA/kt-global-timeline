@@ -1,4 +1,4 @@
-"""Build the LaTeX tables of the paper from the frozen analysis outputs (no numbers are typed by hand).
+"""Build the LaTeX tables of Paper 1 from the frozen analysis outputs (no numbers are typed by hand).
 
 usage: python -I gen_tables.py <gt_an3 text> <p1_rank_horizon json> <out .tex>
 """
@@ -79,7 +79,9 @@ out.append(r"\bottomrule\end{tabular}\end{table}")
 
 # ---- Table 5: rankings -------------------------------------------------------------------------------------------
 out.append(r"\begin{table}[t]\centering\small")
-out.append(r"\caption{Agreement of model rankings between S and G: Kendall $\tau$ with a learner-bootstrap interval, and the number of model pairs whose order flips (8 models on the five main benchmarks; 4 models on the three added benchmarks).}\label{tab:rank}")
+_xn = sorted({len(rk[d]["ranking"]["gt"]["models"]) for d in ("assist2012", "bridge2algebra2006", "xes3g5m") if rk.get(d, {}).get("ranking", {}).get("gt")})
+RKCAP = "8 models on the five main benchmarks; " + (f"{_xn[0]} models" if len(_xn) == 1 else "/".join(map(str, _xn)) + " models") + " on the three added benchmarks"
+out.append(r"\caption{Agreement of model rankings between S and G: Kendall $\tau$ with a learner-bootstrap interval, and the number of model pairs whose order flips (" + RKCAP + r").}\label{tab:rank}")
 out.append(r"\begin{tabular}{lrlr}\toprule Dataset & Models & Kendall $\tau$ [95\% CI] & Flipped pairs \\ \midrule")
 for ds in DS + ["assist2012", "bridge2algebra2006", "xes3g5m"]:
     g = rk.get(ds, {}).get("ranking", {}).get("gt")
@@ -178,6 +180,8 @@ for k, v in co.items():
     if k.startswith("continuing"): mac["contLearnASnine"] = f"{v['gap']:.2f}"
 pr = rk.get("nips_task34", {}).get("ranking", {}).get("gt", {}).get("pairs", {}).get("bestlrplus|qdkt")
 if pr: mac["blrQdktStd"] = f"{-pr['d_std']:.2f}"; mac["blrQdktGt"] = f"{pr['d_X']:.2f}"
+_xm = sorted({len(rk[d]["ranking"]["gt"]["models"]) for d in ("assist2012", "bridge2algebra2006", "xes3g5m") if rk.get(d, {}).get("ranking", {}).get("gt")})
+mac["nModExtra"] = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}.get(_xm[0], str(_xm[0])) if len(_xm) == 1 else "four to seven"
 xt = [rk[d]["ranking"]["gt"]["kendall_tau"] for d in ("assist2012", "bridge2algebra2006", "xes3g5m") if rk.get(d, {}).get("ranking", {}).get("gt")]
 if xt: mac["tauExtraLo"] = f"{min(xt):.2f}"; mac["tauExtraHi"] = f"{max(xt):.2f}"
 hz = rk.get("xes3g5m", {}).get("horizon", {})
