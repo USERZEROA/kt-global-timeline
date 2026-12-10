@@ -32,6 +32,8 @@ R = kit / "ours_results"
 DS = ["assist2017", "algebra2005", "assist2009", "nips_task34", "ednet", "assist2012", "bridge2algebra2006", "xes3g5m"]
 CROSS = {"ours": "s_full", "pop_only": "pop_only", "marginal": "marginal"}
 SEQ = ["akt", "simplekt", "sparsekt", "qdkt"]
+SEQ += [m for m in os.environ.get("EXTRA_MODELS", "").split(",") if m]   # addendum v2.1: models added under change 1
+SEEDS = ("",) if os.environ.get("GT_SEEDS") == "0" else ("", "_s1", "_s2")   # addendum v2.1: GT_SEEDS=0 keeps seed 0 only
 ARMS = {"std": [""], "gt": [f"_gt{q}"], "r": [f"_r{q}", f"_r{q}b", f"_r{q}c"], "p": [f"_p{q}"], "pg": [f"_pg{q}"], "pgu": [f"_pg{q}u"], "v": [f"_v{q}f{{f}}"]}   # pgu: pure-global arm with one fold per learner (splits/make_pg_learner_folds.py); "pg" (an
 # earlier pure-global variant with folds per row) is not built by the released scripts, so its contrasts find no files
 CONTRASTS = [("std", "gt"), ("std", "r"), ("r", "gt"), ("std", "p"), ("p", "gt"), ("std", "pg"), ("pg", "gt"), ("std", "pgu"), ("pgu", "gt"), ("std", "v"), ("v", "gt")]
@@ -52,7 +54,7 @@ def files(ds, model, arm, f):
     out = []
     for suf in ARMS[arm]:
         suf = suf.format(f=f)
-        for st in ("", "_s1", "_s2"):
+        for st in SEEDS:
             if model in CROSS:
                 if st:
                     continue

@@ -38,6 +38,8 @@ R = kit / "ours_results"
 DS = ["assist2017", "algebra2005", "assist2009", "nips_task34", "ednet", "assist2012", "bridge2algebra2006", "xes3g5m"]
 CROSS = {"ours": "s_full", "pop_only": "pop_only", "marginal": "marginal", "bestlrplus": "bestlrplus"}
 SEQ = ["akt", "simplekt", "sparsekt", "qdkt"]
+SEQ += [m for m in os.environ.get("EXTRA_MODELS", "").split(",") if m]   # addendum v2.1: models added under change 1
+SEEDS = ("",) if os.environ.get("GT_SEEDS") == "0" else ("", "_s1", "_s2")   # addendum v2.1: GT_SEEDS=0 keeps seed 0 only
 ARMS = {"std": [""], "gt": [f"_gt{q}"], "r": [f"_r{q}", f"_r{q}b", f"_r{q}c"], "p": [f"_p{q}"], "pg": [f"_pg{q}u"], "v": [f"_v{q}f{{f}}"]}
 DAY = 86400000.0
 
@@ -54,7 +56,7 @@ def files(ds, model, arm, f):
     out = []
     for suf in ARMS[arm]:
         suf = suf.format(f=f)
-        for st in ("", "_s1", "_s2"):
+        for st in SEEDS:
             if model in CROSS:
                 if st:
                     continue
@@ -157,6 +159,11 @@ for ds in DS:
                         load(p_, f, m)
         except Exception as e:                  # noqa
             print(f"  skip {m}: {str(e)[:120]}"); models.remove(m)
+    REQ = [m for m in os.environ.get("RANK_REQUIRE", "").split(",") if m]   # addendum v2.1, change 2: stop, do not drop
+    REQ_ARMS = os.environ.get("RANK_REQUIRE_ARMS", "std,gt,pg").split(",")
+    miss = [(m, a, f) for m in REQ for a in REQ_ARMS for f in range(5) if m not in models or not avail[m][a][f]]
+    if miss:
+        raise SystemExit(f"{ds}: required models lack files (model, arm, fold): {miss[:30]}")
     res = {"T": T, "time_column": col, "ranking": {}, "horizon": {}, "deciles": {}, "cohort": {}}
     print(f"\n=== {ds} (q={q}%, T={T:.0f}, {col}); post-T test events")
 

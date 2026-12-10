@@ -26,10 +26,12 @@ The copies in `analysis/` differ from those versions only in comments and docstr
 
 | Script | SHA-256 |
 |---|---|
-| `analysis/gt_analyze3.py` | `b173ddad637712019cdb7f87fc45aee7121c86e2994fc581d89f6fcda58f3811` |
-| `analysis/p1_rank_horizon.py` | `756e995cd9a167484f1839c9afe5df2a2eada26b3490acbeb12cc42de0defb53` |
+| `analysis/gt_analyze3.py` | `fc6d70dd3132297f47ae1bbab619c6f2fc58485f79b89e85862c3b55c1bd8e04` |
+| `analysis/p1_rank_horizon.py` | `433d4e59afb68eaa6e15ddbf02cd745ff9c7e53a0edd78da5021ff3965c30c42` |
 | `analysis/school_summary.py` | `380428515c1690ca69087dbf113018e1dbfca1c3559f0e0c861a03cd1a0b8396` |
 | `analysis/kt_eval_common.py` | `6d8b841d80365c790dfb1207b33441f7a766ce7e679185c1c44cab6c5a2db00d` |
+
+These hashes are for the copies after the changes listed in [ADDENDUM_v2_1.md](../ADDENDUM_v2_1.md); with none of its environment variables set, they run the same code paths as the hashes registered in Appendix C.
 
 Prediction files and data are not part of the repository.
 
