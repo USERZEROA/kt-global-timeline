@@ -1,6 +1,6 @@
 # Addendum v2 to the confirmatory hypotheses (Appendix C of the arXiv version)
 
-Written on 2026-12-10, 14:45 US Eastern time, and committed to this repository before any of the results listed below was analysed. It makes the six hypotheses of Appendix C (H1–H6) precise where the paper left a choice open. It does not change any hypothesis.
+Written on 2026-12-10 and first committed at 14:41 US Eastern time (commit 1619e7e), to this repository before any of the results listed below was analysed. It makes the six hypotheses of Appendix C (H1–H6) precise where the paper left a choice open. It does not change any hypothesis.
 
 ## Results not analysed at the time of this commit
 
