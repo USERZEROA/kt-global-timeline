@@ -1,4 +1,4 @@
-"""Build the LaTeX tables of Paper 1 from the frozen analysis outputs (no numbers are typed by hand).
+"""Build the LaTeX tables of the paper from the frozen analysis outputs (no numbers are typed by hand).
 
 usage: python -I gen_tables.py <gt_an3 text> <p1_rank_horizon json> <out .tex>
 """

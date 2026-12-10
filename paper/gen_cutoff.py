@@ -1,4 +1,4 @@
-"""Appendix table of Paper 1: the gap S-G at cut-offs q = 0.6, 0.7, 0.8, from the frozen gt_analyze3 outputs.
+"""Appendix table of the paper: the gap S-G at cut-offs q = 0.6, 0.7, 0.8, from the frozen gt_analyze3 outputs.
 
 usage: python -I gen_cutoff.py <out .tex> <gt_an3 q60 text> <gt_an3 q70 text> <gt_an3 q80 text>
 Writes <out>.tex (table tab:cutoff) and <out>_numbers.tex (macros cutLo, cutHi, cutNeg, cutAll).
