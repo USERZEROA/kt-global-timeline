@@ -121,6 +121,8 @@ if sch:
         out.append(r"\addlinespace")
     out.append(r"\bottomrule\end{tabular}\end{table}")
 
+_neg = re.compile(r"(?<=[\s\[(])-(?=\d)")   # proper minus signs in table cells (captions untouched)
+out = [l if "caption{" in l else _neg.sub("$-$", l) for l in out]
 open(out_path, "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("datasets parsed:", {k: sorted(v) for k, v in an.items() if k in DS})
 print("pre_T keys example:", list(rk.get("assist2017", {}).get("pre_T_control", {}).get("ours", {}).keys())[:6])

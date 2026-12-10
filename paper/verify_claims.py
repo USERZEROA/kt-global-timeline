@@ -75,6 +75,10 @@ oth = {m: v for m, v in r9["auc_gt"].items() if m not in ("ours", "bestlrplus")}
 chk("AS2009 G: probe and Best-LR+ tied (<0.1, flip prob 0.3-0.7) and both above the rest", abs(pp["d_X"]) < 0.1 and 0.3 <= pp["flip_prob_boot"] <= 0.7 and min(r9["auc_gt"]["ours"], r9["auc_gt"]["bestlrplus"]) > max(oth.values()), str(pp))
 for ds in ("assist2017", "nips_task34", "ednet", "algebra2005"):
     rr = rk[ds]["ranking"]["gt"]; chk(f"rank {ds}: probe strictly first under S and G", all(rr[a]["ours"] == max(rr[a].values()) for a in ("auc_std", "auc_gt")), "")
+a9 = an["assist2009"]; w = [m for m in MOD if "r-gt" in a9.get(m, {}) and a9[m]["r-gt"][0] > a9[m]["std-r"][0]]
+chk("AS2009: later-time part dominates for every model except qDKT", sorted(w) == sorted(m for m in MOD if m != "qdkt"), str(w))
+ef = [k for k, v in rk["ednet"]["ranking"]["gt"]["pairs"].items() if v["flip_point"]]
+chk("EdNet: the only flipped pair is between probe ablations (pop_only, marginal)", ef == ["pop_only|marginal"] or ef == ["marginal|pop_only"], str(ef))
 chk("ranking: 8 models on the five main benchmarks", all(len(rk[ds]["ranking"]["gt"]["models"]) == 8 for ds in DS), str({ds: len(rk[ds]["ranking"]["gt"]["models"]) for ds in DS}))
 nm = [(k, m, v["grp_minus_rnd"]) for k, s in sch.items() for m, v in s["models"].items()]
 chk("school: grp < rnd in every model-split pair", all(x < 0 for _, _, x in nm), str([t for t in nm if t[2] >= 0]))
