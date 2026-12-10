@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.numba_cache/
+work/
+pykt-toolkit/
+ours_data/
+ours_results/
+raw/
+paper_tables/
+*.npy
+*.pkl
+*.csv
+*.gz

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Random Splits Overstate Knowledge Tracing"
+authors:
+  - family-names: Yu
+    given-names: Haiwei
+license: MIT
+preferred-citation:
+  type: article
+  title: "Random Splits Overstate Knowledge Tracing"
+  authors:
+    - family-names: Yu
+      given-names: Haiwei
+  year: 2026
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:XXXX.XXXXX"
