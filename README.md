@@ -1,6 +1,6 @@
 # Random Splits Overstate Knowledge Tracing
 
-Code for the paper *Random Splits Overstate Knowledge Tracing* (arXiv link to be added). It regenerates every split from the public data, trains the compared models and reproduces every table.
+Code for the paper *Random Splits Overstate Knowledge Tracing* ([arXiv:2612.17303](https://arxiv.org/abs/2612.17303)). It regenerates every split from the public data, trains the compared models and reproduces every table.
 
 The standard knowledge-tracing protocol assigns whole learners at random to training and test. A model is then trained on other learners' interactions that happen later than the ones it is tested on. We fix a cut-off time T and score each model twice on the same test interactions after T:
 
@@ -116,8 +116,9 @@ results/      frozen analysis outputs
   title         = {Random Splits Overstate Knowledge Tracing},
   author        = {Haiwei Yu},
   year          = {2026},
-  eprint        = {XXXX.XXXXX},
-  archivePrefix = {arXiv}
+  eprint        = {2612.17303},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
 }
 ```
 

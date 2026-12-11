@@ -15,4 +15,6 @@ preferred-citation:
   journal: "arXiv preprint"
   identifiers:
     - type: other
-      value: "arXiv:XXXX.XXXXX"
+      value: "arXiv:2612.17303"
+    - type: url
+      value: "https://arxiv.org/abs/2612.17303"
