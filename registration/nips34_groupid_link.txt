@@ -1,0 +1,16 @@
+raw answers 1382727; without answer metadata 0; without GroupId 0
+released test positions 272802; scored post-T at q=0.7: 81077; test learners 983
+convention UTC: share of released test positions with a raw match 0.000000
+convention America/New_York: share of released test positions with a raw match 0.999971
+convention Europe/London: share of released test positions with a raw match 0.000000
+timestamps of the released file reproduce DateAnswered read as America/New_York local time
+all released test positions: 272802; uniquely linked with a GroupId 272794 (99.9971%); ambiguous 0 (of which with one GroupId: 0); unlinked 8
+scored post-T positions, q=0.7: 81077; uniquely linked with a GroupId 81077 (100.0000%); ambiguous 0 (of which with one GroupId: 0); unlinked 0
+scored post-T before 2020-03-20: 55817; uniquely linked with a GroupId 55817 (100.0000%); ambiguous 0 (of which with one GroupId: 0); unlinked 0
+scored post-T from 2020-03-20: 25260; uniquely linked with a GroupId 25260 (100.0000%); ambiguous 0 (of which with one GroupId: 0); unlinked 0
+test learners with linked positions 983; in more than one group 419
+scored post-T positions whose own group differs from the learner's modal group: 8876 (10.9476%)
+groups with scored post-T positions (all): modal 221, own 225; learners 705
+groups with scored post-T positions (before 2020-03-20): modal 200, own 201; learners 647
+groups with scored post-T positions (from 2020-03-20): modal 153, own 153; learners 358
+test learners per modal group (post-T scored): median 3, min 1, max 12

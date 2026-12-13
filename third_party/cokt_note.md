@@ -1,0 +1,3 @@
+# Note on the CoKT re-implementation
+
+`models/kt17_cokt.py` is an independent re-implementation of CoKT (Long et al., "Improving Knowledge Tracing with Collaborative Information", WSDM 2022), written for this study. The official repository, github.com/githubg0/CoKT, states no license, so none of its code is reused here. A line comparison on 2026-12-13 against its `models.py`, `modules.py`, `train.py`, `utils.py`, `dataset.py` and `main.py` found no shared line of 40 or more characters. In the docstring of `kt17_cokt.py`, the label "P1-21" refers to the author's internal task list, and `kt17_more.py` is an unpublished helper script.

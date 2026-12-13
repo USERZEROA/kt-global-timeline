@@ -1,0 +1,107 @@
+model	benchmark	specified_R_draws	n_draws	design_record_draws	S	G	R	flags
+probe	assist2017	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	algebra2005	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	assist2009	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	nips_task34	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	ednet	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	assist2012	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	bridge2algebra2006	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	xes3g5m	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+probe	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+probe	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+akt	assist2017	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	algebra2005	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	assist2009	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	nips_task34	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	ednet	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	assist2012	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	bridge2algebra2006	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	xes3g5m	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+akt	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+akt	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+simplekt	assist2017	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	algebra2005	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	assist2009	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	nips_task34	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	ednet	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	assist2012	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	bridge2algebra2006	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	xes3g5m	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+simplekt	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+simplekt	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sparsekt	assist2017	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	algebra2005	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	assist2009	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	nips_task34	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	ednet	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	assist2012	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	bridge2algebra2006	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	xes3g5m	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+sparsekt	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sparsekt	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdkt	assist2017	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	algebra2005	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	assist2009	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	nips_task34	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	ednet	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	assist2012	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	bridge2algebra2006	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	xes3g5m	r70,r70b,r70c	3	r70,r70b,r70c	5/5 completed records	5/5 completed records	r70: 5/5 completed records; r70b: 5/5 completed records; r70c: 5/5 completed records	none
+qdkt	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdkt	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	assist2017	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	algebra2005	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	assist2009	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	nips_task34	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	ednet	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	assist2012	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	bridge2algebra2006	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	xes3g5m	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dkt	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	assist2017	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	algebra2005	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	assist2009	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	nips_task34	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	ednet	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	assist2012	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	bridge2algebra2006	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	xes3g5m	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+sakt	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	assist2017	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	algebra2005	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	assist2009	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	nips_task34	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	ednet	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	assist2012	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	bridge2algebra2006	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	xes3g5m	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+dtransformer	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	assist2017	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	algebra2005	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	assist2009	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	nips_task34	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	ednet	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	assist2012	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	bridge2algebra2006	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	xes3g5m	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	junyi2015	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+qdktb	slepemapy	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	assist2017	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	algebra2005	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	assist2009	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	nips_task34	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	ednet	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	assist2012	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	bridge2algebra2006	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+cokt	xes3g5m	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	assist2017	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	algebra2005	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	assist2009	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	nips_task34	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	ednet	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	assist2012	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	bridge2algebra2006	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none
+bestlrplus	xes3g5m	r70	1	r70	5/5 completed records	5/5 completed records	r70: 5/5 completed records	none

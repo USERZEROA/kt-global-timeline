@@ -1,10 +1,11 @@
 """Invariants and leak assertions for every protocol arm's data, checked from the files.
 
-Written independently of the builders (make_gt.py, make_sub.py, make_variants.py, make_school.py): every expected
-quantity is recomputed here from the source files and compared with what the arm directory holds.
+Written independently of the builders (make_gt.py, make_sub.py, make_variants.py, make_school.py,
+make_extra_arms.py): every expected quantity is recomputed here from the source files and compared with what the arm
+directory holds.
 
-Arms (pykt-toolkit/data/<ds>_<arm>): gt<q>, r<q>[b|c], p70, pg70u, v70f<k>, sch*_grp / sch*_rnd; plus the standard arm
-(pykt-toolkit/data/<ds>).
+Arms (pykt-toolkit/data/<ds>_<arm>): gt<q>, r<q>[b|c], p70, pg70u, v70f<k>, sch*_grp / sch*_rnd, lp70 (length
+permutation) and gt70rf (gt70 with folds re-drawn per learner); plus the standard arm (pykt-toolkit/data/<ds>).
 
 Checks (each arm gets PASS / FAIL / NA per check, with the numbers behind it):
   test_identical   test_sequences file byte-identical (md5) to the source's; for an as-of source (AS2009, extra column
@@ -28,6 +29,11 @@ Checks (each arm gets PASS / FAIL / NA per check, with the numbers behind it):
   pg_test_pre_T    pg: rows of test uids are pre-T prefixes of their test-file rows; their training uids part equals gt.
   school_disjoint  sch_grp: no training learner's school is a held-out school; evaluated test learners are all from
                    held-out schools.
+  lp_prefix        lp: every learner's rows are the leading part of their own source rows, in order and with the source
+                   fold: whole rows, then at most one row cut to a prefix of >= 3 positions, nothing after it (the kept
+                   length itself is random, so it is not recomputed); positions are reported next to the gt70 arm's.
+  refold_rows_equal_gt70  gt70rf: the rows equal the gt70 arm's rows on every column except fold (as a multiset);
+                   fold_per_uid then checks that the new folds are per learner.
   keys_aligned     the scored key set (test positions with time >= T70) is identical across all arms of a dataset (follows
                    from test_identical); its size is reported.
 
@@ -202,7 +208,7 @@ def max_row_pos(df):
 def check_dataset(b):
     out = {"dataset": b, "arms": {}}
     std = DATA / b
-    arm_name = re.compile(r"^(gt\d\d|r\d\d[bc]?|p70|pg70u|v70f\d|sch\w+_(grp|rnd))$")   # the arms built by scripts/01
+    arm_name = re.compile(r"^(gt\d\d|gt70rf|lp70|r\d\d[bc]?|p70|pg70u|v70f\d|sch\w+_(grp|rnd))$")   # every arm the analyses read
     arms = sorted(p.name for p in DATA.iterdir() if p.is_dir() and p.name.startswith(b + "_") and
                   arm_name.match(p.name[len(b) + 1:]))
     if not arms:
@@ -264,7 +270,36 @@ def check_dataset(b):
             r["fold_per_uid"] = res(multi == 0, train_uids_multi_fold=multi - multi_test, test_uids_multi_fold=multi_test)
         else:
             r["fold_per_uid"] = res(multi == 0, uids_multi_fold=multi)
-        if kind.startswith("gt"):
+        if kind == "gt70rf":                         # the gt70 rows, folds re-drawn per learner
+            g = read(DATA / f"{b}_gt70" / TV)
+            nf = [c for c in df.columns if c != "fold"]
+            r["refold_rows_equal_gt70"] = res(row_keys(df[nf]) == row_keys(g[nf]), rows=len(df), gt70_rows=len(g),
+                                              rows_changed_fold=int((df["fold"].astype(int).to_numpy() != g["fold"].astype(int).to_numpy()).sum())
+                                              if len(df) == len(g) and (df["uid"].to_numpy() == g["uid"].to_numpy()).all() else None)
+        elif kind == "lp70":                         # each learner keeps a leading part of their own sequence (all calendar time)
+            arm_rows = defaultdict(list)
+            for _, row in df.iterrows():
+                arm_rows[row["uid"]].append((str(row["fold"]), toks(row, src.cols)))
+            bad = 0
+            for u, got in arm_rows.items():
+                idx = src.by_uid.get(u, [])
+                kept = sum(nvalid_q(a_["questions"]) for _, a_ in got)
+                ok = False
+                for extra in (0, 1, 2):              # a last row piece shorter than 3 positions is dropped by the builder
+                    done, expect = 0, []
+                    for i in idx:
+                        n = nvalid_q(src.t(i)["questions"]); L = max(0, min(n, kept + extra - done)); done += n
+                        if L >= 3:
+                            expect.append((i, L))
+                    if len(expect) == len(got) and all(fo == str(src.tv.at[i, "fold"]) and is_prefix(a_, src.t(i), L, src.cols)
+                                                       for (fo, a_), (i, L) in zip(got, expect)):
+                        ok = True
+                        break
+                bad += (not ok)
+            gp = json.load(open(DATA / f"{b}_gt70" / "gt_info.json"))["positions_after"]
+            r["lp_prefix"] = res(bad == 0, learners=len(arm_rows), learners_mismatch=bad, rows=len(df), positions=npos(df),
+                                 gt70_positions=gp, ratio_to_gt70=round(npos(df) / gp, 4))
+        elif kind.startswith("gt"):
             q = int(kind[2:]) / 100; T = info["T"]
             r["T_recomputed"] = res(T == Tq[q], recorded=T, recomputed=Tq[q])
             n, worst = times_ok(df, src.tc, T)

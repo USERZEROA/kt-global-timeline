@@ -1,0 +1,18 @@
+ASSISTments 2009 (9 models): AKT 0.7853, DKT+ 0.7547, DKT 0.7541, KQN 0.7477, DKVMN 0.7473, ATKT 0.7470, GKT 0.7424, SAKT 0.7246, SAINT 0.6958
+   adjacent differences (points): AKT-DKT+ 3.06, DKT+-DKT 0.06, DKT-KQN 0.64, KQN-DKVMN 0.04, DKVMN-ATKT 0.03, ATKT-GKT 0.46, GKT-SAKT 1.78, SAKT-SAINT 2.88
+   median on this benchmark: 0.550
+Algebra 2005 (10 models): AKT 0.8306, DKT+ 0.8156, DKT 0.8149, DKT-F 0.8147, GKT 0.8110, DKVMN 0.8054, KQN 0.8027, ATKT 0.7995, SAKT 0.7880, SAINT 0.7775
+   adjacent differences (points): AKT-DKT+ 1.50, DKT+-DKT 0.07, DKT-DKT-F 0.02, DKT-F-GKT 0.37, GKT-DKVMN 0.56, DKVMN-KQN 0.27, KQN-ATKT 0.32, ATKT-SAKT 1.15, SAKT-SAINT 1.05
+   median on this benchmark: 0.370
+Bridge to Algebra 2006 (10 models): AKT 0.8208, GKT 0.8046, DKT+ 0.8020, DKT 0.8015, DKT-F 0.7985, DKVMN 0.7983, KQN 0.7936, ATKT 0.7889, SAINT 0.7781, SAKT 0.7740
+   adjacent differences (points): AKT-GKT 1.62, GKT-DKT+ 0.26, DKT+-DKT 0.05, DKT-DKT-F 0.30, DKT-F-DKVMN 0.02, DKVMN-KQN 0.47, KQN-ATKT 0.47, ATKT-SAINT 1.08, SAINT-SAKT 0.41
+   median on this benchmark: 0.410
+NeurIPS 2020 tasks 3-4 (10 models): AKT 0.8033, SAINT 0.7873, DKT-F 0.7733, DKT+ 0.7696, GKT 0.7689, DKT 0.7689, KQN 0.7684, DKVMN 0.7673, ATKT 0.7665, SAKT 0.7517
+   adjacent differences (points): AKT-SAINT 1.60, SAINT-DKT-F 1.40, DKT-F-DKT+ 0.37, DKT+-GKT 0.07, GKT-DKT 0.00, DKT-KQN 0.05, KQN-DKVMN 0.11, DKVMN-ATKT 0.08, ATKT-SAKT 1.48
+   median on this benchmark: 0.110
+
+pooled differences: n = 35; sorted: 0.00, 0.02, 0.02, 0.03, 0.04, 0.05, 0.05, 0.06, 0.07, 0.07, 0.08, 0.11, 0.26, 0.27, 0.30, 0.32, 0.37, 0.37, 0.41, 0.46, 0.47, 0.47, 0.56, 0.64, 1.05, 1.08, 1.15, 1.40, 1.48, 1.50, 1.60, 1.62, 1.78, 2.88, 3.06
+m = median of the pooled differences = 0.37 AUC points (0.0037 AUC); positions 17 and 18 of 35 (1-based): 0.37, 0.37
+for comparison only (not the registered definition): median of the four per-benchmark medians = 0.390 points
+sensitivity bound (Addendum v2.2, section 7): +/-1.00 point
+zero differences in the pool: 1; m without them: 0.390

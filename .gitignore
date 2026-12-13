@@ -11,3 +11,4 @@ paper_tables/
 *.pkl
 *.csv
 *.gz
+!analysis/pykt_reference_auc.csv

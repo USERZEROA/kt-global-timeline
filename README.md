@@ -91,23 +91,41 @@ The one-sided as-of audit in the paper's Appendix B used the probe's `ASOF_BLOCK
 
 See [results/README.md](results/README.md) for the frozen analysis outputs behind the paper's numbers.
 
-The confirmatory hypotheses of the paper's Appendix C are made precise in [ADDENDUM_v2.md](ADDENDUM_v2.md), committed before the corresponding results were analysed. [ADDENDUM_v2_1.md](ADDENDUM_v2_1.md) adds a seed-0 filter, two checks in the analysis scripts and four secondary analyses, also before those results were analysed.
+The confirmatory hypotheses of the paper's Appendix C are made precise in [ADDENDUM_v2.md](ADDENDUM_v2.md), committed before the corresponding results were analysed. [ADDENDUM_v2_1.md](ADDENDUM_v2_1.md) adds a seed-0 filter, two checks in the analysis scripts and four secondary analyses, also before those results were analysed. [ADDENDUM_v2_2.md](ADDENDUM_v2_2.md) adds the code that computes H4, H5, H6 and the secondary analyses, the decision rule of each hypothesis and the commands of the registered runs. [ADDENDUM_v2_3.md](ADDENDUM_v2_3.md), [ADDENDUM_v2_3b.md](ADDENDUM_v2_3b.md) and [ADDENDUM_v2_3c.md](ADDENDUM_v2_3c.md) are English versions of three dated addenda that register the design and code of further experiments (section 13 of Addendum v2.2); the SHA-256 of each stamped original is in its header.
 
 ## Repository layout
 
 ```
-splits/       arm builders (make_gt, make_sub, make_variants, make_pg_learner_folds, make_school),
+splits/       arm builders (make_gt, make_sub, make_variants, make_pg_learner_folds, make_school, make_extra_arms),
               AS2009 time order, pyKT config entries
 models/       tree probe (kt12b_generic -> kt14_pairs2 and its feature modules), pyKT wrapper (kt17_plugin),
-              Best-LR+ (kt25_bestlrplus), pyKT cache builder
-analysis/     paired analysis (gt_analyze3), rankings / horizon / controls (p1_rank_horizon), school split summary
-checks/       invariant checks for every arm
+              CoKT re-implementation (kt17_cokt), Best-LR+ (kt25_bestlrplus), pyKT cache builder
+analysis/     paired analysis (gt_analyze3), rankings / horizon / controls (p1_rank_horizon), H5 pooling (h5_pool),
+              pyKT fidelity check (pykt_fidelity, pykt_reference_auc.csv), title rule (title_rule),
+              school map (make_school_map) and school split summary;
+              cluster/ holds the versions run on the cluster, byte for byte
+checks/       invariant checks for every arm, fixture tests of the analysis code and the title rule,
+              sealing and audit scripts, the scripts that wrote registration/, consistency check of Addendum v2.2
+registration/ tables registered with Addendum v2.2 (eligibility, balance, H3 register, named cells,
+              clock evidence, equivalence bound, NeurIPS 2020 group link)
 paper/        table and macro generators, claim checks
 configs/      held-out schools of the AS2009 school split
 scripts/      numbered steps 00-07
-third_party/  the three local changes to pyKT
+third_party/  the three local changes to pyKT; a note on the CoKT re-implementation
 results/      frozen analysis outputs
 ```
+
+The scripts in `checks/` that wrote `registration/` were run on the cluster under shorter names. Each copy here is byte-identical to the one that was run; only the file name differs:
+
+| Name on the cluster | Name in this repository |
+|---|---|
+| `elig.py` | `checks/eligibility_table.py` |
+| `balance.py` | `checks/balance_table.py` |
+| `register.py` | `checks/h3_register_and_ledger.py` |
+| `m_pykt.py` | `checks/equivalence_bound_m.py` |
+| `groupid.py` | `checks/nips34_groupid_link.py` |
+| `inv.py` | `checks/records_inventory.py` |
+| `design.py` | `checks/records_design.py` |
 
 ## Citation
 
