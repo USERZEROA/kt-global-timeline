@@ -39,6 +39,13 @@ Later runs (section 5.5). After V2_FREEZE is recorded, write_attest.py run refus
 a registered root, and 'redirect' rewrites the --out of a queue task to the same relative path under
 ours_results_postfreeze/.
 
+Version of Addendum v2.4a-2 (two corrections found at the first run of 2026-12-13): (g1) a cell of section 13.2 requires
+only its refitted folds, because the agreeing folds reuse the original PG file, which is a named cell of H6 already;
+(g2) the rows of registration/named_cells_v23_experiments.tsv that name a second-stage template of X6 or X8 (@C@, @T@,
+@F@ in the task name) are expanded into the queue tasks that match them, excluding names listed on their own; each
+expanded task is required by its test-prediction file, and the run stops unless the expansion gives the designed
+numbers of second-stage fold fits (16 for X6, 14 for X8; Addendum v2.3, sections 8.3 and 10.3).
+
 python -I freeze_time.py status  --kit K --ledger L [--named-cells T] [--named-v23 T] [--queue-root wq] [--d05 J]
                                  [--e10 J] [--cond-b J] [--failures T] [--active-cmds F] [--now ISO] --out DIR
                                  [--commit-record F]
@@ -76,6 +83,7 @@ PRED_RX = re.compile(r"_(valid|test|test_window)_fold\d+\.npy$")
 SCRIPT_SHA = WA.sha256_file(Path(__file__))
 REFIT_132_DIR = "ours_results/p1x/refit132"          # outputs of the Best-LR+ PG refits of section 13.2
 NOTIME_134_DIR = "ours_results/p1x/notime134"        # outputs of the Best-LR+ fits of section 13.4
+TEMPLATE_DESIGN = {"p1x_tuneq_": 16, "p1x_tunesp_": 14}   # second-stage fold fits of X6 and X8 (v2.3 sections 8.3, 10.3)
 
 
 def iso(t):
@@ -148,6 +156,21 @@ def find_task(queue_root, name):
     return None, None
 
 
+def queue_names(queue_root):
+    names = set()
+    for st in ("running", "todo", "done", "failed"):
+        for p in Path(queue_root).glob(f"{st}/*/*"):
+            names.add(re.sub(r"__\d+$", "", p.name).split("_", 1)[-1])
+    return names
+
+
+def template_rx(name):
+    rx = re.escape(name)
+    for k, v in (("@C@", r"c\d+"), ("@T@", r"t\d+"), ("@F@", r"\d+")):
+        rx = rx.replace(re.escape(k), v)
+    return re.compile(rx)
+
+
 def task_cmd(p):
     for line in open(p, errors="replace"):
         if line.startswith("CMD="):
@@ -171,10 +194,30 @@ def load_fold_fits(a):
             add(p, split_csv(kit, r["model"], r["benchmark"], r["arm"]), r["groups"], r["fold"],
                 (r["model"], r["benchmark"], r["arm"], r["seed"]))
     if a.named_v23:
-        for r in csv.DictReader(open(a.named_v23), delimiter="\t"):
-            rows_read += 1
-            m = re.search(r"(p1x_\S+)", r["records"])
-            name = m.group(1) if m else None
+        v23rows = list(csv.DictReader(open(a.named_v23), delimiter="\t"))
+        rows_read += len(v23rows)
+        listed = [re.search(r"(p1x_\S+)", r["records"]).group(1) if re.search(r"(p1x_\S+)", r["records"]) else None for r in v23rows]
+        explicit = {n for n in listed if n and "@" not in n}
+        templates = [n for n in listed if n and "@" in n]
+        names = [n for n in listed if n is None or "@" not in n]
+        if templates and a.queue_root:                    # (g2) second-stage templates of X6 and X8
+            qn = queue_names(a.queue_root)
+            got, owner = defaultdict(int), {}
+            for t in templates:
+                rx = template_rx(t)
+                for n in sorted(qn):
+                    if n in explicit or not rx.fullmatch(n):
+                        continue
+                    if n in owner:
+                        raise SystemExit(f"stop: task {n} matches two templates ({owner[n]}, {t})")
+                    owner[n] = t; names.append(n)
+                    got[next((k for k in TEMPLATE_DESIGN if t.startswith(k)), t)] += 1
+            for k, want in TEMPLATE_DESIGN.items():
+                if any(t.startswith(k) for t in templates) and got.get(k, 0) != want:
+                    raise SystemExit(f"stop: the templates {k}* expand to {got.get(k, 0)} queue tasks, the design has {want}")
+        elif templates:
+            unresolved += [{"name": t, "reason": "template without a queue root"} for t in templates]
+        for name in names:
             st, tp = find_task(a.queue_root, name) if (name and a.queue_root) else (None, None)
             cmd = task_cmd(tp) if tp else None
             outs = []
@@ -206,7 +249,7 @@ def conditional_fits(a, kit):
         for r in d.get("refits_needed", []):
             p = kit / REFIT_132_DIR / f"{r['benchmark']}_{r['arm']}_question_bestlrplus_test_fold{r['fold']}.npy"
             out.append((p, split_csv(kit, "bestlrplus", r["benchmark"], r["arm"]), "13.2 PG refit", r["fold"],
-                        ("bestlrplus", r["benchmark"], r["arm"] + " refit 13.2", "0")))
+                        ("bestlrplus", r["benchmark"], r["arm"] + " refit 13.2", "0"), len(d["refits_needed"])))   # (g1)
     if a.e10 and Path(a.e10).exists():
         d = json.load(open(a.e10))
         notes["e10_time"] = d["time"]
@@ -217,7 +260,7 @@ def conditional_fits(a, kit):
                     suf = "" if arm == "std" else "_" + arm
                     p = kit / NOTIME_134_DIR / f"nips_task34{suf}_question_bestlrplus_test_fold{f}.npy"
                     out.append((p, split_csv(kit, "bestlrplus", "nips_task34", arm), "13.4 Best-LR+ without timing features",
-                                f, ("bestlrplus", "nips_task34", arm + " 13.4", "0")))
+                                f, ("bestlrplus", "nips_task34", arm + " 13.4", "0"), 5))
     return out, notes
 
 
@@ -294,9 +337,9 @@ def cmd_status(a):
     now = parse_time(a.now) if a.now else dt.datetime.now(tz=ET)
     fits, unresolved, rows_read, notest = load_fold_fits(a)
     cond, notes = conditional_fits(a, kit)
-    for p, csvf, g, f, cell in cond:
+    for p, csvf, g, f, cell, need in cond:
         e = fits.setdefault(str(p), {"path": str(p), "split_csv": str(csvf), "groups": set(), "fold": int(f), "cell": cell, "rows": 0,
-                                     "need": 5})
+                                     "need": need})
         e["groups"].add(g); e["rows"] += 1
     led = load_ledger(a.ledger)
     failures = {}

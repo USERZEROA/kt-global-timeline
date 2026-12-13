@@ -26,6 +26,10 @@ so the queue worker moves the task to failed/. After V2_FREEZE (a record written
 whose outputs lie under a registered output root is refused with exit code 4 before it starts: post-freeze runs are
 written to new paths (section 5.5; freeze_time.py redirect).
 
+Version of Addendum v2.4a-2: Best-LR+ commands may also call kt25_bestlrplus_fix.py (the --fix_setting/--fix_C refits
+of section 13.2), which writes the same names; the tag follows the cluster copy that wrote the fits (027f079e, l.208-211):
+TS_SHIFT unset means "0" (suffix _ts0), and NO_TS=1 adds _nots.
+
 python -I write_attest.py run --kit K --ledger L [--name NAME] [--freeze-record F] -- <script> <args...>
 python -I write_attest.py attest --kit K --ledger L --pred P --csv SPLIT_CSV --kind test|test_window|valid [--fold f]
                                  --fit JSON
@@ -135,7 +139,7 @@ def fit_outputs(tokens, cwd):
                 f"{ds}_{model}_{prior}{tag}_{sp}_fold{fold}.npy"
             out.append((_identity(script, ds, model, fold, tag, _arg(args, "--seed"), sp), out_dir / "plugin_pred" / name, csvf, sp,
                         int(fold)))
-    elif script == "kt25_bestlrplus.py":
+    elif script in ("kt25_bestlrplus.py", "kt25_bestlrplus_fix.py"):
         data_dir, ds = Path(args[0]), args[1]
         data_dir = data_dir if data_dir.is_absolute() else cwd / data_dir
         folds = [0, 1, 2, 3, 4]
@@ -146,8 +150,8 @@ def fit_outputs(tokens, cwd):
         kinds = (_arg(args, "--kinds", "test,test_window")).replace(":", ",").split(",")
         out_dir = Path(_arg(args, "--out", str(Path(tokens[0]).resolve().parent / "kt_results")))
         out_dir = out_dir if out_dir.is_absolute() else cwd / out_dir
-        mode = os.environ.get("TS_SHIFT", "3")
-        tag = f"{ds}_question_bestlrplus{'' if mode == '3' else '_ts' + mode}"
+        mode = os.environ.get("TS_SHIFT", "0")          # as the cluster copy 027f079e reads it (l.208)
+        tag = f"{ds}_question_bestlrplus{'' if mode == '3' else '_ts' + mode}{'_nots' if os.environ.get('NO_TS') == '1' else ''}"
         for f in folds:
             out.append((_identity(script, ds, "bestlrplus", f, "", None, "valid"), out_dir / f"{tag}_valid_fold{f}.npy",
                         data_dir / ds / "train_valid_sequences_quelevel.csv", "valid", f))

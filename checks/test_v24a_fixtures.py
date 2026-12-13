@@ -1,7 +1,9 @@
-"""Fixtures of the scripts of Addendum v2.4a: expected_keys.py (D01), write_attest.py (D02), read_chosen.py (D05),
+"""Fixtures of the scripts of Addendum v2.4a and v2.4a-2: expected_keys.py (D01), write_attest.py (D02), read_chosen.py (D05),
 c12_bestlr.py (E10) and freeze_time.py (D08). Synthetic files only, written to a temporary folder that is removed at the
 end. With --bestlr-src DIR (the folder holding kt25_bestlrplus.py and the modules it imports) the E10 fixtures also run,
-on the given source and on mutated copies of it.
+on the given source and on mutated copies of it, and so do the fixtures of models/kt25_bestlrplus_fix.py (v2.4a-2).
+Version of Addendum v2.4a-2: the Best-LR+ tag follows TS_SHIFT as the cluster copy reads it (unset = _ts0); new
+fixtures for kt25_bestlrplus_fix.py and for the corrections g1 and g2 of freeze_time.py.
 
 python -I test_v24a_fixtures.py [--bestlr-src DIR] [--keep]
 """
@@ -262,8 +264,21 @@ def test_d02(tmp):
     rc = WA.main(["attest", "--kit", str(kit), "--ledger", str(led), "--pred", str(tp), "--csv",
                   str(kit / "pykt-toolkit" / "data" / "syn_gt70" / "test_sequences_quelevel.csv"), "--kind", "test", "--fit", "{}"])
     check(S, "attest on one file: passes on a valid file", rc == 0)
+    os.environ["TS_SHIFT"] = "3"
     outs = WA.fit_outputs(["kt25_bestlrplus.py", "../ours_data", "nips_task34_pg70u", "--folds", "2", "--kinds", "test", "--out",
                            "../ours_results/gt_bestlr"], kit / "ours")
+    outs_fix = WA.fit_outputs(["kt25_bestlrplus_fix.py", "../ours_data", "nips_task34_pg70u", "--folds", "2", "--kinds", "test",
+                               "--fix_setting", "eedi", "--fix_C", "10", "--out", "../ours_results/p1x/refit132"], kit / "ours")
+    del os.environ["TS_SHIFT"]
+    outs_unset = WA.fit_outputs(["kt25_bestlrplus.py", "../ours_data", "nips_task34", "--folds", "1", "--kinds", "test", "--out", "x"], kit / "ours")
+    os.environ["NO_TS"] = "1"; os.environ["TS_SHIFT"] = "3"
+    outs_nots = WA.fit_outputs(["kt25_bestlrplus.py", "../ours_data", "nips_task34", "--folds", "1", "--kinds", "test", "--out", "x"], kit / "ours")
+    del os.environ["NO_TS"]; del os.environ["TS_SHIFT"]
+    check(S, "v2.4a-2: with TS_SHIFT unset the cluster copy writes the _ts0 tag; NO_TS=1 adds _nots",
+          all("_ts0_" in Path(o[1]).name for o in outs_unset) and all("bestlrplus_nots_" in Path(o[1]).name for o in outs_nots))
+    check(S, "v2.4a-2: the refit script writes the same names under its own output folder",
+          sorted(Path(o[1]).name for o in outs_fix) == sorted(Path(o[1]).name for o in outs)
+          and all("p1x/refit132" in Path(o[1]).as_posix() for o in outs_fix))
     names = sorted(Path(o[1]).name for o in outs)
     check(S, "Best-LR+ command: valid and test files of fold 2 with the writer's names",
           names == ["nips_task34_pg70u_question_bestlrplus_test_fold2.npy", "nips_task34_pg70u_question_bestlrplus_valid_fold2.npy"])
@@ -526,12 +541,136 @@ def test_d08(tmp, kit):
     new_out = task.read_text().split("--out ")[1].split()[0]
     check(S, "after V2_FREEZE a task's output is redirected to a new path (section 5.5)",
           Path(new_out) == (kit / FT.POSTFREEZE / "gt").resolve() and not FT.under_registered_root(new_out, kit))
+    test_d08_v24a2(tmp, kit, nc, led, d05, e10, cb, q)
     for root in (tmp / "snap1", tmp / "snap2"):
         for dp, dn, fns in os.walk(root):
             os.chmod(dp, stat.S_IRWXU)
             for fn in fns:
                 os.chmod(Path(dp, fn), stat.S_IRUSR | stat.S_IWUSR)
-    os.chmod(WA.default_freeze_record(kit), stat.S_IRUSR | stat.S_IWUSR)
+    if WA.default_freeze_record(kit).exists():
+        os.chmod(WA.default_freeze_record(kit), stat.S_IRUSR | stat.S_IWUSR)
+
+
+def test_d08_v24a2(tmp, kit, nc, led, d05, e10, cb, q):
+    S = "D08-2"
+    if WA.default_freeze_record(kit).exists():
+        os.chmod(WA.default_freeze_record(kit), stat.S_IRUSR | stat.S_IWUSR); WA.default_freeze_record(kit).unlink()
+    n = EK.expected_count(kit / "pykt-toolkit" / "data" / "syn_gt70" / "test_sequences_quelevel.csv", "test")
+    for f in range(5):     # every named file as it was before the capture fixtures
+        npy(kit / "ours_results" / "gt" / "plugin_pred" / f"syn_gt70_akt_none_test_fold{f}.npy", n, mtime="2026-12-12 10:00:00")
+    # (g1) four refitted folds; fold 0 reuses the original PG file
+    (kit / "ours_data" / "syn_gt70").mkdir(parents=True, exist_ok=True)
+    shutil.copy(kit / "pykt-toolkit" / "data" / "syn_gt70" / "test_sequences_quelevel.csv", kit / "ours_data" / "syn_gt70")
+    d05r = tmp / "d05r.json"
+    d05r.write_text(json.dumps({"time": "2026-12-14T09:00:00-05:00", "evaluated": True, "refits_needed": [
+        {"benchmark": "syn", "arm": "gt70", "fold": f, "setting": "eedi", "C": 1.0} for f in (1, 2, 3, 4)]}))
+    for f in (1, 2, 3):
+        p = kit / FT.REFIT_132_DIR / f"syn_gt70_question_bestlrplus_test_fold{f}.npy"
+        npy(p, n, mtime="2026-12-14 09:40:00")
+        WA.append_ledger(led, {"file": WA._rel(p, kit), "sha256": WA.sha256_file(p), "pass": True, "time": "2026-12-14T09:40:00-05:00", "fit": {}})
+    st, cells = status(kit, tmp, "g1a", named_cells=nc, ledger=led, d05=d05r, e10=e10, cond_b=cb, now="2026-12-14T11:00:00")
+    rc = [c for c in cells if "refit 13.2" in c["cell"]][0]
+    check(S, "(g1) a 13.2 cell with three of its four refitted folds is open", rc["complete"] == "False" and not st["frozen"])
+    p4 = kit / FT.REFIT_132_DIR / "syn_gt70_question_bestlrplus_test_fold4.npy"
+    npy(p4, n, mtime="2026-12-14 10:15:00")
+    WA.append_ledger(led, {"file": WA._rel(p4, kit), "sha256": WA.sha256_file(p4), "pass": True, "time": "2026-12-14T10:15:00-05:00", "fit": {}})
+    st, cells = status(kit, tmp, "g1b", named_cells=nc, ledger=led, d05=d05r, e10=e10, cond_b=cb, now="2026-12-14T11:00:00")
+    rc = [c for c in cells if "refit 13.2" in c["cell"]][0]
+    check(S, "(g1) with its four refitted folds attested the 13.2 cell is complete without a refit of fold 0",
+          rc["complete"] == "True" and rc["distinct_folds"] == "4" and st["frozen"] and st["v2_freeze"] == "2026-12-14T10:15:00-05:00")
+    # (g2) second-stage templates of X6 and X8
+    dc = json.load(open(kit / "pykt-toolkit" / "configs" / "data_config.json"))
+    for ds in ("nips_task34", "nips_task34_gt70", "nips_task34_pg70u"):
+        dc[ds] = dict(dc["syn_gt70"])
+    (kit / "pykt-toolkit" / "configs" / "data_config.json").write_text(json.dumps(dc))
+    q2 = tmp / "wq2"; dd = q2 / "done" / "pair"; dd.mkdir(parents=True, exist_ok=True)
+    out = kit / "ours_results" / "p1x"
+
+    def task(name, cmd, jid):
+        (dd / f"0037_{name}__{jid}").write_text(f"NAME={name}\nCMD={cmd}\n")
+    jid = 500
+    rows = ["groups\tmodel\tbenchmark\tarm\tfold\tseed\tstate\trecords"]
+    for arm in ("", "pg70u_"):
+        for m in ("qdkt", "qdktb"):
+            ds = "nips_task34" + ("_pg70u" if arm else "")
+            for c in (1, 2):              # stage 1, listed by name
+                nm = f"p1x_tuneq_nips_task34_{arm}{m}_c{c}_f0"; jid += 1
+                task(nm, f"kt17_tune_q.py ../pykt-toolkit {ds} {m} 0 --prior none --save_pred --tag _c{c} --out {out}/tuneq", jid)
+                rows.append(f"Addendum v2.3 experiment\t\t\t\t\t0\tcompleted\tqueue 0037 {nm} [done]")
+            rows.append(f"Addendum v2.3 experiment\t\t\t\t\t0\tstaging_r1\tqueue 0037 p1x_tuneq_nips_task34_{arm}{m}_@C@_f@F@ [staging_r1]")
+            for f in (1, 2, 3, 4):      # stage 2
+                jid += 1
+                task(f"p1x_tuneq_nips_task34_{arm}{m}_c2_f{f}", f"kt17_tune_q.py ../pykt-toolkit {ds} {m} {f} --prior none --save_pred --tag _c2 --out {out}/tuneq", jid)
+    for arm, folds in (("", (1, 2, 3, 4)), ("gt70_", range(5)), ("pg70u_", range(5))):
+        ds = "nips_task34" + ("_" + arm[:-1] if arm else "")
+        nm = f"p1x_tunesp_nips_task34_{arm}sparsekt_t1_f0"
+        if not arm:
+            jid += 1
+            task(nm, f"kt17_tune.py ../pykt-toolkit {ds} sparsekt 0 --prior none --save_pred --tag _t1 --out {out}/tunesp", jid)
+            rows.append(f"Addendum v2.3 experiment\tsparsekt\tnips_task34\t\t0\t0\tcompleted\tqueue 0037 {nm} [done]")
+        rows.append(f"Addendum v2.3 experiment\tsparsekt\t{ds}\t\t@F@\t0\tstaging_r1\tqueue 0037 p1x_tunesp_nips_task34_{arm}sparsekt_@T@_f@F@ [staging_r1]")
+        for f in folds:
+            jid += 1
+            task(f"p1x_tunesp_nips_task34_{arm}sparsekt_t3_f{f}", f"kt17_tune.py ../pykt-toolkit {ds} sparsekt {f} --prior none --save_pred --tag _t3 --out {out}/tunesp", jid)
+    v23t = tmp / "v23t.tsv"; v23t.write_text("\n".join(rows) + "\n")
+    st, _ = status(kit, tmp, "g2a", named_v23=v23t, queue_root=q2, ledger=led)
+    check(S, "(g2) the templates expand to 16 X6 and 14 X8 second-stage tasks; with the 9 listed tasks, 39 fold fits, none unresolved",
+          st["distinct_fold_fits"] == 39 and not st["unresolved_v23_tasks"])
+    check(S, "(g2) tasks listed by name are not counted again by a template", st["named_rows_read"] == 16)
+    victim = sorted(dd.glob("0037_p1x_tunesp_nips_task34_gt70_sparsekt_t3_f4__*"))[0]; victim.unlink()
+    try:
+        status(kit, tmp, "g2b", named_v23=v23t, queue_root=q2, ledger=led); stopped = False
+    except SystemExit:
+        stopped = True
+    check(S, "(g2) one second-stage task missing from the queue: the expansion gives 13, not 14, and the run stops", stopped)
+    task("p1x_tunesp_nips_task34_gt70_sparsekt_t3_f4", "kt17_tune.py ../pykt-toolkit nips_task34_gt70 sparsekt 4 --save_pred --out x", 999)
+    task("p1x_tuneq_nips_task34_qdkt_c5_f1", "kt17_tune_q.py ../pykt-toolkit nips_task34 qdkt 1 --save_pred --out x", 998)
+    try:
+        status(kit, tmp, "g2c", named_v23=v23t, queue_root=q2, ledger=led); stopped = False
+    except SystemExit:
+        stopped = True
+    check(S, "(g2) an extra second-stage task (17 for X6) also stops the run", stopped)
+
+
+# ------------------------------------------------------------------ kt25_bestlrplus_fix.py (v2.4a-2)
+def test_fix(tmp, src):
+    S = "FIX"
+    import c12_bestlr as E
+    fix = HERE.parent / "models" / "kt25_bestlrplus_fix.py"
+    R = E.Runner(src, tmp / "fixw")
+    (R.src / "kt25_bestlrplus_fix.py").write_bytes(fix.read_bytes())
+    train, test, T, _key = E.nips_like(5)
+    d = tmp / "fixdata"
+    E.write_split(d / "syn" / "train_valid_sequences_quelevel.csv", E.arm_rows(train, test, T, "PG"))
+    E.write_split(d / "syn" / "test_sequences_quelevel.csv", test)
+    env = dict(os.environ, TS_SHIFT="3", NUMBA_CACHE_DIR=str(tmp / "fixw" / "numba"), OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+
+    def run(script, folds, extra, outd):
+        outd.mkdir(parents=True)
+        r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(R.src / script), str(d), "syn", "--folds", *map(str, folds),
+                            "--kinds", "test", "--out", str(outd)] + extra, env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr[-2000:]
+        return {p.name: p.read_bytes() for p in sorted(outd.iterdir())}
+    for folds in ((0, 1, 2, 3, 4), (2,)):
+        a = run("kt25_bestlrplus.py", folds, [], tmp / f"fx_orig_{len(folds)}")
+        b = run("kt25_bestlrplus_fix.py", folds, [], tmp / f"fx_new_{len(folds)}")
+        check(S, f"without the switch every output is byte-identical to 027f079e (folds {folds}: {len(a)} files)",
+              a == b and len(a) == 2 * len(folds) + 1)
+    orig = json.loads(a["syn_question_bestlrplus_summary_f2.json"])["chosen"]["2"]
+    other = ("ednet" if orig["setting"] != "ednet" else "eedi", 10.0 if orig["C"] != 10.0 else 0.1)
+    c = run("kt25_bestlrplus_fix.py", (2,), ["--fix_setting", other[0], "--fix_C", str(other[1])], tmp / "fx_fixed")
+    ch = json.loads(c["syn_question_bestlrplus_summary_f2.json"])["chosen"]["2"]
+    check(S, "with the switch the recipe is the given (setting, C), marked fixed", (ch["setting"], ch["C"], ch.get("fixed")) == (other[0], other[1], True))
+    check(S, "with the switch the same file names are written", sorted(c) == sorted(a))
+    same = run("kt25_bestlrplus_fix.py", (2,), ["--fix_setting", orig["setting"], "--fix_C", str(orig["C"])], tmp / "fx_same")
+    check(S, "fixing the recipe the search selected gives byte-identical predictions",
+          same["syn_question_bestlrplus_test_fold2.npy"] == a["syn_question_bestlrplus_test_fold2.npy"]
+          and same["syn_question_bestlrplus_valid_fold2.npy"] == a["syn_question_bestlrplus_valid_fold2.npy"])
+    r = subprocess.run([sys.executable, "-I", str(R.src / "kt25_bestlrplus_fix.py"), str(d), "syn", "--fix_setting", "eedi"],
+                       env=env, capture_output=True, text=True)
+    r2 = subprocess.run([sys.executable, "-I", str(R.src / "kt25_bestlrplus_fix.py"), str(d), "syn", "--fix_setting", "eedi", "--fix_C", "3"],
+                        env=env, capture_output=True, text=True)
+    check(S, "a setting without C, or a C outside the grid, is refused", r.returncode != 0 and r2.returncode != 0)
 
 
 # ------------------------------------------------------------------ E10
@@ -597,6 +736,7 @@ def main():
         test_d08(tmp, kit)
         if a.bestlr_src:
             test_e10(tmp, Path(a.bestlr_src))
+            test_fix(tmp, Path(a.bestlr_src))
         else:
             print("E10 fixtures skipped (no --bestlr-src)")
     finally:
