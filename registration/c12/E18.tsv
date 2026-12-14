@@ -1,0 +1,51 @@
+check	granularity	benchmark	model	arm	q	fold	seed	R_draw	path	status	reason	evidence_sha256	check_script_sha256
+E18	fold	algebra2005		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	algebra2005		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	algebra2005		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	algebra2005		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	algebra2005		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2009		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	not_verifiable	no time column in the S split (order ids only)		a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2009		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	not_verifiable	no time column in the S split (order ids only)		a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2009		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	not_verifiable	no time column in the S split (order ids only)		a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2009		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	not_verifiable	no time column in the S split (order ids only)		a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2009		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	not_verifiable	no time column in the S split (order ids only)		a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2012		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2012		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2012		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2012		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2012		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2017		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2017		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2017		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2017		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	assist2017		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	bridge2algebra2006		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	bridge2algebra2006		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	bridge2algebra2006		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	bridge2algebra2006		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	bridge2algebra2006		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	ednet		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	ednet		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	ednet		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	ednet		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	ednet		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	junyi2015		S,G,R,P,LP	70	0		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	junyi2015		S,G,R,P,LP	70	1		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	junyi2015		S,G,R,P,LP	70	2		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	junyi2015		S,G,R,P,LP	70	3		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	junyi2015		S,G,R,P,LP	70	4		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	nips_task34		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	nips_task34		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	nips_task34		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	nips_task34		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	nips_task34		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	slepemapy		S,G,R,P,LP	70	0		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	slepemapy		S,G,R,P,LP	70	1		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	slepemapy		S,G,R,P,LP	70	2		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	slepemapy		S,G,R,P,LP	70	3		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	slepemapy		S,G,R,P,LP	70	4		r70	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	xes3g5m		S,G,R,P,LP	70	0		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	xes3g5m		S,G,R,P,LP	70	1		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	xes3g5m		S,G,R,P,LP	70	2		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	xes3g5m		S,G,R,P,LP	70	3		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b
+E18	fold	xes3g5m		S,G,R,P,LP	70	4		r70,r70b,r70c	split metadata	pass			a305548e8a3d102602ec53bb50ff1eb2b93630ddbb914d0145fc3576de5b998b

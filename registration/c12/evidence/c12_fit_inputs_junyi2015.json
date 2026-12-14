@@ -1,0 +1,38 @@
+{
+ "junyi2015": {
+  "arm": "S",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 224682,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "junyi2015_gt70": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 157809,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "junyi2015_pg70u": {
+  "arm": "PG",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 197562,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "junyi2015_r70": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 157438,
+  "test_cache": [],
+  "test_equal": true
+ }
+}

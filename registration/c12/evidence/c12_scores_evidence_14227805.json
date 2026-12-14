@@ -1,0 +1,90 @@
+{
+ "kt12b_generic.py:ours": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.6049188375473022,
+     "ext": 0.6049188375473022,
+     "full": 0.6049188375473022
+    },
+    "199": {
+     "cut": 0.790320634841919
+    },
+    "2": {
+     "cut": 0.6222661137580872,
+     "ext": 0.6222661137580872,
+     "full": 0.6222661137580872
+    }
+   }
+  },
+  "env": {
+   "FOLDS": "0",
+   "NO_IDORDER": "1",
+   "NO_TS": "0",
+   "TS_SHIFT": "3",
+   "XGB_DEVICE": "cpu"
+  },
+  "executed_sha256": "a2e79d9d488f95a34aaf8fd390321a98ca362ff2c141e3451430f9f0ef61f30c",
+  "kinds": "test,single,perm,rowlen",
+  "script_sha256": "a2e79d9d488f95a34aaf8fd390321a98ca362ff2c141e3451430f9f0ef61f30c"
+ },
+ "kt25_bestlrplus.py:bestlrplus": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.42821959508204865,
+     "ext": 0.42821959508204865,
+     "full": 0.42821959508204865
+    },
+    "199": {
+     "cut": 0.8375965788656782
+    },
+    "2": {
+     "cut": 0.7150044422098722,
+     "ext": 0.7150044422098722,
+     "full": 0.7150044422098722
+    }
+   }
+  },
+  "env": {
+   "TS_SHIFT": "3"
+  },
+  "executed_sha256": "027f079e6afdad954f3105282489c3981a747089c64bf2f16458cdcbba029dc5",
+  "kinds": "test,single,perm,rowlen",
+  "script_sha256": "027f079e6afdad954f3105282489c3981a747089c64bf2f16458cdcbba029dc5"
+ }
+}

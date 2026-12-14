@@ -1,0 +1,95 @@
+id	item	status	evidence	fix
+v22:C01	first-week window: 7 days, >= 2,000 scored events, >= 50 test learners	agree	v2.2 s6.3 found; v2.2 s6.3 rule found; v2.2 s8.7 found; v2 H5 found; v2 H5 rule found; code p1_rank_horizon.py found	
+v22:C02	H4 mask: at least 10 occurrences; secondary 100	agree	v2.2 s6.2 found; v2.2 s8.7 found; code gt_analyze3.py found	
+v22:C03a	H6 learner bootstrap B = 2,000, same resample for S and PG	agree	v2 H6 found; v2.2 s6.4 found; code V22_B default found	
+v22:C03b	clustered intervals B = 2,000	agree	v2.1 secondary 2 found; v2.2 secondary 1 found; code CL_B default found	
+v22:C03c	run C learner bootstrap B = 2,000	agree	v2.2 s9.4 run C found; v2.2 s8.7 found	
+v22:C03d	runs D and E keep B = 500 (decision U22)	agree	v2.2 s9.4 run D found; v2.2 s9.4 run E found; decision U22: source not given	
+v22:C03e	two-level intervals of H1-H4 and D: B = 1,000	agree	v2.2 s8.7 found; v2.2 s9.4 run A found	
+v22:C04	pyKT fidelity margin 1.5 points	agree	v2.1 secondary 3 found; v2.2 rule 8 found; v2.2 s8.7 found; code pykt_fidelity.py found	
+v22:C05	cluster intervals: interpreted from 10 contributing clusters, 30 as sensitivity (schools and classes)	agree	v2.2 s6.7 found; v2.2 s6.7 sensitivity found; v2.2 rule 7 found; v2.2 s8.7 found; decision U20: source not given; v2.3 draft s11.3 found	
+v22:C06	class link: at least 99% of post-T scored events	agree	v2.2 s6.7 found; v2.2 s8.7 found; plan P1R3-S16: source not given	
+v22:C07	closure boundary 2020-03-20 00:00 UTC, boundary event in the later segment	agree	v2.2 rule 5 found; v2.2 rule 5 boundary found; v2.2 s8.7 found; v2 reported alongside found; code CLOSURE_MS (2020-03-20T00:00Z) found	
+v22:C08	H5 roster: eleven models including CoKT and Best-LR+	agree	v2.2 s4.4 found; v2 table found; plan P1R16-MC1: source not given	
+v22:C09	H1: DKT, SAKT, DTransformer, qdktb, CoKT; S-PG above zero on >= 4 of 5 main benchmarks	agree	v2.2 s4.3 found; v2 table found	
+v22:C10	H2: nine models on Junyi 2015 and Slepemapy, S and G	agree	v2.2 s5.1 found; v2 table found	
+v22:C11	cells not run by design: CoKT and Best-LR+ on Junyi 2015 and Slepemapy	agree	v2.2 s4.6 found; v2 missing cells found	
+v22:C12	H6: directional criterion, departure from the wording of v2 declared and both wordings kept	agree	v2.2 s4.5 found; v2.2 s2 departure found; v2 H6 found	
+v22:C13	freeze hard cap 2027-01-31 23:59 US Eastern, unconditional (stamped Addendum v2.3, decisions Q2(a) and U19)	agree	v2.2 s5.4 found; v2.2 s5.3 found; v2.2 s8.7 found; decision U19: source not given; v2.3 s11.1 (cap, then the missing-cell rules of v2.2) found	
+v22:C14	named cells hold the freeze: H1-H6, seed-0 reading-rule inputs, and X1-X6, X8 of Addendum v2.3	agree	v2.2 s5.1 found; v2.2 s13 found; decision Q2(b): source not given; decision U18: source not given	
+v22:C15	seeds 1-2 and LP do not hold the freeze	agree	v2.2 s5.2 found	
+v22:C16	equivalence bound m = 0.37 points (pooled adjacent-rank differences of pyKT Table 8), +/-1 point a sensitivity only	agree	v2.2 s7 found; v2.2 s8.7 found; decision U6: source not given	
+v22:C17	lead rule: median >= +1 point with lower end above zero, in both versions	agree	v2.2 rule 1 found; v2.2 s8.7 found	
+v22:C18	salts p1x-rs-20261212-1/2/3 and p1x-esel-20261212 (decision Q4)	agree	v2.2 s13.5 found; v2.2 s13.8 found; decision Q4: source not given; v2.3 draft X1 found	
+v22:C19	retuning grid of base qDKT and qdktb: emb {128, 300} x dropout {0.1, 0.2} x lr {3e-4, 1e-3}, c8 refitted	agree	v2.2 s13.1 found; v2.3 draft X6 found; plan P1R15-SC3: source not given; decision U9: source not given	
+v22:C20	sparseKT small search: six candidates (lr {1e-4, 3e-4, 1e-3} x dropout {0.1, 0.25}), kept	agree	v2.2 s13.3 found; v2.2 s13.3 grid found; decision Q8: source not given; v2.3 draft X8 found	
+v22:C21	numbering: Addendum v2.3 = new experiments pushed with v2.2; code before the manifest hash = Addendum v2.4	agree	v2.2 s8.6 found; v2.2 s8.6 v2.3 found; decision Q2(c): source not given	
+v22:C22	CoKT G at q = 0.5, 0.6, 0.8, 0.9 on ASSISTments 2017: completed on 2026-12-10 (decision Q1)	agree	v2.2 s4.4 found; decision Q1: source not given	
+v22:C23	outputs of the frozen v1 analysis (written 12:01-13:01) are not v2 outputs	agree	v2.2 s1.1(b) found	
+v22:C25	historical prediction files: header before V2_FREEZE, finite values after the manifest hash (decision U21)	agree	v2.2 s4.2(d) found; decision U21: source not given	
+v22:C26	Best-LR+ selection read through the chosen field only (decision U17)	agree	v2.2 s1.3(d) found; decision U17: source not given	
+v22:C27	blind key and label check reads rows 0, 1 and 3 only (decision U25); on real files only inside the registered runs, after the second receipt (s1.3(b), s9.1, s9.6; plan P1R26-MC1)	superseded	v2.2 s1.3(b) found; v2.2 s1.3(b) timing found; v2.2 s9.1 found; decision U25: source not given; v2.3 decision U25 (timing of the real-key check) found; v2.3 G4(b) (key check as pre-manifest access) found	annotate v2.3 decision U25 (timing of the real-key check) as superseded by v2.2 s9.6 (order of the checks in the joint push, dated 2026-12-13); annotate v2.3 G4(b) (key check as pre-manifest access) as superseded by v2.2 s9.6 (order of the checks in the joint push, dated 2026-12-13)
+v22:C28	general H4 sentence: max-T one-sided simultaneous bounds on the shared draws (decision U23)	agree	v2.2 rule 3 found; decision U23: source not given	
+v22:C29	Monte Carlo sensitivity B = 20,000; NaN draws flagged above 1%	agree	v2.2 s6.9 found; v2.2 s8.7 found; v2.2 s6.8 found; plan P1R4-S3(2)(h): source not given	
+v22:C30	qdktb definition checked against the wrapper 1e6dc21e (decision U9)	agree	v2.2 s10.5 found; v2.3 draft found	
+v22:C36	H4 roster fixed at the eleven models of section 4.1 (plan P1R17-SC1)	agree	v2.2 s5.1 found; v2.2 s4.1 found; plan P1R17-SC1: source not given	
+v22:C37	check of CoKT peer retrieval also at the H5 cut-offs of ASSISTments 2017 (plan P1R17-MC1, added 2026-12-12 16:29)	agree	v2.2 s12.5 found	
+v22:C38	X4 (s13.8): presentation and feedback clocks of Addendum v2.3; fallback label names the feedback clock (v2.3c decision 1)	agree	v2.2 s13.8 found; v2.3c decision 1 found	
+v22:C39	registered readings of no difference or within a bound use (-m, +m); the open interval (-1, +1) is a sensitivity only (s7, rule 3, s13.6, s13.9; v2.3 X3 and X5 and the v2.3c N10 note keep (-1, +1) as that sensitivity)	agree	v2.2 s7 found; v2.2 rule 3 found; v2.2 s13.6 found; v2.2 s13.9 found; v2.3c N10 note found	
+v22:C40	the manifest lists the test files and split records read by the registered runs and the v2.3 shadow kits (v2.3c decision 3)	agree	v2.2 s9.2 found; v2.3c decision 3 found	
+v22:C41	V2_FREEZE is the later of the completion of the named cells and the public push with its first receipt (v2.3 s11.1(b))	agree	v2.2 s5.3 found; v2.2 s5.3 condition (b) found; v2.3 s11.1(b) found	
+v22:C42	one verified version; cells that cannot be verified stay in the registered verdicts and are listed as coverage gaps (s12)	agree	v2.2 s12 rule (b) found; v2.2 s12 rule (c) found	
+v22:C43	inputs fixed at V2_FREEZE (membership and bytes); real keys checked only after the second receipt; no pre-freeze rerun after a real-key check (s5.6, s9.6; plan P1R26-MC1)	agree	v2.2 s5.6 found; v2.2 s5.6 fixture found; v2.2 s9.6 found; v2.2 s9.6 item 6 found	
+v22:C44	main estimand: cut-off policy difference S-G on the same scored responses; may be positive with no record later than the predicted response (rule 17; plan P1R26-MC2)	agree	v2.2 rule 17 found; v2.2 rule 17 counterexample found; v2.2 rule 17 controls found	
+v22:C45	H3: the unseen-minus-familiar R-G comparison supports only a conditional sentence; no attribution to items first recorded after T (rule 10; plan P1R26-MC3)	agree	v2.2 rule 10 found	
+v22:C46	EdNet probe with pca0-7: 16 BLAS threads or a fixed-thread wrapper; affected pairs reported as a known numerical sensitivity (s17; plan XC-E1, P1R26-SC8)	agree	v2.2 s17 found; v2.2 s17 reporting found	
+v22:C47	placement: abstract or first section for the H3, H4 and H6 verdicts; two-line scope statement; wordings bound to the abstract or a paper section bind the statement wherever it appears (s7; plan XC-MC4)	agree	v2.2 s7 placement found; v2.2 s7 H3/H4/H6 found; v2.2 s7 scope found; v2.2 s7 cut 1 found	
+v22:C48	counting units of the freeze roster: 451 five-fold cells, 2,255 fold fits; multiple-hypothesis wording (plan P1R26-SC7, SC9)	agree	v2.2 s5.1 units found	
+v22:C31	Table 6.3 of the addendum equals registration/table_6_3.tsv (events, learners, eligibility)	agree	37 rows compared; differing: none	
+v22:C32	eligible ASSISTments 2017 cut-offs q = 0.5, 0.7 and 0.8 (Table 6.3) wherever the addendum names them	agree	v2.2 s4.4 found; v2.2 s5.1 found	
+v22:C33	H3 roster: 106 pairs, 40 with three R draws, 66 with one (registration/h3_register.tsv)	agree	v2.2 s4.6 pairs found; v2.2 s4.6 three draws found; v2.2 s4.6 one draw found	
+v22:C34	ledger of named cells: 451 five-fold cells, 2,255 distinct fold fits (registration/named_cells.tsv)	agree	v2.2 s5.1 found; v2.2 s12 inventory found	
+v22:C35	m in the addendum equals registration/equivalence_bound_m.txt (0.37)	agree	v2.2 s7 found	
+P01	registered_params.yaml agrees with section 8.7 row 'Interval'	agree	found	
+P02	registered_params.yaml agrees with section 8.7 row 'B, registered two-level'	agree	found	
+P03	registered_params.yaml agrees with section 8.7 row 'B, learner × item'	agree	found	
+P04	registered_params.yaml agrees with section 8.7 row 'B, H5, first-week'	agree	found	
+P05	registered_params.yaml agrees with section 8.7 row 'B, run C'	agree	found	
+P06	registered_params.yaml agrees with section 8.7 row 'B, Monte Carlo'	agree	found	
+P07	registered_params.yaml agrees with section 8.7 row 'First-week window'	agree	found	
+P08	registered_params.yaml agrees with section 8.7 row 'Stratified cells'	agree	found	
+P09	registered_params.yaml agrees with section 8.7 row 'H4 thresholds'	agree	found	
+P10	registered_params.yaml agrees with section 8.7 row 'Lead threshold'	agree	found	
+P11	registered_params.yaml agrees with section 8.7 row 'Equivalence bound m'	agree	found	
+P12	registered_params.yaml agrees with section 8.7 row 'pyKT fidelity margin'	agree	found	
+P13	registered_params.yaml agrees with section 8.7 row 'Cluster intervals'	agree	found	
+P14	registered_params.yaml agrees with section 8.7 row 'Class link'	agree	found	
+P15	registered_params.yaml agrees with section 8.7 row 'NaN draws'	agree	found	
+P16	registered_params.yaml agrees with section 8.7 row 'Monte Carlo flag'	agree	found	
+P17	registered_params.yaml agrees with section 8.7 row 'Balance of LP, P and R'	agree	found	
+P18	registered_params.yaml agrees with section 8.7 row 'Arithmetic identities'	agree	found	
+P19	registered_params.yaml agrees with section 8.7 row 'Invariance checks'	agree	found	
+P20	registered_params.yaml agrees with section 8.7 row 'Closure boundary'	agree	found	
+P21	registered_params.yaml agrees with section 8.7 row 'A/A flag'	agree	found	
+P22	registered_params.yaml agrees with section 8.7 row 'Freeze hard cap'	agree	found	
+P9.4A	run A bootstrap argument = 1000 (section 9.4)	agree	found	
+P9.4C	run C bootstrap argument = 2000 (section 9.4)	agree	found	
+P9.4D	run D bootstrap argument = 500 (section 9.4)	agree	found	
+P9.4E	run E bootstrap argument = 500 (section 9.4)	agree	found	
+K01	analysis/gt_analyze3.py: constant = registered 10	agree	code '10'	
+K02	analysis/p1_rank_horizon.py: constant = registered 7	agree	code '7.0'	
+K03	analysis/p1_rank_horizon.py: constant = registered 2000	agree	code '2000'	
+K04	analysis/p1_rank_horizon.py: constant = registered 50	agree	code '50'	
+K05	analysis/p1_rank_horizon.py: constant = registered 1584662400000	agree	code '1584662400000'	
+K06	analysis/pykt_fidelity.py: constant = registered 1.5	agree	code '1.5'	
+K07	analysis/title_rule.py: constant = registered 6	agree	code '6'	
+K08	analysis/h5_pool.py: constant = registered 7	agree	code '7'	
+K09	analysis/h5_pool.py: constant = registered 2000	agree	code '2000'	
+K10	title_rule.py titles and named benchmark = section 7	agree	compared	
+R01	H1 roster in registered_params.yaml = addendum	agree	found	
+R02	headline models in registered_params.yaml = addendum	agree	found	
+R03	H3/H4/H5 models in registered_params.yaml = addendum	agree	found	
+R04	H5 required cut-offs = eligible windows of Table 6.3	agree	compared	
+R05	H6 pairs = Best-LR+ minus base qDKT and qdktb	agree	compared	
+R06	m in registered_params.yaml = registration/equivalence_bound_m.txt	agree	compared	
+C24	H5 completeness: requirement matrix over eligible cut-offs (Table 6.3)	agree	h5_pool.py reads registration/table_6_3.tsv	

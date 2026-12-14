@@ -1,0 +1,8 @@
+# Addendum v2.4a-2: the section 13.2 refit switch and freeze-time fixes, committed locally before the refits run.
+# Local commit 939eab8b6bb2f80c9c29eeefc569a257a2a88da9 (parent ffdeaeef13fb451c2e61b47b9de49ffe8fd9e308), 2026-12-13 09:47:22 US Eastern; pushed later with the manifest note. refit132.sbatch is the cluster run definition (kept outside the public repo because it holds cluster paths).
+# Format: SHA-256, two spaces, path.
+bdb6c0509d85a041989835217e8d85242b4064e5c4d5001bb8b54a328e738905  models/kt25_bestlrplus_fix.py
+db642832c272d1d27d79c55f8e53421d362b9ae9e6bd9e5f30f34ffb00be7592  checks/write_attest.py
+cadc9e7d22aba533a8e281312b6a7159a9e6359b7201e7cb9bd65507aaa5201b  checks/freeze_time.py
+d261372c2406c58bfec8a89c7d067a6e14e6b18cbb8e0b6e7520820e7f10c30a  checks/test_v24a_fixtures.py
+e30d616157994f2f61229d1841f948be87d96db52d5eacd7a118b3cc69df7dff  cluster/refit132.sbatch

@@ -1,0 +1,66 @@
+{
+ "kt17_more.py:dkt": {
+  "detail": {
+   "grad_at_restored_targets": [
+    -0.0012677249033004045,
+    -0.0013055868912488222,
+    0.0013634574133902788,
+    -0.0014131669886410236,
+    -0.0013973739696666598,
+    0.001385690993629396,
+    -0.0014191207010298967,
+    -0.00133016356267035
+   ],
+   "per_position_loss_at_restored_targets": [
+    0.6354934573173523,
+    0.6623711585998535,
+    0.704901397228241,
+    0.7429362535476685,
+    0.7306948900222778,
+    0.7217346429824829,
+    0.7475902438163757,
+    0.6802126169204712
+   ],
+   "train_one_position_rows": 2,
+   "train_problems": [],
+   "train_two_position_rows": 8,
+   "valid_two_position_keys_expected": 2,
+   "valid_two_position_keys_scored": 2
+  },
+  "executed_sha256": "6b56949e757ddfae5a11d46ca792e794b964b74eccff6513c1364ce5d2f1d3ac",
+  "pass": true,
+  "script_sha256": "b4e6e7988db72f552daca55cf13583f26e6032743eb482c4f8f0ff7e6aa37bbc"
+ },
+ "kt17_more.py:sakt": {
+  "detail": {
+   "grad_at_restored_targets": [
+    -0.0006105896318331361,
+    -0.0006361968698911369,
+    0.0024217532481998205,
+    -0.0009148413082584739,
+    -0.0008701270562596619,
+    0.0019822060130536556,
+    -0.0006937619182281196,
+    -0.0007855405565351248
+   ],
+   "per_position_loss_at_restored_targets": [
+    0.25686678290367126,
+    0.26922550797462463,
+    2.287405490875244,
+    0.41461604833602905,
+    0.38981392979621887,
+    1.329530119895935,
+    0.29757845401763916,
+    0.34451428055763245
+   ],
+   "train_one_position_rows": 2,
+   "train_problems": [],
+   "train_two_position_rows": 8,
+   "valid_two_position_keys_expected": 2,
+   "valid_two_position_keys_scored": 2
+  },
+  "executed_sha256": "6b56949e757ddfae5a11d46ca792e794b964b74eccff6513c1364ce5d2f1d3ac",
+  "pass": true,
+  "script_sha256": "b4e6e7988db72f552daca55cf13583f26e6032743eb482c4f8f0ff7e6aa37bbc"
+ }
+}

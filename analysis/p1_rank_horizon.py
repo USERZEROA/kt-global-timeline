@@ -20,6 +20,12 @@ python -I p1_rank_horizon.py <kit> [q=70] [B=500]
 Addendum v2.2 switches (all off by default; off = the version 2.1 code paths): EXTRA_DS, ONLY_DS, ASSERT_KEYS, RANK_PAIR_CI
 [RANK_PAIR_MODELS, RANK_PAIR_MASK, RANK_PAIR_STRATA, RANK_PAIR_FOLDBOOT], H5 / H5_ONLY [H5_SHARED_S], SEGMENTS [CLOSURE_MS],
 FIRST_ATTEMPT, HORIZON_ALL, NAN_SAFE_CI, CELL_RULE, V22_B. See ADDENDUM_v2_2.md.
+
+Addendum v2.4 switches (all off by default; off = the v2.2 code paths and outputs): FITDRAWS_OUT (with H5 or
+H5_ONLY: per-fit window draws for h5_pool.py), RANK_PAIR_DIR, RANK_PAIR_STEPS, RANK_PAIR_XSTRATA, RANK_PAIR_PREFIX
+[RANK_PAIR_PREFIX_UNKNOWN], RANK_PAIR_SEEDS, RANK_PAIR_PUBLISHED=<tsv>, V24_MANIFEST [V24_BINDING, V24_RUN_ID,
+V24_SNAPSHOT, V24_DROPPED, V24_GUARD_REPORT] (analysis/manifest_guard.py). RANK_PAIR_FOLDBOOT=1 now takes one fold draw per benchmark and draw, shared by
+both arms and every model (Addendum v2.2 sections 6.4 and 8.6).
 """
 import json
 import sys
@@ -73,6 +79,62 @@ PAIR_FOLDBOOT = os.environ.get("RANK_PAIR_FOLDBOOT") == "1"                     
 SEGMENTS = [s_ for s_ in os.environ.get("SEGMENTS", "").split(",") if s_]            # closure (2020-03-20), week1, horizon (0-7/7-30/30+ d)
 CLOSURE_MS = float(os.environ.get("CLOSURE_MS", "1584662400000"))                  # 2020-03-20 00:00 UTC in ms (set only by the fixture test)
 assert PAIR_MASK in ("", "seen10") and all(s_ in ("closure", "week1", "horizon") for s_ in SEGMENTS), "RANK_PAIR_MASK / SEGMENTS"
+# ---- addendum v2.4: every switch below is off by default; with none set, the v2.2 code paths and outputs are unchanged ----
+# (RANK_PAIR_FOLDBOOT=1 itself changes, as section 8.6 of Addendum v2.2 registers: one fold draw per benchmark and draw.)
+import re  # noqa: E402
+FITDRAWS_OUT = os.environ.get("FITDRAWS_OUT", "")                                   # H5 path: per-fit draws of S and G (interface S3)
+PAIR_DIR = os.environ.get("RANK_PAIR_DIR") == "1"                                    # directional flip fields next to `flipped` (section 4.5)
+PAIR_STEPS = os.environ.get("RANK_PAIR_STEPS") == "1"                                # H6 steps through G (section 6.4, item 35)
+PAIR_XSTRATA = os.environ.get("RANK_PAIR_XSTRATA") == "1"                            # H6 S x PG exposure strata and interactions (6.4, item 4)
+PAIR_PREFIX = os.environ.get("RANK_PAIR_PREFIX") == "1"                              # H6 by use of the PG prefixes (6.4, item 36)
+PAIR_SEEDS = os.environ.get("RANK_PAIR_SEEDS") == "1"                                # H6 all-seed, common-seed and per-seed columns (item 37)
+PREFIX_UNKNOWN = [m for m in os.environ.get("RANK_PAIR_PREFIX_UNKNOWN", "").split(",") if m]   # models whose prefix use is unknown
+PUBLISHED = os.environ.get("RANK_PAIR_PUBLISHED", "")                               # registration/published_rankings.tsv: three-step attribution (6.4)
+H6_PAIRS = [("bestlrplus", "qdkt"), ("bestlrplus", "qdktb")]                         # section 4.5: Best-LR+ minus the comparison model
+GUARD, ROLE, PENDING = None, {}, []                                                  # V24_MANIFEST: prediction files read through the manifest guard (S8)
+if os.environ.get("V24_MANIFEST"):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import manifest_guard  # noqa: E402
+    GUARD = manifest_guard.from_env()
+IDENT_TOL = 1e-8                                                                     # section 8.7: identity tolerance (AUC)
+
+
+H6_K = len(H6_PAIRS)                                                                 # Bonferroni over both H6 interactions (l.327), fixed
+
+
+def bonf_joint(v, K=H6_K):
+    """joint 95% bounds of one of the K interactions: percentiles 2.5/K and 100 - 2.5/K of the valid draws; K stays 2 when only
+    one H6 pair has a supported interaction (coordinator decision on C-9)"""
+    v = np.asarray(v, np.float64); ok = ~np.isnan(v)
+    return [float(np.percentile(v[ok], 2.5 / K)), float(np.percentile(v[ok], 100 - 2.5 / K))] if ok.any() else [None, None]
+
+
+def seed_of(path):
+    """seed of a prediction file: '_none_s<k>_test' -> k, deterministic models and seed 0 -> 0"""
+    m_ = re.search(r"_none(_s(\d+))?_test_fold", path.name)
+    return int(m_.group(2)) if m_ and m_.group(2) else 0
+
+
+def dir_flip(e):
+    """section 4.5 and the census (item 34): 'S<0<X' when d_std < 0 with its upper end below zero and d_X > 0 with its lower
+    end above zero; 'S>0>X' for the mirror; None otherwise (a missing end or an end exactly at zero does not pass)"""
+    cs, cx = e.get("d_std_ci"), e.get("d_X_ci")
+    if not cs or not cx or cs[0] is None or cx[0] is None:
+        return None
+    if e["d_std"] < 0 and cs[1] < 0 and e["d_X"] > 0 and cx[0] > 0:
+        return "S<0<X"
+    if e["d_std"] > 0 and cs[0] > 0 and e["d_X"] < 0 and cx[1] < 0:
+        return "S>0>X"
+    return None
+
+
+def add_dir(pairs):
+    """adds flip_dir and flipped_dir to every pair entry (RANK_PAIR_DIR); the v2.2 `flipped` is kept"""
+    for k_, e in pairs.items():
+        if "d_std" in e:
+            e["flip_dir"] = dir_flip(e); e["flipped_dir"] = e["flip_dir"] is not None
+            e["h6_rule"] = e["flip_dir"] == "S<0<X" if k_.split("|")[0] == "bestlrplus" else None
+    return pairs
 
 
 def rng_for(*parts):
@@ -86,6 +148,15 @@ def auc_b(order, s, y, lidx, W):
     out = np.empty(W.shape[0])
     for b in nb.prange(W.shape[0]):
         out[b] = SG.wauc(order, s, y, W[b][lidx].astype(np.float64))
+    return out
+
+
+@nb.njit(parallel=True, cache=True)
+def auc_b_li(order, s, y, lidx, iidx, WL, WI):
+    """addendum v2.4: AUC under learner x item weights, event weight = learner multiplicity x item multiplicity"""
+    out = np.empty(WL.shape[0])
+    for b in nb.prange(WL.shape[0]):
+        out[b] = SG.wauc(order, s, y, WL[b][lidx].astype(np.float64) * WI[b][iidx].astype(np.float64))
     return out
 
 
@@ -109,6 +180,10 @@ def files(ds, model, arm, f):
             p = next((c for c in cands if c.exists() and (FREEZE is None or c.stat().st_mtime < FREEZE)), None)
             if p:
                 out.append(p)
+            if p and GUARD is not None:                # addendum v2.4: the S8 role each file is read as
+                ROLE[p] = {"benchmark": ds, "model_variant": model, "canonical_arm": {"std": "S", "gt": "G", "r": "R", "p": "P", "pg": "PG",
+                           "v": "V"}[arm], "q": None if arm == "std" else q, "fold": f, "seed": {"": 0, "_s1": 1, "_s2": 2}[st],
+                           "R_draw": suf[1:] if arm == "r" else None}
     return out
 
 
@@ -163,7 +238,7 @@ for ds in DS:
     dec = np.quantile(post_all - T, np.linspace(0, 1, 11))
     rng = np.random.default_rng(2026)
     W = rng.multinomial(len(ul), np.full(len(ul), 1.0 / len(ul)), size=B).astype(np.int32)
-    if PAIR_X or H5 or FIRST_ATTEMPT or SEGMENTS:      # addendum v2.2: one learner resample for the v2.2 statistics; it depends only on
+    if PAIR_X or H5 or FIRST_ATTEMPT or SEGMENTS or PUBLISHED:      # addendum v2.2: one learner resample for the v2.2 statistics; it depends only on
         W22 = np.random.default_rng([2026, 22]).multinomial(len(ul), np.full(len(ul), 1.0 / len(ul)), size=B22).astype(np.int32)  # the test learners, so every cut-off shares it
     cache, ref_keys, item_counts = {}, {}, {}
     if FIRST_ATTEMPT:                                  # addendum v2.2: learner-level flags over all of a learner's rows, in file order
@@ -188,11 +263,30 @@ for ds in DS:
             item_counts[f] = c
         return item_counts[f]
 
+    arm_counts = {}
+
+    def counts_arm(f, d):                              # addendum v2.4: item occurrences in the fitting rows (folds other than f) of split d
+        if (f, d) not in arm_counts:
+            tv = pd.read_csv(kit / "pykt-toolkit" / "data" / d / "train_valid_sequences_quelevel.csv", usecols=["fold", "questions"])
+            v_ = np.concatenate([np.array(s.split(","), np.int64) for fo, s in zip(tv["fold"], tv["questions"].astype(str)) if fo != f])
+            v_ = v_[v_ >= 0]
+            arm_counts[(f, d)] = np.bincount(v_) if len(v_) else np.zeros(1, np.int64)
+        return arm_counts[(f, d)]
+
+    def occ_of(f, d, x):                               # occurrences of each event's target item in those rows
+        a_ = counts_arm(f, d); qq = x["q"].astype(np.int64); ok = (qq >= 0) & (qq < len(a_))
+        return np.where(ok, a_[np.where(ok, qq, 0)], 0)
+
     def load(path, f, m, side="post"):
         key = (path, side)
         if key not in cache:
-            A = np.load(path); ro, po = A[0].astype(np.int64), A[1].astype(np.int64)
-            t = np.array([Tt[r_][p_] for r_, p_ in zip(ro, po)]); mk = (t >= T) if side == "post" else ((t >= 0) & (t < T))
+            if GUARD is None:
+                A = np.load(path)
+            else:                                      # addendum v2.4: the bytes used are the bytes whose SHA-256 was checked
+                import io
+                A = np.load(io.BytesIO(GUARD.read_bytes(path, ROLE[path])[1]))
+            ro, po = A[0].astype(np.int64), A[1].astype(np.int64)
+            t = np.array([Tt[r_][p_] for r_, p_ in zip(ro, po)]); mk = (t >= T) if side == "post" else (np.ones(len(t), bool) if side == "all" else ((t >= 0) & (t < T)))
             ro, po, p, y, t = ro[mk], po[mk], A[2][mk].astype(np.float64), A[3][mk].astype(np.float64), t[mk]
             k = ro * 1000 + po; o = np.argsort(k); ro, po, p, y, k, t = ro[o], po[o], p[o], y[o], k[o], t[o]
             yy = np.array([Yt[r_][p_] for r_, p_ in zip(ro, po)]); qq = np.array([Qt[r_][p_] for r_, p_ in zip(ro, po)])
@@ -239,7 +333,7 @@ for ds in DS:
     print(f"\n=== {ds} (q={q}%, T={T:.0f}, {col}); post-T test events")
 
     # ---------- ranking agreement ----------
-    for X in (() if H5_ONLY else ("gt", "r", "p", "pg", "v")):
+    for X in (() if H5_ONLY or PUBLISHED else ("gt", "r", "p", "pg", "v")):
         inc = [m for m in models if any(avail[m]["std"][f] and avail[m][X][f] for f in range(5))]
         while inc:
             F = [f for f in range(5) if all(avail[m]["std"][f] and avail[m][X][f] for m in inc)]
@@ -338,6 +432,10 @@ for ds in DS:
                     di = [fold_auc(i, a, f) for f in Fp]; dj = [fold_auc(j, a, f) for f in Fp]
                     e[tag] = 100 * (float(np.mean([u[0] for u in di])) - float(np.mean([u[0] for u in dj])))
                     e[tag + "_ci"], e[tag + "_boot_nan"] = ci_v22(100 * (np.mean([u[1] for u in di], axis=0) - np.mean([u[1] for u in dj], axis=0)))
+                    if PAIR_DIR:                       # addendum v2.4: tail shares of section 6.9 on the valid draws (<= 0 and >= 0)
+                        v_ = 100 * (np.mean([u[1] for u in di], axis=0) - np.mean([u[1] for u in dj], axis=0)); v_ = v_[~np.isnan(v_)]
+                        e[tag + "_tail_le0"] = float(np.mean(v_ <= 0)) if len(v_) else None
+                        e[tag + "_tail_ge0"] = float(np.mean(v_ >= 0)) if len(v_) else None
                 excl = [c[0] is not None and (c[0] > 0 or c[1] < 0) for c in (e["d_std_ci"], e["d_X_ci"])]
                 e["flipped"] = bool(np.sign(e["d_std"]) * np.sign(e["d_X"]) < 0 and all(excl))   # opposite signs, both intervals exclude 0
                 pairs22[f"{i}|{j}"] = e
@@ -359,21 +457,31 @@ for ds in DS:
                 return (n_ >= lo) & (n_ <= hi)
             return sel
 
+        fb_draw = {}
+
         def pair_table(X, sel, sname, pairs, foldboot=False):
-            """the H6 rule on a subset of events (sel) or with folds resampled as well (foldboot, same fold draw for both
-            models and both arms of a pair)"""
+            """the H6 rule on a subset of events (sel) or with folds resampled as well (foldboot). Addendum v2.4 (section 6.4,
+            item 6, registered by Addendum v2.2 section 8.6): each draw takes one draw of the five original fold indices per
+            benchmark, from the stream of the benchmark and the statistic, shared by both arms and by every model; a pair
+            that lacks one of the five original folds is not evaluable in this version"""
             out = {}
+            if foldboot and X not in fb_draw:
+                fb_draw[X] = rng_for(ds, "v24.h6.foldboot", X).integers(0, 5, size=(B22, 5))
             for i, j in pairs:
                 Fp = [f for f in range(5) if all(avail[mm]["std"][f] and avail[mm][X][f] for mm in (i, j))]
                 if not Fp:
                     continue
                 e = {"folds": Fp}
-                fpick = rng_for(ds, "foldboot", X, i, j).integers(0, len(Fp), size=(B22, len(Fp))) if foldboot else None
+                if foldboot and Fp != [0, 1, 2, 3, 4]:
+                    e["foldboot_evaluable"] = False; e["reason"] = "missing_fold"
                 for a, tag in (("std", "d_std"), (X, "d_X")):
                     di = [fold_auc(i, a, f, sel, sname) for f in Fp]; dj = [fold_auc(j, a, f, sel, sname) for f in Fp]
                     e[tag] = 100 * (float(np.mean([u[0] for u in di])) - float(np.mean([u[0] for u in dj])))
                     dd = np.stack([u[1] for u in di]) - np.stack([u[1] for u in dj])          # [folds, B22]
-                    vb = dd[fpick, np.arange(B22)[:, None]].mean(1) if foldboot else dd.mean(0)
+                    if foldboot and Fp != [0, 1, 2, 3, 4]:
+                        e[tag + "_ci"], e[tag + "_boot_nan"] = [None, None], B22
+                        continue
+                    vb = dd[fb_draw[X], np.arange(B22)[:, None]].mean(1) if foldboot else dd.mean(0)
                     e[tag + "_ci"], e[tag + "_boot_nan"] = ci_v22(100 * vb)
                 excl = [c[0] is not None and (c[0] > 0 or c[1] < 0) for c in (e["d_std_ci"], e["d_X_ci"])]
                 e["flipped"] = bool(np.sign(e["d_std"]) * np.sign(e["d_X"]) < 0 and all(excl))
@@ -392,8 +500,257 @@ for ds in DS:
                                                           for lo, hi, nm in ((0, 0, "0"), (1, 9, "1-9"), (10, 10 ** 12, "10+"))}
             if PAIR_FOLDBOOT:                          # secondary 6: two-level flip rule
                 pt = pair_table(X, None, "", allpairs, foldboot=True)
-                res.setdefault("pair_ci_foldboot", {})[X] = {"B": B22, "pairs_flipped": int(sum(e["flipped"] for e in pt.values())), "pairs": pt}
+                res.setdefault("pair_ci_foldboot", {})[X] = {"B": B22, "pairs_flipped": int(sum(e["flipped"] for e in pt.values())), "pairs": pt,
+                                                            "fold_stream": f"v24.h6.foldboot|{X}",
+                                                            "fold_draw_sha256": hashlib.sha256(np.ascontiguousarray(fb_draw[X]).tobytes()).hexdigest()}
                 print(f"  paired intervals std vs {X}, folds resampled too: flipped " + (", ".join(k_ for k_, e in pt.items() if e["flipped"]) or "none"))
+
+        # ---------- addendum v2.4: H6 additions (section 6.4; secondary analyses 4, 35, 36, 37); each behind its own switch ----------
+        if PAIR_DIR:                                   # directional flip fields (section 4.5); `flipped` keeps the v2 wording
+            for key_ in ("pair_ci", "pair_ci_seen10", "pair_ci_foldboot"):
+                for v_ in res.get(key_, {}).values():
+                    add_dir(v_["pairs"]); v_["pairs_flipped_dir"] = int(sum(e.get("flipped_dir", False) for e in v_["pairs"].values()))
+            for v_ in res.get("pair_ci_strata", {}).values():
+                for pt_ in v_.values():
+                    add_dir(pt_)
+        h6p = [(i, j) for i, j in H6_PAIRS if i in pm and j in pm]
+
+        def margin(i, j, a, F, sel=None, sname=""):
+            """model i minus model j under arm a on folds F (equal weights, replicates averaged in the fold): point and draws, points"""
+            di = [fold_auc(i, a, f, sel, sname) for f in F]; dj = [fold_auc(j, a, f, sel, sname) for f in F]
+            return (100 * (float(np.mean([u[0] for u in di])) - float(np.mean([u[0] for u in dj]))),
+                    100 * (np.mean([u[1] for u in di], axis=0) - np.mean([u[1] for u in dj], axis=0)))
+
+        def put(e, name, pt_, v_):
+            e[name] = pt_; e[name + "_ci"], e[name + "_boot_nan"] = ci_v22(v_)
+
+        def passes_dir(pS, cS, pX, cX):                # Best-LR+ below zero under S and above zero under X (section 4.5)
+            return bool(cS[0] is not None and cX[0] is not None and pS < 0 and cS[1] < 0 and pX > 0 and cX[0] > 0)
+
+        def support(m, F, sel, a="std"):               # events de-duplicated across folds, learners, both classes in every fold
+            ks, ls, both, per = set(), set(), True, {}
+            for f in F:
+                x = load(avail[m][a][f][0], f, m); s = sel(f, x)
+                ks.update(x["k"][s].tolist()); ls.update(x["li"][s].tolist()); both &= len(np.unique(x["y"][s])) == 2
+                per[f] = {"n_events": int(s.sum()), "n_pos": int((x["y"][s] == 1).sum()), "n_neg": int((x["y"][s] == 0).sum())}
+            return {"n_events_dedup": len(ks), "n_learners": len(ls), "both_classes_every_fold": bool(both), "per_fold": per,
+                    "supported": bool(len(ks) >= MIN_EVENTS and len(ls) >= MIN_LEARNERS and both)}
+        F5 = [0, 1, 2, 3, 4]
+
+        if PAIR_STEPS and "gt" in ARMS:                # steps through G: dG - dS and dX - dG on the same post-T keys
+            res["pair_steps_v24"] = {}
+            for X in PAIR_X:
+                st_ = {}
+                for i, j in h6p:
+                    F = [f for f in range(5) if all(avail[mm][a][f] for mm in (i, j) for a in ("std", "gt", X))]
+                    if not F:
+                        st_[f"{i}|{j}"] = {"folds": [], "evaluable": False, "reason": "missing_fold"}
+                        continue
+                    (pS, vS), (pG, vG), (pX, vX) = (margin(i, j, a, F) for a in ("std", "gt", X))
+                    e = {"folds": F, "evaluable": True}
+                    for nm, pt_, v_ in (("d_S", pS, vS), ("d_G", pG, vG), ("d_X", pX, vX), ("step1_G_minus_S", pG - pS, vG - vS),
+                                        ("step2_X_minus_G", pX - pG, vX - vG), ("total_X_minus_S", pX - pS, vX - vS)):
+                        put(e, nm, pt_, v_)
+                    ok = ~(np.isnan(vS) | np.isnan(vG) | np.isnan(vX))
+                    err = float(np.max(np.abs(((vG - vS) + (vX - vG) - (vX - vS))[ok]))) if ok.any() else 0.0
+                    e["steps_sum_max_abs_err_points"] = err; e["steps_sum_within_1e-8"] = bool(err <= 100 * IDENT_TOL)
+                    cG = e["d_G_ci"]
+                    e["wording"] = (None if not passes_dir(pS, e["d_S_ci"], pX, e["d_X_ci"]) else
+                                    "already reversed under G" if cG[0] is not None and cG[0] > 0 else
+                                    "reversed after the test learners' prefixes are added" if cG[1] is not None and cG[1] < 0 else
+                                    "intermediate order undetermined")
+                    st_[f"{i}|{j}"] = e
+                res["pair_steps_v24"][X] = {"B": B22, "pairs": st_}
+                print(f"  H6 steps through G ({X}): " + "; ".join(f"{k_}: {v_.get('wording')}" for k_, v_ in st_.items()))
+
+        if PAIR_XSTRATA:                               # exposure: occurrences of the target item in the S and PG fitting rows of the fold
+            CLS = ((0, 0, "0"), (1, 9, "1-9"), (10, 10 ** 12, "10+"))
+
+            def xsel(lo1, hi1, lo2, hi2, d1, d2):
+                def sel(f, x):
+                    n1, n2 = occ_of(f, d1, x), occ_of(f, d2, x)
+                    return (n1 >= lo1) & (n1 <= hi1) & (n2 >= lo2) & (n2 <= hi2)
+                return sel
+            res["pair_xstrata_v24"] = {}
+            for X in [x_ for x_ in PAIR_X if x_ == "pg"]:
+                d1, d2 = ds, f"{ds}_pg{q}u"
+                strata = {f"S{a}|PG{b}": xsel(la, ha, lb, hb, d1, d2) for la, ha, a in CLS for lb, hb, b in CLS}
+                strata["seenS_unseenPG"] = xsel(1, 10 ** 12, 0, 0, d1, d2); strata["seen_both"] = xsel(1, 10 ** 12, 1, 10 ** 12, d1, d2)
+                xo, inter = {}, {}
+                for i, j in h6p:
+                    if not all(avail[mm][a][f] for mm in (i, j) for a in ("std", X) for f in F5):
+                        xo[f"{i}|{j}"] = {"evaluable": False, "reason": "missing_fold"}
+                        continue
+                    e_, dv = {}, {}
+                    for sn, sel in strata.items():
+                        sp = support(i, F5, sel); e = {"support": sp}
+                        if sp["supported"]:
+                            (pS, vS), (pX, vX) = margin(i, j, "std", F5, sel, "xs:" + sn), margin(i, j, X, F5, sel, "xs:" + sn)
+                            put(e, "d_std", pS, vS); put(e, "d_X", pX, vX); put(e, "change", pX - pS, vX - vS); dv[sn] = (pX - pS, vX - vS)
+                        else:
+                            e["reason"] = "below_support"
+                        e_[sn] = e
+                    if "seenS_unseenPG" in dv and "seen_both" in dv:
+                        inter[f"{i}|{j}"] = (dv["seenS_unseenPG"][0] - dv["seen_both"][0], dv["seenS_unseenPG"][1] - dv["seen_both"][1])
+                    xo[f"{i}|{j}"] = {"strata": e_}
+                for k_, (pt_, v_) in inter.items():
+                    e = {"definition": "(dX - dS) on seenS_unseenPG minus (dX - dS) on seen_both"}; put(e, "interaction", pt_, v_)
+                    e["bonferroni_K"], e["interaction_joint_ci"] = H6_K, bonf_joint(v_)
+                    xo[k_]["interaction"] = e
+                res["pair_xstrata_v24"][X] = {"B": B22, "classes": ["0", "1-9", "10+"], "pairs": xo}
+
+        if PAIR_PREFIX:                                # learners classed by how both models of a pair used their PG prefixes
+            res["pair_prefix_v24"] = {}
+            for X in [x_ for x_ in PAIR_X if x_ == "pg"]:
+                tvp = pd.read_csv(kit / "pykt-toolkit" / "data" / f"{ds}_pg{q}u" / "train_valid_sequences_quelevel.csv", usecols=["fold", "uid"])
+                sx = {str(u): i_ for u, i_ in uix.items()}; pfs = {}
+                for u, fo in zip(tvp["uid"].astype(str), tvp["fold"]):
+                    if u in sx:
+                        pfs.setdefault(sx[u], set()).add(int(fo))
+                pfold = np.full(len(ul), -1, np.int64)                       # -1: no PG prefix row; -2: rows in several folds
+                for li_, s_ in pfs.items():
+                    pfold[li_] = next(iter(s_)) if len(s_) == 1 else -2
+
+                def use(m, f):                         # per learner: fit / valid / none / unknown for the fold-f fit of model m
+                    u_ = np.where(pfold == -1, "none", np.where(pfold == f, "valid", "fit")).astype(object)
+                    u_[pfold == -2] = "unknown"
+                    if m in PREFIX_UNKNOWN:
+                        u_[:] = "unknown"
+                    return u_
+                po = {}
+                for i, j in h6p:
+                    if not all(avail[mm][a][f] for mm in (i, j) for a in ("std", X) for f in F5):
+                        po[f"{i}|{j}"] = {"evaluable": False, "reason": "missing_fold"}
+                        continue
+                    cls_f = {}
+                    for f in F5:
+                        ui, uj = use(i, f), use(j, f)
+                        c_ = np.where(ui == uj, np.char.add(ui.astype(str), "_both"), "differently").astype(object)
+                        c_[(ui == "unknown") | (uj == "unknown")] = "unknown"
+                        cls_f[f] = c_
+                    e_ = {}
+                    for cn in ("fit_both", "valid_both", "none_both", "differently", "unknown"):
+                        sel = (lambda cn_: (lambda f, x: cls_f[f][x["li"]] == cn_))(cn)
+                        sp = support(i, F5, sel); e = {"support": sp}
+                        if sp["supported"]:
+                            (pS, vS), (pX, vX) = margin(i, j, "std", F5, sel, "pf:" + cn), margin(i, j, X, F5, sel, "pf:" + cn)
+                            put(e, "d_std", pS, vS); put(e, "d_X", pX, vX); put(e, "change", pX - pS, vX - vS)
+                            e["n_valid_draws"] = int(np.sum(~(np.isnan(vS) | np.isnan(vX))))
+                        else:
+                            e["reason"] = "below_support"
+                        e_[cn] = e
+                    tot = {f: int(len(load(avail[i]["std"][f][0], f, i)["y"])) for f in F5}
+                    add = {f: sum(e_[cn]["support"]["per_fold"][f]["n_events"] for cn in e_) for f in F5}
+                    po[f"{i}|{j}"] = {"classes": e_, "fold_events": tot, "classes_add_up": add == tot}
+                res["pair_prefix_v24"][X] = {"B": B22, "unknown_models": PREFIX_UNKNOWN,
+                                             "rule": "per fold f: a test learner's PG prefix rows in fold f -> validation of the fold-f fit; "
+                                                     "in another fold -> fitting; no PG row -> none; rows in several folds -> unknown",
+                                             "pairs": po}
+
+        if PAIR_SEEDS:                                 # all-seed, common-seed and per-seed columns of the comparison models
+            sfa2 = {}
+
+            def seed_auc(m, a, f, s):                  # point and W22 draws of the one file of seed s, or None
+                if (m, a, f, s) not in sfa2:
+                    p_ = next((p for p in avail[m][a][f] if seed_of(p) == s), None)
+                    if p_ is None:
+                        sfa2[(m, a, f, s)] = None
+                    else:
+                        x = load(p_, f, m); o = np.argsort(x["p"], kind="mergesort")
+                        sfa2[(m, a, f, s)] = (SG.wauc(o, x["p"], x["y"], np.ones(len(x["y"]))), auc_b(o, x["p"], x["y"], x["li"], W22))
+                return sfa2[(m, a, f, s)]
+
+            def seed_margin(i, j, a, seeds_):          # Best-LR+ minus the mean over seeds_ of model j's per-seed AUC, folds equal
+                bi = [fold_auc(i, a, f) for f in F5]; bj = [[seed_auc(j, a, f, s) for s in seeds_] for f in F5]
+                return (100 * float(np.mean([bi[k][0] - np.mean([u[0] for u in bj[k]]) for k in range(5)])),
+                        100 * np.mean([bi[k][1] - np.mean([u[1] for u in bj[k]], axis=0) for k in range(5)], axis=0))
+            res["pair_seeds_v24"] = {}
+            for X in PAIR_X:
+                so = {}
+                for i, j in h6p:
+                    if not all(avail[mm][a][f] for mm in (i, j) for a in ("std", X) for f in F5):
+                        so[f"{i}|{j}"] = {"evaluable": False, "reason": "missing_fold"}
+                        continue
+                    lst = {a: {str(f): sorted(seed_of(p) for p in avail[j][a][f]) for f in F5} for a in ("std", X)}
+                    common = sorted(set.intersection(*[set(v_) for a in lst for v_ in lst[a].values()]))
+                    e = {"seeds": lst, "common_seeds": common, "memberships_agree": len({tuple(v_) for a in lst for v_ in lst[a].values()}) == 1,
+                         "seed_ensemble": "not available: every output is a single run (no averaged-probability file)"}
+                    ca = {}
+                    (pS, vS), (pX, vX) = margin(i, j, "std", F5), margin(i, j, X, F5)
+                    put(ca, "d_std", pS, vS); put(ca, "d_X", pX, vX); ca["h6_rule"] = passes_dir(pS, ca["d_std_ci"], pX, ca["d_X_ci"])
+                    e["all_seed"] = ca
+                    if not common:
+                        e["common_seed"] = {"evaluable": False, "reason": "empty_seed_intersection"}
+                    else:
+                        cc = {"evaluable": True, "note": "no further seed" if common == [0] else ""}
+                        (pS, vS), (pX, vX) = seed_margin(i, j, "std", common), seed_margin(i, j, X, common)
+                        put(cc, "d_std", pS, vS); put(cc, "d_X", pX, vX); cc["h6_rule"] = passes_dir(pS, cc["d_std_ci"], pX, cc["d_X_ci"])
+                        e["common_seed"] = cc
+                    ps = {}
+                    for s in (0, 1, 2):
+                        if all(seed_auc(j, a, f, s) is not None for a in ("std", X) for f in F5):
+                            c1 = {}; (pS, vS), (pX, vX) = seed_margin(i, j, "std", [s]), seed_margin(i, j, X, [s])
+                            put(c1, "d_std", pS, vS); put(c1, "d_X", pX, vX); c1["h6_rule"] = passes_dir(pS, c1["d_std_ci"], pX, c1["d_X_ci"])
+                            ps[str(s)] = c1
+                        else:
+                            ps[str(s)] = {"evaluable": False, "reason": "missing_fold"}
+                    e["per_seed"] = ps
+                    e["reproduced_on_three_seeds"] = all(ps[str(s)].get("h6_rule", False) for s in (0, 1, 2))
+                    e["seeds_missing_or_disagreeing"] = [s for s in (0, 1, 2) if not ps[str(s)].get("h6_rule", False)]
+                    so[f"{i}|{j}"] = e
+                res["pair_seeds_v24"][X] = {"B": B22, "pairs": so}
+
+    if PUBLISHED:                                      # addendum v2.4 (section 6.4, published rankings): A - B in three steps
+        import csv as _csv
+        NAME = {"DKT": "dkt", "SAKT": "sakt", "AKT": "akt", "simpleKT": "simplekt", "sparseKT": "sparsekt", "DTransformer": "dtransformer",
+                "base qDKT": "qdkt"}
+        BENCH = {"ASSISTments 2009": "assist2009", "Algebra 2005": "algebra2005", "Bridge to Algebra 2006": "bridge2algebra2006",
+                 "NeurIPS 2020 tasks 3-4": "nips_task34", "XES3G5M": "xes3g5m", "EdNet": "ednet", "ASSISTments 2017": "assist2017"}
+        sa_ = {}
+
+        def side_auc(m, a, f, side):                   # replicates averaged in the fold; all-event AUC computed per fold directly
+            if (m, a, f, side) not in sa_:
+                pts, bvs = [], []
+                for p_ in avail[m][a][f]:
+                    x = load(p_, f, m, side); o = np.argsort(x["p"], kind="mergesort")
+                    pts.append(SG.wauc(o, x["p"], x["y"], np.ones(len(x["y"])))); bvs.append(auc_b(o, x["p"], x["y"], x["li"], W22))
+                sa_[(m, a, f, side)] = (float(np.mean(pts)), np.mean(bvs, axis=0))
+            return sa_[(m, a, f, side)]
+
+        def supports(d, c):                            # the interval lies on the side of zero of direction d
+            return bool(c[0] is not None and ((d > 0 and c[0] > 0) or (d < 0 and c[1] < 0)))
+        pub = []
+        with open(PUBLISHED if Path(PUBLISHED).is_absolute() or Path(PUBLISHED).exists() else Path(__file__).resolve().parent.parent / PUBLISHED, encoding="utf-8", newline="") as fh_:
+            for r0 in _csv.DictReader(fh_, delimiter="\t"):
+                if BENCH.get(r0["benchmark"]) != ds:
+                    continue
+                A_, B_ = NAME.get(r0["model_A"]), NAME.get(r0["model_B"]); d0 = {"A > B": 1, "B > A": -1}.get(r0["original_direction"].strip())
+                e = {"paper": r0["paper"], "model_A": r0["model_A"], "model_B": r0["model_B"], "original_direction": r0["original_direction"]}
+                if A_ is None or B_ is None or A_ not in models or B_ not in models:
+                    e.update(evaluable=False, reason="model not in this run"); pub.append(e); continue
+                if not all(avail[mm][a][f] for mm in (A_, B_) for a in ("std", "pg") for f in range(5)):
+                    e.update(evaluable=False, reason="missing_fold"); pub.append(e); continue
+                st = {}
+                for nm, a, side in (("S_all", "std", "all"), ("S_post", "std", "post"), ("PG_post", "pg", "post")):
+                    u = [side_auc(A_, a, f, side) for f in range(5)]; v = [side_auc(B_, a, f, side) for f in range(5)]
+                    st[nm] = (100 * float(np.mean([x[0] - y[0] for x, y in zip(u, v)])), 100 * np.mean([x[1] - y[1] for x, y in zip(u, v)], axis=0))
+                e["evaluable"] = True
+                for nm, (pt_, v_) in st.items():
+                    e[nm] = pt_; e[nm + "_ci"], e[nm + "_boot_nan"] = ci_v22(v_)
+                s1, s2 = st["S_post"][1] - st["S_all"][1], st["PG_post"][1] - st["S_post"][1]
+                for nm, pt_, v_ in (("step_population", st["S_post"][0] - st["S_all"][0], s1), ("step_protocol", st["PG_post"][0] - st["S_post"][0], s2)):
+                    e[nm] = pt_; e[nm + "_ci"], e[nm + "_boot_nan"] = ci_v22(v_)
+                ok_ = ~np.isnan(s1 + s2); tot = st["PG_post"][1] - st["S_all"][1]
+                e["steps_sum_within_1e-8"] = bool(np.all(np.abs((s1 + s2 - tot)[ok_]) <= 100 * IDENT_TOL))
+                if d0 is None:
+                    e["attribution"] = "only the local result (no comparable direction in the source)"
+                else:
+                    a1, a2, a3 = supports(d0, e["S_all_ci"]), supports(d0, e["S_post_ci"]), supports(-d0, e["PG_post_ci"])
+                    e["attribution"] = ("reversed by the training protocol" if a1 and a2 and a3 else
+                                        "direction changes with the scored population (step: all events -> post-T events)" if a1 and not a2 else
+                                        "not attributed")
+                pub.append(e)
+        res["published_rankings_v24"] = {"B": B22, "source": Path(PUBLISHED).name, "comparisons": pub}
 
     if SEGMENTS and is_ms:                             # addendum v2.2: gaps, Best-LR+ pairs, flips and tau on subsets of the post-T events
         segs = {}
@@ -450,6 +807,8 @@ for ds in DS:
                     pairs_s[f"{i}|{j}"] = e
                 if pairs_s:
                     sd["pairs"][X] = {"pairs_flipped": int(sum(e["flipped"] for e in pairs_s.values())), "pairs": pairs_s}
+                    if PAIR_DIR:                       # addendum v2.4: directional fields (rule 5 judges each segment by the H6 rule)
+                        add_dir(pairs_s); sd["pairs"][X]["pairs_flipped_dir"] = int(sum(e["flipped_dir"] for e in pairs_s.values()))
                 inc = [m for m in pm_ if any(avail[m]["std"][f] and avail[m][X][f] for f in range(5))]
                 F = []
                 while inc:                             # as in the ranking: drop the model with the fewest folds until a fold is common
@@ -468,6 +827,64 @@ for ds in DS:
                   + "; ".join(f"{X}: flipped {v['pairs_flipped']}" for X, v in sd["pairs"].items())
                   + "; " + "; ".join(f"tau {X} {v['tau']:.3f} {fmt_ci(v['tau_ci'])}" for X, v in sd["tau"].items()))
 
+    def h5_fitdraws(h5):
+        """addendum v2.4: for every model of the H5 output, every S and G file of every fold, the AUC on the window with unit
+        weights (index 0) and in each draw (1..B22), written in the layout of interface S3. Family v22: the W22 learner draws
+        of the registered interval. Family learner_item: learners from default_rng([2026, 23]) and one item resample from
+        the stream of the benchmark and 'v24.h5.items', over the item IDs of every eligible first-week window of the
+        benchmark (scored test positions, 2,000 events / 50 learners), so that the item draw is the same at every cut-off
+        (section 6.7); items outside that set keep weight 1 (they occur only in ineligible windows). Positive and negative
+        counts per fit and fold are in the sidecar (section 6.3, single-class windows)."""
+        SMt = [np.array([int(v) for v in s.split(",")]) for s in te["selectmasks"].astype(str)]
+        elig, its = [], set()
+        for qq in ("50", "60", "70", "80", "90"):
+            inf_ = kit / "pykt-toolkit" / "data" / f"{ds}_gt{qq}" / "gt_info.json"
+            if not inf_.exists():
+                continue
+            Tq = json.load(open(inf_))["T"]; n_, ls_, iw = 0, set(), []
+            for r_ in range(len(te)):
+                yy, tt, qv, sm = Yt[r_], Tt[r_], Qt[r_], SMt[r_]
+                ok = (yy[:-1] != -1) & (yy[1:] != -1) & (sm[1:] != -1) & (tt[1:] >= Tq) & (tt[1:] < Tq + H5_DAYS * DAY)
+                if ok.any():
+                    n_ += int(ok.sum()); ls_.add(uid_row[r_]); iw.append(qv[1:][ok])
+            if n_ >= MIN_EVENTS and len(ls_) >= MIN_LEARNERS:
+                elig.append(qq); its.update(np.concatenate(iw).tolist())
+        IT = np.array(sorted(its), np.int64)
+        WL = np.random.default_rng([2026, 23]).multinomial(len(ul), np.full(len(ul), 1.0 / len(ul)), size=B22).astype(np.int32)
+        WI = (rng_for(ds, "v24.h5.items").multinomial(len(IT), np.full(len(IT), 1.0 / len(IT)), size=B22).astype(np.int32)
+              if len(IT) else np.zeros((B22, 0), np.int32))
+        WIx = np.concatenate([WI, np.ones((B22, 1), np.int32)], axis=1)   # last column: items outside the set
+        sha = lambda a_: hashlib.sha256(np.ascontiguousarray(a_).tobytes()).hexdigest()   # noqa: E731
+        run_id = f"h5_q{q}{OUT_SUFFIX}"                # not V24_RUN_ID: the launcher sets that for every run
+        arr = {"v22": {}, "learner_item": {}}; ent = {}
+        for m in h5["models"]:
+            for a in ("std", "gt"):
+                for f in range(5):
+                    for p_ in avail[m][a][f]:
+                        x = load(p_, f, m); s = (x["t"] >= 0) & (x["t"] < H5_DAYS * DAY)
+                        p, y, li, it_ = x["p"][s], x["y"][s], x["li"][s], x["q"][s].astype(np.int64)
+                        if len(IT):
+                            pos_ = np.minimum(np.searchsorted(IT, it_), len(IT) - 1); ii = np.where(IT[pos_] == it_, pos_, len(IT))
+                        else:
+                            ii = np.zeros(len(it_), np.int64)
+                        o = np.argsort(p, kind="mergesort"); pt = SG.wauc(o, p, y, np.ones(len(y)))
+                        k_ = f"{ds}|{m}|{'S' if a == 'std' else 'G'}|q{q}|f{f}|s{seed_of(p_)}|week1"
+                        arr["v22"][k_] = np.concatenate([[pt], auc_b(o, p, y, li, W22)])
+                        arr["learner_item"][k_] = np.concatenate([[pt], auc_b_li(o, p, y, li, ii.astype(np.int64), WL, WIx)])
+                        ent[k_] = {"model": m, "arm": "S" if a == "std" else "G", "q": q, "fold": f, "rep": f"s{seed_of(p_)}",
+                                   "seed": seed_of(p_), "rdraw": None, "mask": "week1", "n_events": int(s.sum()),
+                                   "n_pos": int((y == 1).sum()), "n_neg": int((y == 0).sum()), "n_learners": int(len(np.unique(li))),
+                                   "entry_id": None, "file": str(p_.relative_to(kit)) if kit in p_.parents else p_.name,
+                                   "file_sha256": hashlib.sha256(p_.read_bytes()).hexdigest()}
+        od = Path(FITDRAWS_OUT) if Path(FITDRAWS_OUT).is_absolute() else kit / FITDRAWS_OUT   # relative: under the kit
+        for fam, W_ in (("v22", W22), ("learner_item", WL)):
+            base = od / f"fitdraws__{run_id}__{ds}__{fam}"
+            side = {"schema": "S3/1", "run_id": run_id, "benchmark": ds, "family": fam, "B": B22, "q": q, "T": T,
+                    "learner_resample_sha256": sha(W_), "test_learners_sha256": h5["test_learners_sha256"], "entries": ent,
+                    "extra": {"item_set": IT.tolist(), "item_set_sha256": sha(IT), "item_draw_sha256": sha(WI),
+                              "item_stream": "v24.h5.items", "eligible_windows_from_test_file": elig} if fam == "learner_item" else {}}
+            PENDING.append((base, arr[fam], side))     # written after the guard's count check, with the other outputs
+
     if H5:                                             # (c) H5: S-G in the first 7 days after T, without R (pooled by h5_pool.py)
         h5 = {"q": q, "T": T, "time_column": col, "B": B22, "n_test_learners": int(len(ul)),
               "test_learners_sha256": hashlib.sha256("\n".join(map(str, ul)).encode()).hexdigest(),
@@ -485,6 +902,8 @@ for ds in DS:
                         h5_vec[f"{ds}__{m}__{a}"] = v
                     print(f"  {m:9s} H5 first {H5_DAYS:.0f} days: gap {r_['gap']:+.2f} {fmt_ci(r_['gap_ci'])} n={r_['n_events']} "
                           f"learners={r_['n_learners']} {'' if r_['passes_rule'] else '(below the 2,000-event / 50-learner rule)'}")
+            if FITDRAWS_OUT:                           # addendum v2.4 (section 6.3, rule 1): per-fit draws on the window for h5_pool.py
+                h5_fitdraws(h5)
         h5_all[ds] = h5
 
     if FIRST_ATTEMPT and not H5_ONLY:                  # S-G on first attempts with learner-level definitions
@@ -541,7 +960,7 @@ for ds in DS:
                 r_["passes_rule"] = bool(r_["n_events"] >= MIN_EVENTS and r_["n_learners"] >= MIN_LEARNERS)
             return r_
 
-    for m in (() if H5_ONLY else [m_ for m_ in HZ_MODELS if not HORIZON_ALL or m_ in models]):
+    for m in (() if H5_ONLY or PUBLISHED else [m_ for m_ in HZ_MODELS if not HORIZON_ALL or m_ in models]):
         hz = {}
         for lo, hi, name in hb:
             lo_, hi_ = (lo * DAY, hi * DAY) if is_ms else (lo, hi)
@@ -585,6 +1004,13 @@ for ds in DS:
         if dc:
             print(f"  {m:9s} deciles gap: " + " ".join(f"{v['gap']:+.1f}" for v in dc.values()))
     out_all[ds] = res
+if GUARD is not None:                                  # addendum v2.4: files read = the run's expected entries, before any output
+    GUARD.finish()
+for base, arr_, side in PENDING:                       # addendum v2.4: per-fit draws (FITDRAWS_OUT)
+    base.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(base.with_suffix(".npz"), **arr_)
+    with open(base.with_suffix(".json"), "w") as fo:
+        json.dump(side, fo, indent=1, sort_keys=True)
 (R / "p1n").mkdir(exist_ok=True)
 if not H5_ONLY:
     json.dump(out_all, open(R / "p1n" / f"p1_rank_horizon_q{q}{OUT_SUFFIX}.json", "w"), indent=1, default=float)

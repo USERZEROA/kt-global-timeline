@@ -1,0 +1,9 @@
+# Paper 1: retry of the 30 X1 Best-LR+ fits under section 4.2(b), timestamped before the run.
+# The fits of 2026-12-12 trained but never wrote predictions (kt25 does not create its output dir; the wrapper ended with echo and hid the error); V2_FREEZE (2026-12-13 09:52:38 US Eastern) did not account for these directly submitted jobs.
+# The retry runs the 30 registered commands unchanged except --out (a post-freeze root; write_attest refuses the registered root after V2_FREEZE), under write-time attestation; outputs are captured by capture_addendum.py into a supplement manifest.
+# Staging repo working tree, not committed. Format: SHA-256, two spaces, path.
+1036a713df5665c6bc44a188d214bafb3bd5bdb37ef4e0b2574d06df899c6d7a  checks/x1_bestlr_retry.sbatch
+d573ec7f6dc036b3efd572a0f32bd0dfeb60c560588acecd3f798c35ac352fa2  checks/test_x1_retry.py
+e072b04063b0ee445724517d67bfafdb466a577b296735c671a552eff3cb1407  checks/capture_addendum.py
+672dba39a12e78ed0292fdade0b7462410fe757eb67d3f2697b4ebede6af29c2  checks/freeze_time.py
+db642832c272d1d27d79c55f8e53421d362b9ae9e6bd9e5f30f34ffb00be7592  checks/write_attest.py

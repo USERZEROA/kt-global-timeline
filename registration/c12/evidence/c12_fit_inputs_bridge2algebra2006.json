@@ -1,0 +1,155 @@
+{
+ "bridge2algebra2006": {
+  "arm": "S",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7768,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_gt50": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "50",
+  "rows": 4069,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_gt60": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "60",
+  "rows": 4815,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_gt70": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5551,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_gt80": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "80",
+  "rows": 6319,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_gt90": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "90",
+  "rows": 7041,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_lp70": {
+  "arm": "LP",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5484,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_p70": {
+  "arm": "P",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5593,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_pg70u": {
+  "arm": "PG",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 6910,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_r70": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5448,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_r70b": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5442,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_r70c": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5429,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_v70f0": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7369,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_v70f1": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7342,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_v70f2": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7341,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_v70f3": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7277,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "bridge2algebra2006_v70f4": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7294,
+  "test_cache": [],
+  "test_equal": true
+ }
+}

@@ -523,14 +523,21 @@ for nm, lo, hi in (("0", 0, 0), ("1-9", 1, 9), ("10+", 10, 10 ** 9)):
     if not (e and close(e["d_std"], rec["std"][0]) and close(e["d_X_ci"], rec["X"][1], 1e-6) and e["flipped"] == flip):
         bad.append(nm)
 check("(d) RANK_PAIR_STRATA: Best-LR+ pairs only, each stratum recomputed", not bad and all("bestlrplus" in k_ for v in st_.values() for k_ in v), f"mismatch {bad}")
-fb = JE["fx"]["pair_ci_foldboot"]["pg"]["pairs"]
-bad = []
-for key in ("bestlrplus|qdkt", "akt|simplekt"):
-    i, j = key.split("|"); fd = rng_for("fx", "foldboot", "pg", i, j).integers(0, 2, size=(a.B22, 2))
-    rec, flip = pair_ref(i, j, None, "_pg70u", fd); e = fb[key]
-    if not (close(e["d_std_ci"], rec["std"][1], 1e-6) and close(e["d_X_ci"], rec["X"][1], 1e-6) and e["flipped"] == flip):
-        bad.append(key)
-check("(d) RANK_PAIR_FOLDBOOT: same fold draw for both models and arms, recomputed", not bad, f"mismatch {bad}")
+# RANK_PAIR_FOLDBOOT as changed by Addendum v2.2 section 8.6 (code of Addendum v2.4, section 6.4 and secondary 6): one draw
+# of the five original fold indices per benchmark and arm X, default_rng([2026, 22, crc32(ds), crc32("v24.h6.foldboot"),
+# crc32(X)]).integers(0, 5, (V22_B, 5)), shared by both arms and every model; a pair without all five original folds is not
+# evaluable in this version. This kit has two folds, so every pair is not evaluable here; the five-fold recomputation of
+# the intervals is in checks/test_v24_h5_h6.py (item E2).
+fbx = JE["fx"]["pair_ci_foldboot"]["pg"]; fb = fbx["pairs"]
+fd_ref = rng_for("fx", "v24.h6.foldboot", "pg").integers(0, 5, size=(a.B22, 5))
+bad = [k_ for k_, e in fb.items() if not (e.get("foldboot_evaluable") is False and e.get("reason") == "missing_fold"
+                                          and e["d_std_ci"] == [None, None] and e["d_X_ci"] == [None, None]
+                                          and e["d_std_boot_nan"] == a.B22 and e["d_X_boot_nan"] == a.B22 and e["flipped"] is False)]
+check("(d) RANK_PAIR_FOLDBOOT (v2.4): on two folds every pair is not evaluable (missing_fold), no flip",
+      len(fb) > 0 and not bad and fbx["pairs_flipped"] == 0, f"mismatch {bad}")
+check("(d) RANK_PAIR_FOLDBOOT (v2.4): one fold draw per benchmark and arm from the stream v24.h6.foldboot, hash recorded",
+      fbx.get("fold_stream") == "v24.h6.foldboot|pg"
+      and fbx.get("fold_draw_sha256") == hashlib.sha256(np.ascontiguousarray(fd_ref).tobytes()).hexdigest())
 # SEGMENTS
 sg = JE["fx"]["segments"]
 x0 = ref_load(fpath("fx", "ours", "_gt70", 0), "70")

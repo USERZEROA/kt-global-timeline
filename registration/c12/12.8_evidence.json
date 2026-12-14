@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "dtransformer": {
+   "cl_loss": 0.29362422085792766,
+   "cl_nonzero": true,
+   "switch_equals_weighted_term": true,
+   "term_lambda0": 0.0,
+   "term_lambda01": 0.029362422085792768,
+   "wrapper_config": true
+  },
+  "sparsekt": {
+   "rows_checked": 6,
+   "rows_top_k_exact": 6,
+   "top_k_kept": true,
+   "wrapper_config": true
+  }
+ },
+ "pykt_dtransformer_sha256": "81ecc17dc84366841eb1a9f695a32d3fbb70420c0bb318474ba65b4c9f2f23c3",
+ "pykt_sparsekt_sha256": "b10a203d22f831e1ff3e61f7d13e0d788591ae28df606233dda24cc889acb581",
+ "wrapper": "ours/kt17_more.py",
+ "wrapper_sha256": "663c335378034b8d1993e6c7eaa832aa5dde7e5004c740b5fff569feb2261cd9"
+}

@@ -1,0 +1,38 @@
+{
+ "slepemapy": {
+  "arm": "S",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 89177,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "slepemapy_gt70": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 61230,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "slepemapy_pg70u": {
+  "arm": "PG",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 76339,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "slepemapy_r70": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 62477,
+  "test_cache": [],
+  "test_equal": true
+ }
+}

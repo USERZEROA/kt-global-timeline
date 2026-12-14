@@ -1,0 +1,10 @@
+# Addendum v2.4a: pre-freeze checks, committed locally before any of them runs on real files.
+# Local commit ffdeaeef13fb451c2e61b47b9de49ffe8fd9e308 (parent 9de01ea1bee8cf378b2e01ea19135ecaad31495a), 2026-12-13 08:52:48 US Eastern; pushed later with the manifest note.
+# Format: SHA-256, two spaces, path.
+0d32df85b1fae6178b0aa86088d858bd78a1278499aed5b467ae48f996b42455  checks/expected_keys.py
+480526719e979f18c20ed8cd4056950d340addae6971f88d2b813e4673cd41b7  checks/write_attest.py
+88dee811a2c4f9dc42f846817df7bc3966d1ed2b21c1d008d9800f310f04e9d0  checks/read_chosen.py
+458240a11f6d4d03cdbf47f8d53f9aa6aa910558588d606e02f48dacb6b32c2c  checks/c12_bestlr.py
+ae43d37097bacd08af6e03163648fd8ec7f3c809da36c58e64865e3fbe912751  checks/freeze_time.py
+93398aeeb834ce333f619dfc462974857bd1dde6ecb0e8cc0ce26e6e672e6425  checks/test_v24a_fixtures.py
+8fa450fbe1709d382c9837739230791850cc7853e36a82858c7b5f27698f2504  registration/as2017_unscored_keys.tsv

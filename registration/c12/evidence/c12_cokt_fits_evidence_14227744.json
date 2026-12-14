@@ -1,0 +1,1190 @@
+{
+ "check_script_sha256": "74d1bc4e9d132ead3faa20e4b8853b54c2a0185caf278ce4f8bc236ebe1b0021",
+ "fits": [
+  {
+   "arm": "S",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796914973.411347,
+    "sha256": "1b39aab6147b5838a349390b3b0fb5b3d1b2fba3b5e8453088d4ac8df6251fb0",
+    "size": 13035311
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_algebra2005_f0__14179620",
+   "task_name": "p1n_cokt_algebra2005_f0"
+  },
+  {
+   "arm": "S",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796915070.913449,
+    "sha256": "ec1f7c209c0714956c0c50cfaa27c7fba5e19c6c07ec628ccb6e1cd1f21347fb",
+    "size": 13009263
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_algebra2005_f1__14175900",
+   "task_name": "p1n_cokt_algebra2005_f1"
+  },
+  {
+   "arm": "S",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796917077.647317,
+    "sha256": "5a549f0e601feefe07988e0b15bdd3f76631359902baaa5b30b0cf62c25850cb",
+    "size": 13098527
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_algebra2005_f2__14178808",
+   "task_name": "p1n_cokt_algebra2005_f2"
+  },
+  {
+   "arm": "S",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796915171.056508,
+    "sha256": "c29979fe9bcd846eb35ed236d0cdfdc29c59525b61fd56ba8e3e35d12d7948cc",
+    "size": 13174781
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_algebra2005_f3__14179051",
+   "task_name": "p1n_cokt_algebra2005_f3"
+  },
+  {
+   "arm": "S",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796915033.839341,
+    "sha256": "bb1c1648a4575a246e72cf9e7580f6c5c10168fe65e40dce603f5ee21adb8fb1",
+    "size": 13164626
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_algebra2005_f4__14179758",
+   "task_name": "p1n_cokt_algebra2005_f4"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796914814.47332,
+    "sha256": "54f8716a7eb420e8724453319e52ca9eb780868fdf7e2fdd8022f727c89f96aa",
+    "size": 7046905
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2009_f0__14179743",
+   "task_name": "p1n_cokt_assist2009_f0"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796914971.499371,
+    "sha256": "b13aefbbf215248202eb97d52cf5f769cadcbad76ecd68ae909806f04345ebf8",
+    "size": 7039226
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2009_f1__14179665",
+   "task_name": "p1n_cokt_assist2009_f1"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796915037.259263,
+    "sha256": "2f21826cdd44415eb0375305c0b4a3e3e01724a4d32c92ac0513e6431052cb9c",
+    "size": 7059771
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2009_f2__14179053",
+   "task_name": "p1n_cokt_assist2009_f2"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796915060.482571,
+    "sha256": "7469d6370b59a8be700e15fa76cdb8270c0e2fd994c5bfa8cd545cba3c8548f0",
+    "size": 7009629
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2009_f3__14179699",
+   "task_name": "p1n_cokt_assist2009_f3"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796915047.326195,
+    "sha256": "ef086f4b91c8783dab975a78ef16caf13766d2e34803fa0085ebd6d35bb100a6",
+    "size": 7031741
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2009_f4__14179684",
+   "task_name": "p1n_cokt_assist2009_f4"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796915261.800268,
+    "sha256": "f12991274c53d034eb7596c36be8837c22cad8214626f9eb5fbdbb2953c0f900",
+    "size": 16254918
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_f0__14177200",
+   "task_name": "p1n_cokt_assist2017_f0"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796915903.00123,
+    "sha256": "b4378e5e949d3c7937667e5ef656d7dd2231587ae958b56cc1c47485fa9ddfc0",
+    "size": 16262829
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_f1__14177199",
+   "task_name": "p1n_cokt_assist2017_f1"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796915914.854148,
+    "sha256": "9e5b7ee67117b4096ba78c5c525d2037192814957290a3bd37beadbe6412e947",
+    "size": 16253320
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_f2__14179603",
+   "task_name": "p1n_cokt_assist2017_f2"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796915917.409591,
+    "sha256": "5121b68aceba83c6a60dec30e41cb95b2da637ace62eadf6a55868b480919eb1",
+    "size": 16190765
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_f3__14179604",
+   "task_name": "p1n_cokt_assist2017_f3"
+  },
+  {
+   "arm": "S",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796915982.163481,
+    "sha256": "81911278649396c37867842f0db95d0f26307e13f1e71d736fa4899b11c85092",
+    "size": 16259280
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_f4__14179575",
+   "task_name": "p1n_cokt_assist2017_f4"
+  },
+  {
+   "arm": "S",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796924980.247631,
+    "sha256": "36c830615ac7a262ef2c70d3a77a780488eae6f33bf5b1be108e0f7d69d08597",
+    "size": 16171919
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_ednet_f0__14175900",
+   "task_name": "p1n_cokt_ednet_f0"
+  },
+  {
+   "arm": "S",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796925072.13178,
+    "sha256": "6736db5d8aed929ee4105bd093b769dad3b806189fc8a49feba3b5e779439d9f",
+    "size": 15950242
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_ednet_f1__14179055",
+   "task_name": "p1n_cokt_ednet_f1"
+  },
+  {
+   "arm": "S",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796925169.07389,
+    "sha256": "8fb91097259777cd771587e40a2134b350631e794a87b724529df8163d23581b",
+    "size": 16197098
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_ednet_f2__14179054",
+   "task_name": "p1n_cokt_ednet_f2"
+  },
+  {
+   "arm": "S",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796925056.27093,
+    "sha256": "c797df7aedcec40de8bb3b2adc21206df4efa95d310a6ccc9a11fc48fcc03f6f",
+    "size": 16128746
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_ednet_f3__14177691",
+   "task_name": "p1n_cokt_ednet_f3"
+  },
+  {
+   "arm": "S",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796925082.88072,
+    "sha256": "42084dad282fe79163f857abb521ef7c4ce6c6d97984d5a320fea119dc809920",
+    "size": 16062927
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_ednet_f4__14179725",
+   "task_name": "p1n_cokt_ednet_f4"
+  },
+  {
+   "arm": "S",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796925541.146946,
+    "sha256": "5e748313badc688f54567cd07910587f2c38e49bb41b5089d3b92495e79d42e4",
+    "size": 34773299
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_f0__14179620",
+   "task_name": "p1n_cokt_nips_task34_f0"
+  },
+  {
+   "arm": "S",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796925697.197481,
+    "sha256": "4cf2c0813673cee83055d172d692028311ef25c58542617dcd2419f0fbb8439a",
+    "size": 34768961
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_f1__14179638",
+   "task_name": "p1n_cokt_nips_task34_f1"
+  },
+  {
+   "arm": "S",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796925912.234479,
+    "sha256": "231b57eaf457c3f0d19df6619e4f86ac4af9df2fde8928a8151843a3238d8a8c",
+    "size": 34792795
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_f2__14177200",
+   "task_name": "p1n_cokt_nips_task34_f2"
+  },
+  {
+   "arm": "S",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796926275.0416,
+    "sha256": "6c7c39180442b19bae42b0f7b0e3d6053b36e6d8f758213ba6f1ce02ff98a517",
+    "size": 34776038
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_f3__14178808",
+   "task_name": "p1n_cokt_nips_task34_f3"
+  },
+  {
+   "arm": "S",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796926431.03467,
+    "sha256": "8fd43e5868fad75b6673186290f42074975ad97029311f48b3b5c1dc3baff270",
+    "size": 34765268
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_f4__14177200",
+   "task_name": "p1n_cokt_nips_task34_f4"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_pg70u_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796933229.999103,
+    "sha256": "b8ef296e1ffd6cc75997b4732053f8575a67c75f7e4b04479146d9d1c248fa33",
+    "size": 10960540
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005_pg70u 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_algebra2005_pg70u_f0__14179604",
+   "task_name": "p1n_pg_cokt_algebra2005_pg70u_f0"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_pg70u_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796933292.758043,
+    "sha256": "23eee1d7749591d810d4ef4eca47daa7ba94673956de52da79b02f880c147977",
+    "size": 10996709
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005_pg70u 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_algebra2005_pg70u_f1__14179454",
+   "task_name": "p1n_pg_cokt_algebra2005_pg70u_f1"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_pg70u_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796933953.247302,
+    "sha256": "028bf192631ece43d26281595a5bcc05ca56fe47f6c71541e78d161553250f1b",
+    "size": 11065533
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005_pg70u 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_algebra2005_pg70u_f2__14178808",
+   "task_name": "p1n_pg_cokt_algebra2005_pg70u_f2"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_pg70u_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796933340.350065,
+    "sha256": "a5f2c3d439d9eb51e6944951a89ae32780166e083f69a2facd58ab6d88bac844",
+    "size": 11113839
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005_pg70u 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_algebra2005_pg70u_f3__14182565",
+   "task_name": "p1n_pg_cokt_algebra2005_pg70u_f3"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "algebra2005",
+   "cache": {
+    "file": "ours_results/cokt_peers/algebra2005_pg70u_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796933333.037141,
+    "sha256": "784d26c53b2dda4742fb05d4e2a90b3102b38c40561de2ee89fd96350b586179",
+    "size": 11004653
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit algebra2005_pg70u 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_algebra2005_pg70u_f4__14179243",
+   "task_name": "p1n_pg_cokt_algebra2005_pg70u_f4"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_pg70u_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796933339.026111,
+    "sha256": "c91df5b3efcefd52ad646330f520c97018a6c6370feb0860302c794704622f58",
+    "size": 6185608
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009_pg70u 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2009_pg70u_f0__14179760",
+   "task_name": "p1n_pg_cokt_assist2009_pg70u_f0"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_pg70u_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796933347.258012,
+    "sha256": "eb15b2bb50d8a8a4478d836f407cfa33fec1e8550518ebf31c582b1ef2c0bc92",
+    "size": 6189892
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009_pg70u 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2009_pg70u_f1__14183085",
+   "task_name": "p1n_pg_cokt_assist2009_pg70u_f1"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_pg70u_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796933355.771998,
+    "sha256": "678d0ca283086aa18b77c81c721469ffe76429fdb813085681dd4e81ab968cc1",
+    "size": 6209229
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009_pg70u 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2009_pg70u_f2__14184500",
+   "task_name": "p1n_pg_cokt_assist2009_pg70u_f2"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_pg70u_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796933367.182312,
+    "sha256": "f55735f414d74df49666f857cb55cc7a581ab25388109a72ab349a00baf3cc6c",
+    "size": 6148585
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009_pg70u 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2009_pg70u_f3__14179760",
+   "task_name": "p1n_pg_cokt_assist2009_pg70u_f3"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2009",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2009_pg70u_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796933373.645271,
+    "sha256": "053a12edfd6fa84b9eafe692bf0db882464bfd0cb496640bfcaf93ebc2154750",
+    "size": 6142102
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2009_pg70u 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2009_pg70u_f4__14183085",
+   "task_name": "p1n_pg_cokt_assist2009_pg70u_f4"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_pg70u_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796933366.627312,
+    "sha256": "a1f91ab50ce57afefcaa7371a5344a2bd93d8e4f3e104fe11ad77e4d3af57feb",
+    "size": 14295225
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_pg70u 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2017_pg70u_f0__14184500",
+   "task_name": "p1n_pg_cokt_assist2017_pg70u_f0"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_pg70u_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796933401.760982,
+    "sha256": "9fac9acf22ceab7e8485d3bb4fcbe00fa83d7a4f57d8a4b6888a680c4199e013",
+    "size": 14292695
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_pg70u 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2017_pg70u_f1__14179053",
+   "task_name": "p1n_pg_cokt_assist2017_pg70u_f1"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_pg70u_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796933411.503935,
+    "sha256": "6bf660dc1033c34120b9a17d1f729f1b4c24ef2cae9aed7cde9bc303a98178f2",
+    "size": 14279935
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_pg70u 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2017_pg70u_f2__14178809",
+   "task_name": "p1n_pg_cokt_assist2017_pg70u_f2"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_pg70u_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796933419.286325,
+    "sha256": "8fb98eb407d8a4e1fb71e04aab5488b4e107b93edaf5f1df72f989dd7b03d8ba",
+    "size": 14214694
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_pg70u 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2017_pg70u_f3__14183322",
+   "task_name": "p1n_pg_cokt_assist2017_pg70u_f3"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_pg70u_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796933498.997078,
+    "sha256": "56f5b6671cfb302ec99ccf5807cb9b8da612dde69dada13147ce79394bd98359",
+    "size": 14284674
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_pg70u 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_assist2017_pg70u_f4__14179053",
+   "task_name": "p1n_pg_cokt_assist2017_pg70u_f4"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_pg70u_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796933596.77516,
+    "sha256": "df95403f9c18af73d08162982ae3e67e0138897162466541164b54738dd6f329",
+    "size": 15141510
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet_pg70u 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_ednet_pg70u_f0__14179761",
+   "task_name": "p1n_pg_cokt_ednet_pg70u_f0"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_pg70u_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796933790.689332,
+    "sha256": "042fb607970b4ffc0c2abf6b6ffaeaeb94ae5d0f71356fd4bb3dcbb5412397a7",
+    "size": 15009469
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet_pg70u 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_ednet_pg70u_f1__14179684",
+   "task_name": "p1n_pg_cokt_ednet_pg70u_f1"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_pg70u_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796933823.767012,
+    "sha256": "3fe4f56e74ef5a2cbe4bdc000c1fe10917d33a953981c55b3cd13ad555e1175f",
+    "size": 15220528
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet_pg70u 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_ednet_pg70u_f2__14179051",
+   "task_name": "p1n_pg_cokt_ednet_pg70u_f2"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_pg70u_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796934200.120992,
+    "sha256": "536a9fbf85ec067e1841b452f7b45a53b684398282394e1c6c0e707584bac748",
+    "size": 15183582
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet_pg70u 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_ednet_pg70u_f3__14179604",
+   "task_name": "p1n_pg_cokt_ednet_pg70u_f3"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "ednet",
+   "cache": {
+    "file": "ours_results/cokt_peers/ednet_pg70u_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796934354.575033,
+    "sha256": "f940ee921993174bf3f5c79608312b8cf9b6c9fa63813b106340e5d8ad31ad1d",
+    "size": 15096794
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit ednet_pg70u 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_ednet_pg70u_f4__14179454",
+   "task_name": "p1n_pg_cokt_ednet_pg70u_f4"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_pg70u_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796934387.992225,
+    "sha256": "552e2faa040687828706c143d396ac8d83214923a221a0d5b24609c05b2babae",
+    "size": 31119562
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_pg70u 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_nips_task34_pg70u_f0__14179243",
+   "task_name": "p1n_pg_cokt_nips_task34_pg70u_f0"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_pg70u_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796934391.939186,
+    "sha256": "a14e43899f42b1a94bb3a9ff731b5ac861ad411c0426169bd2eac132b7162974",
+    "size": 31119381
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_pg70u 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_nips_task34_pg70u_f1__14182565",
+   "task_name": "p1n_pg_cokt_nips_task34_pg70u_f1"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_pg70u_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796934473.216925,
+    "sha256": "59405fdcd627eb1a7bfe92804fde64f403f0d75344b8150b7c567b42bdc496a0",
+    "size": 31145702
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_pg70u 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_nips_task34_pg70u_f2__14178808",
+   "task_name": "p1n_pg_cokt_nips_task34_pg70u_f2"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_pg70u_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796934477.021889,
+    "sha256": "eb95f0c42c79fa3d679b14464815d708273dbbf5cf48dfa666fddf982467c590",
+    "size": 31142128
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_pg70u 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_nips_task34_pg70u_f3__14179454",
+   "task_name": "p1n_pg_cokt_nips_task34_pg70u_f3"
+  },
+  {
+   "arm": "PG",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_pg70u_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796934563.898072,
+    "sha256": "8532e2d86a84242dfcef90dd5e6b146ad5c400fc58c44416f82e380c476a30e7",
+    "size": 31121731
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_pg70u 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "70",
+   "task": "wq/done/pair/0028_p1n_pg_cokt_nips_task34_pg70u_f4__14179760",
+   "task_name": "p1n_pg_cokt_nips_task34_pg70u_f4"
+  },
+  {
+   "arm": "G",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_gt70_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796916003.523282,
+    "sha256": "4f49a168b316969ce1a82929fe22b004e97e63862e00aeacbdb16a24e922c830",
+    "size": 11950130
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_gt70 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "70",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_gt70_f0__14179636",
+   "task_name": "p1n_cokt_assist2017_gt70_f0"
+  },
+  {
+   "arm": "G",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_gt70_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796916018.773177,
+    "sha256": "09a8da2105ff3f918d1f8a4f74d20e3660922356dccf736812bf0890552845d1",
+    "size": 11945487
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_gt70 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "70",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_gt70_f1__14179620",
+   "task_name": "p1n_cokt_assist2017_gt70_f1"
+  },
+  {
+   "arm": "G",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_gt70_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796916019.651186,
+    "sha256": "2ca57b2add668ccf14ba95683b42a6bb6d42c863d6ce7aa74ec082476600e968",
+    "size": 11935097
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_gt70 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "70",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_gt70_f2__14179635",
+   "task_name": "p1n_cokt_assist2017_gt70_f2"
+  },
+  {
+   "arm": "G",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_gt70_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796916037.176467,
+    "sha256": "f148a1779ade068ef0a05ae6678b917e51beea6346b6bf9372636a9454e78a55",
+    "size": 11881354
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_gt70 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "70",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_gt70_f3__14178809",
+   "task_name": "p1n_cokt_assist2017_gt70_f3"
+  },
+  {
+   "arm": "G",
+   "benchmark": "assist2017",
+   "cache": {
+    "file": "ours_results/cokt_peers/assist2017_gt70_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796916037.234514,
+    "sha256": "a88b4addfa8b56d6fef5e398be8296ef57bec5f565d5027d1abe034764c9fd4b",
+    "size": 11952509
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit assist2017_gt70 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "70",
+   "task": "wq/done/pair/0029_p1n_cokt_assist2017_gt70_f4__14179454",
+   "task_name": "p1n_cokt_assist2017_gt70_f4"
+  },
+  {
+   "arm": "G",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_gt70_f0_causal_W50_D128_K10.npz",
+    "mtime": 1796926595.081658,
+    "sha256": "5dc9ca4b8181f8d7b13b9d5e084db6c5aaadec30204cbc2befbdb3832a09dfc3",
+    "size": 26051324
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_gt70 0 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 0,
+   "q": "70",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_gt70_f0__14177199",
+   "task_name": "p1n_cokt_nips_task34_gt70_f0"
+  },
+  {
+   "arm": "G",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_gt70_f1_causal_W50_D128_K10.npz",
+    "mtime": 1796926744.155754,
+    "sha256": "55afce3baeb9a258c90355d24910e2784c378c18315bbd2f2152f4e09cf6a8f6",
+    "size": 26049352
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_gt70 1 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 1,
+   "q": "70",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_gt70_f1__14178808",
+   "task_name": "p1n_cokt_nips_task34_gt70_f1"
+  },
+  {
+   "arm": "G",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_gt70_f2_causal_W50_D128_K10.npz",
+    "mtime": 1796926765.236555,
+    "sha256": "003dc4826aeda053ad14e2d2a800e78cce63dfbaed06be480795be9c9f09cd74",
+    "size": 26075231
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_gt70 2 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 2,
+   "q": "70",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_gt70_f2__14178808",
+   "task_name": "p1n_cokt_nips_task34_gt70_f2"
+  },
+  {
+   "arm": "G",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_gt70_f3_causal_W50_D128_K10.npz",
+    "mtime": 1796926991.192462,
+    "sha256": "87a54dd1d170804743584f6d3cfdbe13efa9e97eb012cb527e9e058abf57ff84",
+    "size": 26068274
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_gt70 3 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 3,
+   "q": "70",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_gt70_f3__14177199",
+   "task_name": "p1n_cokt_nips_task34_gt70_f3"
+  },
+  {
+   "arm": "G",
+   "benchmark": "nips_task34",
+   "cache": {
+    "file": "ours_results/cokt_peers/nips_task34_gt70_f4_causal_W50_D128_K10.npz",
+    "mtime": 1796927008.860805,
+    "sha256": "21e20c35329f7fbb40fa70ee22dc32b55d102cd5934922c8afdc7f45b1b35f78",
+    "size": 26052779
+   },
+   "cmd": "kt17_cokt.py ../pykt-toolkit nips_task34_gt70 4 --peer_mode causal --save_pred --out /usr/xtmp/hy263/kt_duke/ours_results/gt",
+   "config_reason": "queue CMD uses the tested retrieval configuration (--peer_mode causal)",
+   "config_status": "pass",
+   "fold": 4,
+   "q": "70",
+   "task": "wq/done/pair/0035_p1n_cokt_nips_task34_gt70_f4__14177199",
+   "task_name": "p1n_cokt_nips_task34_gt70_f4"
+  }
+ ],
+ "script_versions": {
+  "kt17_cokt.py": {
+   "mtime": 1796933146.84238,
+   "sha256": "4c5dbfe7799c968ac8c30966bef0f2b4480aa07aa4bf2f1169bed0c1a73d8428",
+   "size": 28553
+  },
+  "kt17_cokt.py.bak_before_pgscope": {
+   "mtime": 1796933120.554148,
+   "sha256": "6c5b6b7e678732eaa9ecfa6393de2fb55c89106c36a6edfbd2af20edb1e082d4",
+   "size": 28298
+  }
+ },
+ "splits": {
+  "algebra2005|PG": {
+   "T": 1142963776800.0,
+   "at_or_after_T": 0,
+   "dataset": "algebra2005_pg70u",
+   "interactions": 422474,
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 108,
+   "test_learners_multi_fold": 0,
+   "test_sha256": "fa28c40e001654c6464a3b9e7af0e7b1bd8cc9458491bf6f5e3636838a30288e",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/algebra2005_pg70u/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "947f8c03d027f9570850a466410798bcd6ebdd8d5af5eb99f916fa1b1c5fc7a8"
+  },
+  "algebra2005|S": {
+   "T": 1142963776800.0,
+   "dataset": "algebra2005",
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 0,
+   "test_sha256": "fa28c40e001654c6464a3b9e7af0e7b1bd8cc9458491bf6f5e3636838a30288e",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/algebra2005/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "55a5cea67b701151ed675fd537b054fa496a1cd089b949e304118b958fa7ef6a"
+  },
+  "assist2009|PG": {
+   "T": 33532139800.0,
+   "at_or_after_T": 0,
+   "dataset": "assist2009_pg70u",
+   "interactions": 197017,
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 548,
+   "test_learners_multi_fold": 0,
+   "test_sha256": "9a9a6fe854a00fa7bc4f8d2a61c24ed5a374407fdeb4fe9134c153c34d4459b1",
+   "time_column": "asof_time",
+   "time_source": "pykt-toolkit/examples/../data/assist2009_pg70u/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "139032115a41c4732f63d4099a04bb5f04e0671069658d4744c6c2716205ae22"
+  },
+  "assist2009|S": {
+   "T": 33532139800.0,
+   "dataset": "assist2009",
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 0,
+   "test_sha256": "bdcc75da75c77b602ee714aa564982f15cd721a2e6902d803167eb1cd547770c",
+   "time_column": "asof_time",
+   "time_source": "ours_data/assist2009_asof/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "7430692746655d8827d10cf146695c62f6f892a4390c1a0b0c2ad633c3ddd838"
+  },
+  "assist2017|G": {
+   "T": 1137081493000.0,
+   "at_or_after_T": 0,
+   "dataset": "assist2017_gt70",
+   "interactions": 534765,
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 0,
+   "test_sha256": "9cc34b24387bff02570065ee9f0bdb2ebb5d1846b8d39fef85efad5920a00b98",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/assist2017_gt70/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "27854767b3219d8078dd0d5d48b242e2eb5afb8b7c45e829ba7504efd837ff4c"
+  },
+  "assist2017|PG": {
+   "T": 1137081493000.0,
+   "at_or_after_T": 0,
+   "dataset": "assist2017_pg70u",
+   "interactions": 661671,
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 325,
+   "test_learners_multi_fold": 0,
+   "test_sha256": "9cc34b24387bff02570065ee9f0bdb2ebb5d1846b8d39fef85efad5920a00b98",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/assist2017_pg70u/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "e1e8d4c8dc7602b03110b63caa00536eb2403aea3b4182dfd143af0c61faa7e9"
+  },
+  "assist2017|S": {
+   "T": 1137081493000.0,
+   "dataset": "assist2017",
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 0,
+   "test_sha256": "9cc34b24387bff02570065ee9f0bdb2ebb5d1846b8d39fef85efad5920a00b98",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/assist2017/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "089fe4e2d945f75c4c3e6996220a78dcbbc90e41567daca7b00c7eae1c7dc923"
+  },
+  "ednet|PG": {
+   "T": 1562122780904.3,
+   "at_or_after_T": 0,
+   "dataset": "ednet_pg70u",
+   "interactions": 421581,
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 738,
+   "test_learners_multi_fold": 0,
+   "test_sha256": "059a765a78bc7d2a842f89e82e29c3d8d4042678944cc78ebaf756d48e81c180",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/ednet_pg70u/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "813386fbdaf362d720b90e8afce9242706038a0fededde1edf85a875c5b6eded"
+  },
+  "ednet|S": {
+   "T": 1562122780904.3,
+   "dataset": "ednet",
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 0,
+   "test_sha256": "059a765a78bc7d2a842f89e82e29c3d8d4042678944cc78ebaf756d48e81c180",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/ednet/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "62fb61dcb41c24e0ed28fd0f39f7f13c47bee48939320bf45b6b8c9fb36bb1cb"
+  },
+  "nips_task34|G": {
+   "T": 1580432100000.0,
+   "at_or_after_T": 0,
+   "dataset": "nips_task34_gt70",
+   "interactions": 776848,
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 0,
+   "test_sha256": "40993392adae3c48828db529e5f723475c76d1ae1add5f32e9b6b770639e0402",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/nips_task34_gt70/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "563e3597bf94b72a05b1b11451c48b3fbc31329078410736f8a56121dba2352d"
+  },
+  "nips_task34|PG": {
+   "T": 1580432100000.0,
+   "at_or_after_T": 0,
+   "dataset": "nips_task34_pg70u",
+   "interactions": 968157,
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 900,
+   "test_learners_multi_fold": 0,
+   "test_sha256": "40993392adae3c48828db529e5f723475c76d1ae1add5f32e9b6b770639e0402",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/nips_task34_pg70u/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "1bb97a97a0b2389f506a52812111d0cf6631860f787f9a0f9f79bdf3bf4ca2a9"
+  },
+  "nips_task34|S": {
+   "T": 1580432100000.0,
+   "dataset": "nips_task34",
+   "reason": "",
+   "status": "pass",
+   "test_learners_in_training_rows": 0,
+   "test_sha256": "40993392adae3c48828db529e5f723475c76d1ae1add5f32e9b6b770639e0402",
+   "time_column": "timestamps",
+   "time_source": "pykt-toolkit/examples/../data/nips_task34/train_valid_sequences_quelevel.csv",
+   "train_valid_sha256": "45c06df59533668c24f946dbe438286415c24e186112d8e79c4022aad54f5ebb"
+  }
+ }
+}

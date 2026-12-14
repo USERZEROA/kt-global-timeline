@@ -1,0 +1,3 @@
+# Paper 1 v2.4: the author's review of all implementation decisions and of the two registration tables (§12.13, §12.16), exported 2026-12-13 19:07 EST; all 83 items approved.
+c1e6325c284a4c45d4473128471b9a9285d2670446b4516b6ba134767253b6c4  论文1_审阅答案.json
+074c68f08332887b1090929fe29598fc31c20c3303d18a8ca4a5602b674835d1  论文1_v24_作者审阅清单.md

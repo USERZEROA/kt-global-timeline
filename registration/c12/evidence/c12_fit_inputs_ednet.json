@@ -1,0 +1,155 @@
+{
+ "ednet": {
+  "arm": "S",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5438,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_gt50": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "50",
+  "rows": 2795,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_gt60": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "60",
+  "rows": 3428,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_gt70": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4046,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_gt80": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "80",
+  "rows": 4612,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_gt90": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "90",
+  "rows": 5019,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_lp70": {
+  "arm": "LP",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3458,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_p70": {
+  "arm": "P",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4583,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_pg70u": {
+  "arm": "PG",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5150,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_r70": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3811,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_r70b": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3753,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_r70c": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3808,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_v70f0": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5163,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_v70f1": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5151,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_v70f2": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5120,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_v70f3": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5158,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "ednet_v70f4": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5206,
+  "test_cache": [],
+  "test_equal": true
+ }
+}

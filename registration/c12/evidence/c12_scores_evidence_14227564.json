@@ -1,0 +1,40 @@
+{
+ "kt17_backoff.py:qdktb": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 1.1920928955078125e-07,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.5151183009147644,
+     "ext": 0.5151183009147644,
+     "full": 0.5151183009147644
+    },
+    "199": {
+     "cut": 0.5459921360015869
+    },
+    "2": {
+     "cut": 0.49999523162841797,
+     "ext": 0.49999523162841797,
+     "full": 0.49999523162841797
+    }
+   }
+  },
+  "executed_sha256": "355bbcce5ca796c4a0ed3a5f459aee09eb8b67293bdd0f144fb18f83a63d5d22",
+  "script_sha256": "fb07674b2010d9ea5e163215cf40e022c50bdbdf9599480a112d1bb62c9772b2"
+ }
+}

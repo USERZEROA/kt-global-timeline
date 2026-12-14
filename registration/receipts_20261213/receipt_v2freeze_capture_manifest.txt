@@ -1,0 +1,11 @@
+# Paper 1 v2: freeze record and input capture (section 1.6 step 4), CS cluster job 14227481.
+# V2_FREEZE = 2026-12-13 09:52:38 EST (condition (a) 09:52:38, the section 13.2 refit fold-4 attestation, recorded to the second; condition (b) 07:58:53).
+# Capture 2026-12-13 10:04:01.85-10:36:30.85 EST: 25,448 files, 648,557,736,092 bytes, 0 changed after V2_FREEZE, 0 missing; snapshot read-only.
+# The blind-attestation ledger's last line was written at 09:52:38.715, after the second-resolution V2_FREEZE; it is captured as a separate copy (blind_ledger_at_capture.jsonl) with per-entry times.
+# Format: SHA-256, two spaces, path relative to p1n/freeze/ on the cluster.
+f22e90330e3c5f2257c74938a7e1e8578269a1c92b4f1189e39597c89e20c89c  V2_FREEZE.json
+41b38f22a30ea4882dd35d139063bf06dad5be153f1221d9729995ad288c5dd4  snapshot_V2FREEZE/capture_record.tsv
+f15f2b4a895f477acec113b6ede0de9e2ed9e15358d6211fec4d80cc60fe11bb  snapshot_V2FREEZE/capture.json
+d0407e6890d6aa98ead729344c70b33a6a180eeed3adba8dc8b7c82213dc8c5c  snapshot_V2FREEZE/capture_later_versions.tsv
+5d9158acaa897c64dae8314ea3ac19f07ef65068992de6c2af3ffc3420d8e994  capture_inputs.txt
+5ae3b0f14c50eabe6e2007f9e195ac5a127d33e248a05f50383844f900ecbe5c  snapshot_V2FREEZE/blind_ledger_at_capture.jsonl

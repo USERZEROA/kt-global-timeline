@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "dkt": {
+   "branch_found": true,
+   "constructor": true,
+   "expected_lines": true,
+   "items_do_not_enter": true,
+   "s13_first_target_change": 0.0,
+   "s13_first_target_unchanged": true,
+   "s13_later_target_change": 5.8531761169433594e-05,
+   "s13_positive_control": true,
+   "target_first_concept_selected": true
+  },
+  "sakt": {
+   "branch_found": true,
+   "causal_earlier_targets_unchanged": true,
+   "constructor": true,
+   "expected_lines": true,
+   "items_do_not_enter": true,
+   "query_is_target_concept": true
+  }
+ },
+ "pykt_dkt_sha256": "d6bc51dd70084301619560240a4ba49920e0278448984196fe886dd3993baae6",
+ "pykt_sakt_sha256": "5c7c28b4cd19e680577e409d76b67f191f5a51725744eb6a94b71face5423649",
+ "wrapper": "ours/kt17_more.py",
+ "wrapper_sha256": "663c335378034b8d1993e6c7eaa832aa5dde7e5004c740b5fff569feb2261cd9"
+}

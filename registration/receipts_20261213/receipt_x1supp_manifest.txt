@@ -1,0 +1,6 @@
+# Paper 1 v2.4: X1 Best-LR+ retry supplement (job 14228614, 30/30 completed; summaries sealed pass 4, job 14228652; capture_addendum record 4fbdab76) and the registration tables that admit it.
+# Format: SHA-256, two spaces, path (cluster path for the manifest, repository path for the tables).
+392219c38aba13a63a53710d68eb37174a06e24184ba742fb765a41fe13ff1e5  p1n/freeze/supplements/x1_retry/supplement_manifest.json
+bde75d9d138afac8014612c8a192dd232c3341ad4490bf89e38c2f6d9bff4477  registration/v24_supplements.tsv
+237f3c2a95edab7ee216e3f5dd775a84dba543a911ec4b5644be43335411f322  registration/v24_binding_rules.tsv
+edb965e5583817f4b7ace6a5ad0f7980562caa4849e994b187fe6d85508e8675  registration/v24_run_rosters.tsv

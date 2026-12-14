@@ -1,0 +1,53 @@
+{
+ "c12": "_inputs/registration/c12_results.tsv",
+ "failed_entries": [],
+ "fidelity": "F/view/ours_results/p1n/pykt_fidelity.json",
+ "h3_register": "_inputs/registration/h3_register.tsv",
+ "l94_exemptions": "_inputs/registration/l94_disclosed_smoke_reads.tsv",
+ "lead_rule": "V24_LEAD/view/ours_results/p1n/lead_rule_v24.json",
+ "manifest": "_inputs/manifest_v2freeze.json",
+ "read_before": "_inputs/registration/read_before_registration.tsv",
+ "records": [
+  "V24_PAIRED/view/ours_results/v24/records/V24_PAIRED.json",
+  "V24_H5_s0/view/ours_results/v24/records/h5_v24_v24_h5_s0.json",
+  "V24_H5_all/view/ours_results/v24/records/h5_v24_v24_h5_all.json",
+  "V24_H5S_s0/view/ours_results/v24/records/h5_v24_v24_h5s_s0.json",
+  "V24_H5S_all/view/ours_results/v24/records/h5_v24_v24_h5s_all.json",
+  "V24_LEAD/view/ours_results/v24/records/lead_rule_v24.json",
+  "_inputs/registration/e18/e18_exposure_records.json"
+ ],
+ "run_a": {
+  "all": [
+   "A_all_assist2017/view/ours_results/gt/gt_paired3_q70_v2_all_assist2017.json",
+   "A_all_nips_task34/view/ours_results/gt/gt_paired3_q70_v2_all_nips_task34.json",
+   "A_all_assist2009/view/ours_results/gt/gt_paired3_q70_v2_all_assist2009.json",
+   "A_all_ednet/view/ours_results/gt/gt_paired3_q70_v2_all_ednet.json",
+   "A_all_algebra2005/view/ours_results/gt/gt_paired3_q70_v2_all_algebra2005.json",
+   "A_all_bridge2algebra2006/view/ours_results/gt/gt_paired3_q70_v2_all_bridge2algebra2006.json",
+   "A_all_assist2012/view/ours_results/gt/gt_paired3_q70_v2_all_assist2012.json",
+   "A_all_xes3g5m/view/ours_results/gt/gt_paired3_q70_v2_all_xes3g5m.json",
+   "A_all_junyi2015/view/ours_results/gt/gt_paired3_q70_v2_all_junyi2015.json",
+   "A_all_slepemapy/view/ours_results/gt/gt_paired3_q70_v2_all_slepemapy.json"
+  ],
+  "s0": [
+   "A_s0_assist2017/view/ours_results/gt/gt_paired3_q70_v2_s0_assist2017.json",
+   "A_s0_nips_task34/view/ours_results/gt/gt_paired3_q70_v2_s0_nips_task34.json",
+   "A_s0_assist2009/view/ours_results/gt/gt_paired3_q70_v2_s0_assist2009.json",
+   "A_s0_ednet/view/ours_results/gt/gt_paired3_q70_v2_s0_ednet.json",
+   "A_s0_algebra2005/view/ours_results/gt/gt_paired3_q70_v2_s0_algebra2005.json",
+   "A_s0_bridge2algebra2006/view/ours_results/gt/gt_paired3_q70_v2_s0_bridge2algebra2006.json",
+   "A_s0_assist2012/view/ours_results/gt/gt_paired3_q70_v2_s0_assist2012.json",
+   "A_s0_xes3g5m/view/ours_results/gt/gt_paired3_q70_v2_s0_xes3g5m.json",
+   "A_s0_junyi2015/view/ours_results/gt/gt_paired3_q70_v2_s0_junyi2015.json",
+   "A_s0_slepemapy/view/ours_results/gt/gt_paired3_q70_v2_s0_slepemapy.json"
+  ]
+ },
+ "run_d": "D_h6/view/ours_results/p1n/p1_rank_horizon_q70_v2_h6.json",
+ "run_d_all": "D_h6_all/view/ours_results/p1n/p1_rank_horizon_q70_v2_h6_all.json",
+ "run_e": {
+  "all": "E_all_pool/view/ours_results/p1n/h5_pooled_v2_h5_all.json",
+  "s0": "E_s0_pool/view/ours_results/p1n/h5_pooled_v2_h5_s0.json"
+ },
+ "runs": "_inputs/registration/v24_runs.tsv",
+ "table_6_3": "_inputs/registration/table_6_3.tsv"
+}

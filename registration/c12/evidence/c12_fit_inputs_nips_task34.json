@@ -1,0 +1,219 @@
+{
+ "nips_task34": {
+  "arm": "S",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7473,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_gt50": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "50",
+  "rows": 4618,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_gt60": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "60",
+  "rows": 5124,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_gt70": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5760,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_gt70m2": {
+  "arm": "G2",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5774,
+  "test_cache": [],
+  "test_equal": true,
+  "x3_by_fold_role": {
+   "0": {
+    "fitting": 13,
+    "validation": 1
+   },
+   "1": {
+    "fitting": 12,
+    "validation": 2
+   },
+   "2": {
+    "fitting": 12,
+    "validation": 2
+   },
+   "3": {
+    "fitting": 9,
+    "validation": 5
+   },
+   "4": {
+    "fitting": 10,
+    "validation": 4
+   }
+  },
+  "x3_two_position_rows": 14
+ },
+ "nips_task34_gt80": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "80",
+  "rows": 6403,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_gt90": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "90",
+  "rows": 6924,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_lp70": {
+  "arm": "LP",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5710,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_p70": {
+  "arm": "P",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5867,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_pg70u": {
+  "arm": "PG",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7178,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_pg70um2": {
+  "arm": "PG2",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7194,
+  "test_cache": [],
+  "test_equal": true,
+  "x3_by_fold_role": {
+   "0": {
+    "fitting": 14,
+    "validation": 2
+   },
+   "1": {
+    "fitting": 13,
+    "validation": 3
+   },
+   "2": {
+    "fitting": 14,
+    "validation": 2
+   },
+   "3": {
+    "fitting": 11,
+    "validation": 5
+   },
+   "4": {
+    "fitting": 12,
+    "validation": 4
+   }
+  },
+  "x3_two_position_rows": 16
+ },
+ "nips_task34_r70": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5241,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_r70b": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5257,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_r70c": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 5203,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_v70f0": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7138,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_v70f1": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7113,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_v70f2": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7148,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_v70f3": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7134,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "nips_task34_v70f4": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 7119,
+  "test_cache": [],
+  "test_equal": true
+ }
+}

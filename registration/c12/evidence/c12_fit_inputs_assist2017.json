@@ -1,0 +1,219 @@
+{
+ "assist2017": {
+  "arm": "S",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4487,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_gt50": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "50",
+  "rows": 2169,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_gt60": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "60",
+  "rows": 2855,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_gt70": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3368,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_gt70m2": {
+  "arm": "G2",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3370,
+  "test_cache": [],
+  "test_equal": true,
+  "x3_by_fold_role": {
+   "0": {
+    "fitting": 1,
+    "validation": 1
+   },
+   "1": {
+    "fitting": 2,
+    "validation": 0
+   },
+   "2": {
+    "fitting": 2,
+    "validation": 0
+   },
+   "3": {
+    "fitting": 1,
+    "validation": 1
+   },
+   "4": {
+    "fitting": 2,
+    "validation": 0
+   }
+  },
+  "x3_two_position_rows": 2
+ },
+ "assist2017_gt80": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "80",
+  "rows": 3703,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_gt90": {
+  "arm": "G",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "90",
+  "rows": 4091,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_lp70": {
+  "arm": "LP",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3164,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_p70": {
+  "arm": "P",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3325,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_pg70u": {
+  "arm": "PG",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4178,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_pg70um2": {
+  "arm": "PG2",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4183,
+  "test_cache": [],
+  "test_equal": true,
+  "x3_by_fold_role": {
+   "0": {
+    "fitting": 3,
+    "validation": 2
+   },
+   "1": {
+    "fitting": 5,
+    "validation": 0
+   },
+   "2": {
+    "fitting": 5,
+    "validation": 0
+   },
+   "3": {
+    "fitting": 3,
+    "validation": 2
+   },
+   "4": {
+    "fitting": 4,
+    "validation": 1
+   }
+  },
+  "x3_two_position_rows": 5
+ },
+ "assist2017_r70": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3144,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_r70b": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3157,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_r70c": {
+  "arm": "R",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 3147,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_v70f0": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4232,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_v70f1": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4296,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_v70f2": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4275,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_v70f3": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4264,
+  "test_cache": [],
+  "test_equal": true
+ },
+ "assist2017_v70f4": {
+  "arm": "V",
+  "dev_learners_moved": 0,
+  "learners_in_several_folds": 0,
+  "q": "70",
+  "rows": 4249,
+  "test_cache": [],
+  "test_equal": true
+ }
+}

@@ -1,0 +1,195 @@
+hypothesis	model	benchmark	arm	q	statistic	read	source	note
+H1	dkt	assist2017	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dkt	algebra2005	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dkt	assist2009	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dkt	nips_task34	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dkt	ednet	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	sakt	assist2017	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	sakt	algebra2005	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	sakt	assist2009	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	sakt	nips_task34	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	sakt	ednet	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dtransformer	assist2017	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dtransformer	algebra2005	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dtransformer	assist2009	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dtransformer	nips_task34	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	dtransformer	ednet	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	qdktb	assist2017	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	qdktb	algebra2005	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	qdktb	assist2009	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	qdktb	nips_task34	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	qdktb	ednet	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	cokt	assist2017	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	cokt	algebra2005	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	cokt	assist2009	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	cokt	nips_task34	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H1	cokt	ednet	S+PG	70	S-PG	no	ADDENDUM_v2_2.md l.909	smoke-test AUCs and the pyKT pool are covered by the audit
+H2	ours	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	akt	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	simplekt	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	sparsekt	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	qdkt	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	dkt	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	sakt	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	dtransformer	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	qdktb	junyi2015	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	ours	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	akt	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	simplekt	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	sparsekt	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	qdkt	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	dkt	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	sakt	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	dtransformer	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H2	qdktb	slepemapy	S+G	70	S-G	no	ADDENDUM_v2_2.md l.910	subject to the audit (sealed training logs)
+H3	ours	assist2017	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	algebra2005	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	assist2009	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	nips_task34	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	ednet	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	assist2012	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	bridge2algebra2006	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	xes3g5m	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	ours	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	ours	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	akt	assist2017	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	algebra2005	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	assist2009	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	nips_task34	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	ednet	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	assist2012	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	bridge2algebra2006	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	xes3g5m	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	akt	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	akt	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	simplekt	assist2017	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	algebra2005	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	assist2009	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	nips_task34	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	ednet	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	assist2012	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	bridge2algebra2006	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	xes3g5m	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	simplekt	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	simplekt	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sparsekt	assist2017	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	algebra2005	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	assist2009	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	nips_task34	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	ednet	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	assist2012	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	bridge2algebra2006	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	xes3g5m	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	sparsekt	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sparsekt	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdkt	assist2017	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	algebra2005	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	assist2009	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	nips_task34	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	ednet	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	assist2012	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	bridge2algebra2006	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	xes3g5m	S+R+G	70	S-R, R-G	yes	ADDENDUM_v2_2.md l.911	inferred: the R draw read in v1 is not recorded, so the whole pair counts as read
+H3	qdkt	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdkt	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	assist2017	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	algebra2005	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	assist2009	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	nips_task34	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	ednet	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	assist2012	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	bridge2algebra2006	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	xes3g5m	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dkt	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	assist2017	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	algebra2005	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	assist2009	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	nips_task34	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	ednet	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	assist2012	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	bridge2algebra2006	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	xes3g5m	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	sakt	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	assist2017	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	algebra2005	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	assist2009	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	nips_task34	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	ednet	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	assist2012	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	bridge2algebra2006	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	xes3g5m	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	dtransformer	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	assist2017	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	algebra2005	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	assist2009	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	nips_task34	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	ednet	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	assist2012	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	bridge2algebra2006	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	xes3g5m	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	junyi2015	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	qdktb	slepemapy	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	assist2017	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	algebra2005	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	assist2009	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	nips_task34	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	ednet	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	assist2012	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	bridge2algebra2006	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	cokt	xes3g5m	S+R+G	70	S-R, R-G	no	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	assist2017	S+R+G	70	S, G, R point estimates (ranking output)	yes	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	algebra2005	S+R+G	70	S, G, R point estimates (ranking output)	yes	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	assist2009	S+R+G	70	S, G, R point estimates (ranking output)	yes	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	nips_task34	S+R+G	70	S, G, R point estimates (ranking output)	yes	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	ednet	S+R+G	70	S, G, R point estimates (ranking output)	yes	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	assist2012	S+R+G	70	S, G, R point estimates (ranking output)	no	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	bridge2algebra2006	S+R+G	70	S, G, R point estimates (ranking output)	no	ADDENDUM_v2_2.md l.911	
+H3	bestlrplus	xes3g5m	S+R+G	70	S, G, R point estimates (ranking output)	no	ADDENDUM_v2_2.md l.911	
+H4	ours	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	akt	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	simplekt	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	sparsekt	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	qdkt	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	dkt	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	sakt	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	dtransformer	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	qdktb	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	cokt	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	bestlrplus	assist2017	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	ours	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	akt	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	simplekt	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	sparsekt	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	qdkt	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	yes	ADDENDUM_v2_2.md l.912	proxy read: the strata were read, the H4 statistic itself was never computed (l.912)
+H4	dkt	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	sakt	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	dtransformer	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	qdktb	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	cokt	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H4	bestlrplus	nips_task34	S+G	70	10-99 and 100+ strata, share-weighted >=10 column	no	ADDENDUM_v2_2.md l.912	
+H5	ours	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	yes	ADDENDUM_v2_2.md l.913	q = 0.7 window only; windows at q = 0.5, 0.8 not read
+H5	akt	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	yes	ADDENDUM_v2_2.md l.913	q = 0.7 window only; windows at q = 0.5, 0.8 not read
+H5	simplekt	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	yes	ADDENDUM_v2_2.md l.913	q = 0.7 window only; windows at q = 0.5, 0.8 not read
+H5	sparsekt	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	yes	ADDENDUM_v2_2.md l.913	q = 0.7 window only; windows at q = 0.5, 0.8 not read
+H5	qdkt	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	yes	ADDENDUM_v2_2.md l.913	q = 0.7 window only; windows at q = 0.5, 0.8 not read
+H5	dkt	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	no	ADDENDUM_v2_2.md l.913	
+H5	sakt	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	no	ADDENDUM_v2_2.md l.913	
+H5	dtransformer	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	no	ADDENDUM_v2_2.md l.913	
+H5	qdktb	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	no	ADDENDUM_v2_2.md l.913	
+H5	cokt	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	no	ADDENDUM_v2_2.md l.913	
+H5	bestlrplus	assist2017	S+G	70	first-week S-G at q = 0.7 (learner-only interval)	no	ADDENDUM_v2_2.md l.913	
+H6	bestlrplus	nips_task34	S	70	point estimate	yes	ADDENDUM_v2_2.md l.914	
+H6	bestlrplus	nips_task34	G	70	point estimate	yes	ADDENDUM_v2_2.md l.914	
+H6	bestlrplus	nips_task34	R	70	point estimate	yes	ADDENDUM_v2_2.md l.914	
+H6	bestlrplus	nips_task34	PG	70	point estimate	no	ADDENDUM_v2_2.md l.914	
+H6	qdkt	nips_task34	S	70	point estimate	yes	ADDENDUM_v2_2.md l.914	
+H6	qdkt	nips_task34	G	70	point estimate	yes	ADDENDUM_v2_2.md l.914	
+H6	qdkt	nips_task34	R	70	point estimate	yes	ADDENDUM_v2_2.md l.914	
+H6	qdkt	nips_task34	PG	70	point estimate (std-pgu, pgu-gt, PG ranking)	yes	ADDENDUM_v2_2.md l.914	
+H6	qdktb	nips_task34	S	70	point estimate	no	ADDENDUM_v2_2.md l.914	
+H6	qdktb	nips_task34	G	70	point estimate	no	ADDENDUM_v2_2.md l.914	
+H6	qdktb	nips_task34	R	70	point estimate	no	ADDENDUM_v2_2.md l.914	
+H6	qdktb	nips_task34	PG	70	point estimate	no	ADDENDUM_v2_2.md l.914	

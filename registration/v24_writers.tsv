@@ -1,0 +1,12 @@
+regex	script
+^ours_results/(strict|gt)/[^/]+_question_(s_full|pop_only|marginal)_(test|valid|test_window)_fold\d+\.npy$	kt12b_generic.py
+^ours_results/gt_bestlr/	kt25_bestlrplus.py
+^ours_results/p1x/refit132/	kt25_bestlrplus_fix.py
+^ours_results/p1n/tune/plugin_pred/	kt17_tune.py
+^ours_results/p1x/tunesp/	kt17_tune.py
+^ours_results/p1x/tuneq/	kt17_tune_q.py
+^ours_results/p1x/mkc/	kt17_mkc.py
+^ours_results/(gt|p1x/[a-z0-9]+/gt)/plugin_pred/[^/]+_cokt_none	kt17_cokt.py
+^ours_results/(gt|p1x/[a-z0-9]+/gt)/plugin_pred/[^/]+_qdktb_none	kt17_backoff.py
+^ours_results/(gt|p1x/[a-z0-9]+/gt)/plugin_pred/[^/]+_(akt|qdkt|simplekt|sparsekt)_none	kt17_plugin.py
+^ours_results/(gt|p1x/[a-z0-9]+/gt)/plugin_pred/[^/]+_(dkt|sakt|dtransformer)_none	kt17_more.py

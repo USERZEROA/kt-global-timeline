@@ -1,0 +1,137 @@
+check	benchmark	model	arm	q	seed	R_draw	folds	status
+12.10	nips_task34	bestlrplus	PG	70	0		5	not_verifiable
+12.10	nips_task34	bestlrplus	S		0		5	not_verifiable
+12.15	assist2009		G	50			5	pass
+12.15	assist2009		G	60			5	pass
+12.15	assist2009		G	70			5	pass
+12.15	assist2009		G	80			5	pass
+12.15	assist2009		G	90			5	pass
+12.15	assist2009		PG	70			5	pass
+12.15	assist2009		R	70		r70	5	pass
+12.15	assist2009		R	70		r70b	5	pass
+12.15	assist2009		R	70		r70c	5	pass
+12.15	assist2009		S	70			5	pass
+12.2	algebra2005		G	50			5	not_verifiable
+12.2	algebra2005		G	60			5	not_verifiable
+12.2	algebra2005		G	70			5	not_verifiable
+12.2	algebra2005		G	80			5	not_verifiable
+12.2	algebra2005		G	90			5	not_verifiable
+12.2	algebra2005		PG	70			5	not_verifiable
+12.2	algebra2005		R	70			15	not_verifiable
+12.2	algebra2005		S	70			5	not_verifiable
+12.2	assist2009		G	50			5	not_verifiable
+12.2	assist2009		G	60			5	not_verifiable
+12.2	assist2009		G	70			5	not_verifiable
+12.2	assist2009		G	80			5	not_verifiable
+12.2	assist2009		G	90			5	not_verifiable
+12.2	assist2009		PG	70			5	not_verifiable
+12.2	assist2009		R	70			15	not_verifiable
+12.2	assist2009		S	70			5	not_verifiable
+12.2	assist2012		G	50			5	not_verifiable
+12.2	assist2012		G	60			5	not_verifiable
+12.2	assist2012		G	70			5	not_verifiable
+12.2	assist2012		G	80			5	not_verifiable
+12.2	assist2012		G	90			5	not_verifiable
+12.2	assist2012		PG	70			5	not_verifiable
+12.2	assist2012		R	70			15	not_verifiable
+12.2	assist2012		S	70			5	not_verifiable
+12.2	assist2017		G	50			5	not_verifiable
+12.2	assist2017		G	60			5	not_verifiable
+12.2	assist2017		G	70			5	not_verifiable
+12.2	assist2017		G	80			5	not_verifiable
+12.2	assist2017		G	90			5	not_verifiable
+12.2	assist2017		G2	70			5	not_verifiable
+12.2	assist2017		PG	70			5	not_verifiable
+12.2	assist2017		PG2	70			5	not_verifiable
+12.2	assist2017		R	70			15	not_verifiable
+12.2	assist2017		S	70			5	not_verifiable
+12.2	bridge2algebra2006		G	50			5	not_verifiable
+12.2	bridge2algebra2006		G	60			5	not_verifiable
+12.2	bridge2algebra2006		G	70			5	not_verifiable
+12.2	bridge2algebra2006		G	80			5	not_verifiable
+12.2	bridge2algebra2006		G	90			5	not_verifiable
+12.2	bridge2algebra2006		PG	70			5	not_verifiable
+12.2	bridge2algebra2006		R	70			15	not_verifiable
+12.2	bridge2algebra2006		S	70			5	not_verifiable
+12.2	ednet		G	50			5	not_verifiable
+12.2	ednet		G	60			5	not_verifiable
+12.2	ednet		G	70			5	not_verifiable
+12.2	ednet		G	80			5	not_verifiable
+12.2	ednet		G	90			5	not_verifiable
+12.2	ednet		PG	70			5	not_verifiable
+12.2	ednet		R	70			15	not_verifiable
+12.2	ednet		S	70			5	not_verifiable
+12.2	junyi2015		G	70			5	not_verifiable
+12.2	junyi2015		PG	70			5	not_verifiable
+12.2	junyi2015		R	70			5	not_verifiable
+12.2	junyi2015		S	70			5	not_verifiable
+12.2	nips_task34		G	50			5	not_verifiable
+12.2	nips_task34		G	60			5	not_verifiable
+12.2	nips_task34		G	70			5	not_verifiable
+12.2	nips_task34		G	80			5	not_verifiable
+12.2	nips_task34		G	90			5	not_verifiable
+12.2	nips_task34		G2	70			5	not_verifiable
+12.2	nips_task34		PG	70			5	not_verifiable
+12.2	nips_task34		PG2	70			5	not_verifiable
+12.2	nips_task34		R	70			15	not_verifiable
+12.2	nips_task34		S	70			5	not_verifiable
+12.2	slepemapy		G	70			5	not_verifiable
+12.2	slepemapy		PG	70			5	not_verifiable
+12.2	slepemapy		R	70			5	not_verifiable
+12.2	slepemapy		S	70			5	not_verifiable
+12.2	xes3g5m		G	50			5	not_verifiable
+12.2	xes3g5m		G	60			5	not_verifiable
+12.2	xes3g5m		G	70			5	not_verifiable
+12.2	xes3g5m		G	80			5	not_verifiable
+12.2	xes3g5m		G	90			5	not_verifiable
+12.2	xes3g5m		PG	70			5	not_verifiable
+12.2	xes3g5m		R	70			15	not_verifiable
+12.2	xes3g5m		S	70			5	not_verifiable
+12.5	algebra2005	cokt	PG	70	0		5	mismatch
+12.5	algebra2005	cokt	S		0		5	mismatch
+12.5	assist2009	cokt	PG	70	0		5	mismatch
+12.5	assist2009	cokt	S		0		5	mismatch
+12.5	assist2017	cokt	G	50	0		5	not_applicable
+12.5	assist2017	cokt	G	70	0		5	mismatch
+12.5	assist2017	cokt	G	80	0		5	not_applicable
+12.5	assist2017	cokt	PG	70	0		5	mismatch
+12.5	assist2017	cokt	S		0		5	mismatch
+12.5	ednet	cokt	PG	70	0		5	mismatch
+12.5	ednet	cokt	S		0		5	mismatch
+12.5	nips_task34	cokt	G	70	0		5	mismatch
+12.5	nips_task34	cokt	PG	70	0		5	mismatch
+12.5	nips_task34	cokt	S		0		5	mismatch
+12.6	algebra2005		LP	70			5	not_verifiable
+12.6	algebra2005		P	70			5	not_verifiable
+12.6	algebra2005		V	70			25	not_verifiable
+12.6	assist2009		LP	70			5	not_verifiable
+12.6	assist2009		P	70			5	not_verifiable
+12.6	assist2009		V	70			25	not_verifiable
+12.6	assist2012		LP	70			5	not_verifiable
+12.6	assist2012		P	70			5	not_verifiable
+12.6	assist2012		V	70			25	not_verifiable
+12.6	assist2017		LP	70			5	not_verifiable
+12.6	assist2017		P	70			5	not_verifiable
+12.6	assist2017		V	70			25	not_verifiable
+12.6	bridge2algebra2006		LP	70			5	not_verifiable
+12.6	bridge2algebra2006		P	70			5	not_verifiable
+12.6	bridge2algebra2006		V	70			25	not_verifiable
+12.6	ednet		LP	70			5	not_verifiable
+12.6	ednet		P	70			5	not_verifiable
+12.6	ednet		V	70			25	not_verifiable
+12.6	nips_task34		LP	70			5	not_verifiable
+12.6	nips_task34		P	70			5	not_verifiable
+12.6	nips_task34		V	70			25	not_verifiable
+12.6	xes3g5m		LP	70			5	not_verifiable
+12.6	xes3g5m		P	70			5	not_verifiable
+12.6	xes3g5m		V	70			25	not_verifiable
+E18	algebra2005		S,G,R,P,LP	70		r70,r70b,r70c	5	pass
+E18	assist2009		S,G,R,P,LP	70		r70,r70b,r70c	5	not_verifiable
+E18	assist2012		S,G,R,P,LP	70		r70,r70b,r70c	5	pass
+E18	assist2017		S,G,R,P,LP	70		r70,r70b,r70c	5	pass
+E18	bridge2algebra2006		S,G,R,P,LP	70		r70,r70b,r70c	5	pass
+E18	ednet		S,G,R,P,LP	70		r70,r70b,r70c	5	pass
+E18	junyi2015		S,G,R,P,LP	70		r70	5	pass
+E18	nips_task34		S,G,R,P,LP	70		r70,r70b,r70c	5	pass
+E18	slepemapy		S,G,R,P,LP	70		r70	5	pass
+E18	xes3g5m		S,G,R,P,LP	70		r70,r70b,r70c	5	pass

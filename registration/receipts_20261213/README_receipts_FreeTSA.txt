@@ -1,0 +1,1 @@
+FreeTSA (https://freetsa.org/tsr) returned HTTP 500 at 07:58 and 08:52 EST on 2026-12-13; its error page is not a timestamp and is not kept here. The query (.tsq, SHA-512 over receipt1_manifest.txt) is kept for a retry. The valid RFC 3161 token of the first receipt is receipt1_digicert.tsr (DigiCert, 12:58:53 UTC).

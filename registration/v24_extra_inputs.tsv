@@ -1,0 +1,26 @@
+# Extra inputs of the section 9.2 input manifest that the V2_FREEZE capture (job 14227481) did not take (checks/make_manifest.py --extra-inputs; decision D-20).
+# Owner: package D. Packages B and C add their rows through the interface file (论文1_v24_接口变更请求.md). location kit: path relative to the kit (glob allowed), modification time must be <= V2_FREEZE or the file is flagged; location repo: path relative to the installed repository, bytes must equal expected_sha256 (commit 9de01ea1, pushed 2026-12-13 07:57:56 EST, before V2_FREEZE).
+path	location	kind	required	expected_sha256	listed_by	reason
+ours/kt17_plugin.py	kit	script	yes		D	writer of AKT, qDKT, simpleKT, sparseKT predictions (gt/plugin_pred, p1x esel/pgext/rs)
+ours/kt17_more.py	kit	script	yes		D	writer of DKT, SAKT, DTransformer predictions
+ours/kt17_backoff.py	kit	script	yes		D	writer of qdktb predictions
+ours/kt17_cokt.py	kit	script	yes		D	writer of CoKT predictions
+ours/kt17_tune.py	kit	script	yes		D	writer of the retuned runs (ours_results/p1n/tune)
+ours/kt17_tune_q.py	kit	script	yes		D	writer of p1x/tuneq (Addendum v2.3)
+ours/kt17_mkc.py	kit	script	yes		D	writer of p1x/mkc (Addendum v2.3)
+ours/kt25_bestlrplus.py	kit	script	yes		D	writer of Best-LR+ predictions (gt_bestlr), SHA-256 027f079e registered
+ours/kt25_bestlrplus_fix.py	kit	script	yes		D	writer of the section 13.2 refits (p1x/refit132)
+ours/kt1_gbdt.py	kit	script	yes		D	imported by kt25_bestlrplus.py (parse) and by the probe
+ours/kt12b_generic.py	kit	script	yes		D	writer of the probe predictions (strict, gt: s_full, pop_only, marginal)
+ours/kt7_semantic.py	kit	script	yes		D	imported by the probe writer
+ours/kt8_rich.py	kit	script	yes		D	imported by the probe writer
+ours/kt9_rich2.py	kit	script	yes		D	imported by the probe writer
+ours/kt14_pairs2.py	kit	script	yes		D	probe feature code (imported by the probe writer)
+pykt-toolkit/pykt/datasets/que_data_loader.py	kit	script	yes		D	pyKT question-level loader used by every kt17 wrapper
+pykt-toolkit/pykt/datasets/__init__.py	kit	script	no		D	pyKT dataset package
+registration/table_6_3.tsv	repo	table	yes	626b6fdb1362061875626add7342b7f9a118c2030a0e2d723dca2f5dcccf650a	D	section 9.2: Table 6.3 and the H3 register (not in the capture)
+registration/h3_register.tsv	repo	register	yes	4c16917fce2c29af0407a87d0fcf539b444a6c5a636d0612ba06735a7ba79f95	D	section 9.2: Table 6.3 and the H3 register (not in the capture)
+p1n/v22_prepush/raw_nips34/answer_metadata_task_3_4.csv	kit	split_meta	yes	f985269919d20a9e13eb8656b8472e1ba5e866e5869353593895161767b4ea91	B	section 6.7 class map source (raw challenge file; interface file, package B second round)
+p1n/v22_prepush/raw_nips34/train_task_3_4.csv	kit	split_meta	yes	8bdbe55a310641f9e59caffbff2eac85da0b2f6c6b2bb99fa69922296f52a4e1	B	section 6.7 class map source (raw challenge file; interface file, package B second round)
+ours_results/p1x/tuneq/selection.json	kit	selection	yes		D	v2.3 section 8.3 selection of X6 (read by the X6 shadow-kit spec, p1x_shadow_kit.py --selection); written 2026-12-12 16:45, not taken by the V2_FREEZE capture
+ours_results/p1x/tunesp/selection.json	kit	selection	yes		D	v2.3 section 10.3 selection of X8 (read by the X8 shadow-kit spec); written 2026-12-12 16:45, not taken by the V2_FREEZE capture

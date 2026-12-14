@@ -1,0 +1,15 @@
+{
+ "approximately_matched_R_targets": {
+  "algebra2005": false,
+  "assist2009": false,
+  "assist2012": true,
+  "assist2017": false,
+  "bridge2algebra2006": false,
+  "ednet": false,
+  "junyi2015": true,
+  "nips_task34": true,
+  "slepemapy": true,
+  "xes3g5m": true
+ },
+ "retention_adds_up": true
+}

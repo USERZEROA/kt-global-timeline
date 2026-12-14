@@ -1,0 +1,8 @@
+# Supplementary captures after V2_FREEZE admitted by analysis/run_registered.py (decision D-45). One row per supplement:
+# supplement_id (folder <--supplement-dir>/<id>/ written by checks/capture_addendum.py), the SHA-256 of its
+# supplement_manifest.json ('pending' until captured: then no run is admitted and the runs that name its files refuse),
+# admit_runs (regular expression the run_id must match in full; no other run gets the supplement in its overlay).
+# x1_retry: the 30 Best-LR+ test predictions of the section 4.2(b) retry of v2.3 X1 (coordinator decision 2026-12-13);
+# V24_MANIFEST_SUMS lists their SHA-256 for the N9 tool, the X1 spec, kit and H6 runs read them.
+supplement_id	supplement_manifest_sha256	admit_runs
+x1_retry	392219c38aba13a63a53710d68eb37174a06e24184ba742fb765a41fe13ff1e5	^(V24_MANIFEST_SUMS|V24_X1_rs[123](_SPEC|_KIT)?)$

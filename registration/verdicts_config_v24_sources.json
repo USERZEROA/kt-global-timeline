@@ -1,0 +1,78 @@
+{
+ "config_sha256": "0982deea4f046438ffc81540603749539af698ba2209609eaa339fded9f6dfbe",
+ "failed_entries_file_sha256": "1f412827696126215df7062f87a1895f47373a19ed33af7c35694daf3bc4f5b7",
+ "failed_from_checks": 0,
+ "failed_from_h5_drop": [],
+ "failed_from_resolved_cells": [],
+ "h5_drop_cells": [],
+ "inputs": {
+  "c12": {
+   "sha256": "41133d071fe291f934a986bdc952271f6b247c083f74e518e7cb707ce4abe677",
+   "source": "registration/c12_results.tsv"
+  },
+  "e18": {
+   "sha256": "f35db231f446cb347291e101f71042b146dc6bb18fc779c1e93177badcb17a99",
+   "source": "registration/e18/e18_exposure_records.json"
+  },
+  "h3_register": {
+   "sha256": "4c16917fce2c29af0407a87d0fcf539b444a6c5a636d0612ba06735a7ba79f95",
+   "source": "registration/h3_register.tsv"
+  },
+  "l94_exemptions": {
+   "sha256": "8b8a1362362fe3ea6f6c907202254470cc50c42e4cef7f46a3ba377b1f1f01a9",
+   "source": "registration/l94_disclosed_smoke_reads.tsv"
+  },
+  "manifest": {
+   "sha256": "b0d4d0590e2b25cd331880704dc4ec181e2add8c7fbb1fe34ed9a4a0eba20a9d",
+   "source": "V2_FREEZE manifest (D09)"
+  },
+  "read_before": {
+   "sha256": "a95137bdedf59ee8b13d0f0037633f6238119db73f9d455ac8be3ea773f59eb9",
+   "source": "registration/read_before_registration.tsv"
+  },
+  "runs": {
+   "sha256": "b46f93849637bbc78e98a961ff97a679b020985b0ca9e9c1a84e3243cf7a11f7",
+   "source": "registration/v24_runs.tsv"
+  },
+  "table_6_3": {
+   "sha256": "626b6fdb1362061875626add7342b7f9a118c2030a0e2d723dca2f5dcccf650a",
+   "source": "registration/table_6_3.tsv"
+  }
+ },
+ "runs_not_complete": [
+  "A_all_algebra2005",
+  "A_all_assist2009",
+  "A_all_assist2012",
+  "A_all_assist2017",
+  "A_all_bridge2algebra2006",
+  "A_all_ednet",
+  "A_all_junyi2015",
+  "A_all_nips_task34",
+  "A_all_slepemapy",
+  "A_all_xes3g5m",
+  "A_s0_algebra2005",
+  "A_s0_assist2009",
+  "A_s0_assist2012",
+  "A_s0_assist2017",
+  "A_s0_bridge2algebra2006",
+  "A_s0_ednet",
+  "A_s0_junyi2015",
+  "A_s0_nips_task34",
+  "A_s0_slepemapy",
+  "A_s0_xes3g5m",
+  "D_h6",
+  "D_h6_all",
+  "E_all_pool",
+  "E_s0_pool",
+  "F",
+  "V24_H5S_all",
+  "V24_H5S_s0",
+  "V24_H5_all",
+  "V24_H5_s0",
+  "V24_LEAD",
+  "V24_PAIRED"
+ ],
+ "runs_sha256": "b46f93849637bbc78e98a961ff97a679b020985b0ca9e9c1a84e3243cf7a11f7",
+ "schema": "VC/1",
+ "template": true
+}

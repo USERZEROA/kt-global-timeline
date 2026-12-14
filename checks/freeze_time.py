@@ -236,7 +236,57 @@ def load_fold_fits(a):
             for ident, p, csvf, _k, f in outs:   # experiments of Addendum v2.3: every listed fold fit is required on its own
                 add(p, csvf, "Addendum v2.3 experiment", f, (ident["model"], ident["dataset"], name, str(ident["seed"]), f"fold {f}"),
                     need=1)
+    if getattr(a, "direct_jobs", ""):                # (D-41) named experiments submitted directly with sbatch
+        for f_ in direct_fold_fits(a, kit, unresolved):
+            add(*f_[:4], f_[4], need=1)
     return fits, unresolved, rows_read, notest
+
+
+def direct_fold_fits(a, kit, unresolved):
+    """Fold fits of named experiments that were submitted directly with sbatch, not through the queue (decision D-41;
+    the 30 X1 Best-LR+ fits were missed this way at V2_FREEZE). Input: the scheduler's records as JobID|JobName|Start|
+    End|State|ExitCode|SubmitLine (sacct -P). A job whose name matches --direct-names (default ^p1x_) and whose submit
+    line runs a known writer through ours_cpu.sbatch (which works in ours/) contributes the test predictions that
+    write_attest.fit_outputs derives from that command line, with the TS_SHIFT of its --export. Each listed fold fit is
+    required on its own, as the queue tasks of the experiments are. A job whose command cannot be resolved is unresolved
+    and blocks condition (a)."""
+    rx = re.compile(getattr(a, "direct_names", "") or r"^p1x_")
+    out, seen = [], set()
+    for line in open(a.direct_jobs, encoding="utf-8", errors="replace"):
+        p_ = line.rstrip("\n").split("|")
+        if len(p_) < 7 or not rx.search(p_[1]):
+            continue
+        name, sub = p_[1], p_[6]
+        toks = sub.split()
+        w = next((i for i, t in enumerate(toks) if t.endswith(".sbatch")), None)
+        if w is None or w + 1 >= len(toks) or not toks[w + 1].endswith(".py"):
+            continue                                     # preparation and other scripts: no test prediction of their own
+        if os.path.basename(toks[w]) != "ours_cpu.sbatch":
+            unresolved.append({"name": name, "reason": f"direct job with an unknown wrapper {toks[w]}"}); continue
+        env = dict(x.split("=", 1) for x in ",".join(t.split("=", 1)[1] for t in toks if t.startswith("--export=")).split(",") if "=" in x)
+        old = {k: os.environ.get(k) for k in ("TS_SHIFT", "NO_TS")}
+        try:
+            for k in old:
+                if k in env:
+                    os.environ[k] = env[k]
+                else:
+                    os.environ.pop(k, None)
+            outs = [o for o in WA.fit_outputs(toks[w + 1:], kit / "ours") if o[3] == "test"]
+        except (SystemExit, KeyError, FileNotFoundError, IndexError, ValueError) as e:
+            unresolved.append({"name": name, "reason": f"direct job command not resolved ({type(e).__name__})"}); continue
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        for ident, path, csvf, _k, f in outs:
+            if str(path) in seen:
+                continue
+            seen.add(str(path))
+            out.append((path, csvf, "Addendum v2.3 experiment (direct sbatch)", f,
+                        (ident["model"], ident["dataset"], name, "0", f"fold {f}")))
+    return out
 
 
 def conditional_fits(a, kit):
@@ -604,6 +654,7 @@ def main(argv=None):
     p.add_argument("--d05", default=""); p.add_argument("--e10", default=""); p.add_argument("--cond-b", default="")
     p.add_argument("--failures", default=""); p.add_argument("--active-cmds", default=""); p.add_argument("--now", default="")
     p.add_argument("--out", required=True); p.add_argument("--commit-record", default="")
+    p.add_argument("--direct-jobs", default=""); p.add_argument("--direct-names", default="")
     p = sub.add_parser("record")
     p.add_argument("--kit", required=True); p.add_argument("--version-record", required=True); p.add_argument("--store", default="")
     p.add_argument("--inputs", default="")

@@ -1,0 +1,154 @@
+{
+ "kt17_plugin.py:akt": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.47226089239120483,
+     "ext": 0.47226089239120483,
+     "full": 0.47226089239120483
+    },
+    "199": {
+     "cut": 0.5273553729057312
+    },
+    "2": {
+     "cut": 0.5103488564491272,
+     "ext": 0.5103488564491272,
+     "full": 0.5103488564491272
+    }
+   }
+  },
+  "executed_sha256": "ee68a57dedf370e5128ec870d2eb7b3115f1c3c58931eaf5abc8c6bdd1b667ed",
+  "script_sha256": "0ab16ea1fc0d5d728d9ecb6a04a7d9e43679c4b30d2ea6889d7e26fd187ed94f"
+ },
+ "kt17_plugin.py:qdkt": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 1.1920928955078125e-07,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.4962192475795746,
+     "ext": 0.4962192475795746,
+     "full": 0.4962192475795746
+    },
+    "199": {
+     "cut": 0.5232952237129211
+    },
+    "2": {
+     "cut": 0.48636502027511597,
+     "ext": 0.48636502027511597,
+     "full": 0.48636502027511597
+    }
+   }
+  },
+  "executed_sha256": "ee68a57dedf370e5128ec870d2eb7b3115f1c3c58931eaf5abc8c6bdd1b667ed",
+  "script_sha256": "0ab16ea1fc0d5d728d9ecb6a04a7d9e43679c4b30d2ea6889d7e26fd187ed94f"
+ },
+ "kt17_plugin.py:simplekt": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.4943903684616089,
+     "ext": 0.4943903684616089,
+     "full": 0.4943903684616089
+    },
+    "199": {
+     "cut": 0.5029964447021484
+    },
+    "2": {
+     "cut": 0.5216748714447021,
+     "ext": 0.5216748714447021,
+     "full": 0.5216748714447021
+    }
+   }
+  },
+  "executed_sha256": "ee68a57dedf370e5128ec870d2eb7b3115f1c3c58931eaf5abc8c6bdd1b667ed",
+  "script_sha256": "0ab16ea1fc0d5d728d9ecb6a04a7d9e43679c4b30d2ea6889d7e26fd187ed94f"
+ },
+ "kt17_plugin.py:sparsekt": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.48900073766708374,
+     "ext": 0.48900073766708374,
+     "full": 0.48900073766708374
+    },
+    "199": {
+     "cut": 0.5047553181648254
+    },
+    "2": {
+     "cut": 0.5217280983924866,
+     "ext": 0.5217280983924866,
+     "full": 0.5217280983924866
+    }
+   }
+  },
+  "executed_sha256": "ee68a57dedf370e5128ec870d2eb7b3115f1c3c58931eaf5abc8c6bdd1b667ed",
+  "script_sha256": "0ab16ea1fc0d5d728d9ecb6a04a7d9e43679c4b30d2ea6889d7e26fd187ed94f"
+ }
+}

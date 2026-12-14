@@ -1,0 +1,4 @@
+# Paper 1 v2.4: corrected X1 Best-LR+ retry (supersedes receipt_x1retry_manifest.txt 53435c01 for these two files; first submission 14228575 refused all 30 tasks before running, no outputs).
+# Format: SHA-256, two spaces, repository path. Unchanged from 53435c01: capture_addendum.py e072b040, freeze_time.py 672dba39, write_attest.py db642832.
+f6d6126ec48002ee6b6cbf79ea30fc08731061cca3407674564323e7e4e0e827  checks/x1_bestlr_retry.sbatch
+28f889d5e0fd94e28b3d1d0b2efc16dfac2af5962760d94ead62bc22b00046ab  checks/test_x1_retry.py

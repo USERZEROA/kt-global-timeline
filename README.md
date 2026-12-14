@@ -91,7 +91,22 @@ The one-sided as-of audit in the paper's Appendix B used the probe's `ASOF_BLOCK
 
 See [results/README.md](results/README.md) for the frozen analysis outputs behind the paper's numbers.
 
-The confirmatory hypotheses of the paper's Appendix C are made precise in [ADDENDUM_v2.md](ADDENDUM_v2.md), committed before the corresponding results were analysed. [ADDENDUM_v2_1.md](ADDENDUM_v2_1.md) adds a seed-0 filter, two checks in the analysis scripts and four secondary analyses, also before those results were analysed. [ADDENDUM_v2_2.md](ADDENDUM_v2_2.md) adds the code that computes H4, H5, H6 and the secondary analyses, the decision rule of each hypothesis and the commands of the registered runs. [ADDENDUM_v2_3.md](ADDENDUM_v2_3.md), [ADDENDUM_v2_3b.md](ADDENDUM_v2_3b.md) and [ADDENDUM_v2_3c.md](ADDENDUM_v2_3c.md) are English versions of three dated addenda that register the design and code of further experiments (section 13 of Addendum v2.2); the SHA-256 of each stamped original is in its header.
+The confirmatory hypotheses of the paper's Appendix C are made precise in [ADDENDUM_v2.md](ADDENDUM_v2.md), committed before the corresponding results were analysed. [ADDENDUM_v2_1.md](ADDENDUM_v2_1.md) adds a seed-0 filter, two checks in the analysis scripts and four secondary analyses, also before those results were analysed. [ADDENDUM_v2_2.md](ADDENDUM_v2_2.md) adds the code that computes H4, H5, H6 and the secondary analyses, the decision rule of each hypothesis and the commands of the registered runs. [ADDENDUM_v2_3.md](ADDENDUM_v2_3.md), [ADDENDUM_v2_3b.md](ADDENDUM_v2_3b.md) and [ADDENDUM_v2_3c.md](ADDENDUM_v2_3c.md) are English versions of three dated addenda that register the design and code of further experiments (section 13 of Addendum v2.2); the SHA-256 of each stamped original is in its header. [ADDENDUM_v2_4a.md](ADDENDUM_v2_4a.md) and [ADDENDUM_v2_4.md](ADDENDUM_v2_4.md) register the code of the v2 analysis: scripts, fixtures, run definitions and registration tables, each with its SHA-256. [ADDENDUM_v2_5.md](ADDENDUM_v2_5.md) adds the reporting rules of the last two review rounds. [NOTES_2026-12-13.md](NOTES_2026-12-13.md) records the receipts, V2_FREEZE, the capture of the inputs and the other events of that day.
+
+## Registered v2 analysis
+
+The v2 analysis reads the predictions captured at V2_FREEZE, not new outputs of steps 3–5. Its runs are the rows of `registration/v24_runs.tsv` (Addendum v2.4, section 4). Each starts through `analysis/run_registered.py`, which checks the installed code, the receipts, the manifest and the binding before any prediction is read.
+
+| Step | Command | What it produces |
+|---|---|---|
+| 1 | `bash scripts/submit_v24.sh $KIT --dry-run` | command line and environment of every registered run |
+| 2 | `V2_FREEZE=... bash scripts/submit_v24.sh $KIT --submit` | outputs of runs A–F and of the v2.4 runs |
+| 3 | `python -I checks/audit_reads.py scan --config C.json --out AUDIT` and `python -I checks/failed_entries.py --manifest M.json --out FE`, then `python -I checks/verdicts_config.py --runs registration/v24_runs.tsv --repo . --work WORK --manifest M.json --failed-entries FE/failed_entries.json --audit-hits AUDIT/audit_hits.tsv` | the configuration of `verdicts.py`, `WORK/verdicts_config.json` |
+| 4 | `python -I analysis/verdicts.py WORK/verdicts_config.json verdicts.json` | verdicts of H1–H6, evidence labels and the title |
+| 5 | `python -I paper/gen_tables_v2.py verdicts.json <out_dir>` | v2 tables and macros |
+| 6 | `python -I paper/verify_claims_v2.py --tex main.tex --numbers numbers_v2.tex --verdicts verdicts.json` | check that every v2 number in the text comes from a macro |
+
+The checks of section 12 are in `checks/c12_*.py`; their results are in `registration/c12/`. The fixtures in `checks/test_*.py` use synthetic data only and need no download (Addendum v2.4, section 2.8).
 
 ## Repository layout
 
@@ -99,18 +114,22 @@ The confirmatory hypotheses of the paper's Appendix C are made precise in [ADDEN
 splits/       arm builders (make_gt, make_sub, make_variants, make_pg_learner_folds, make_school, make_extra_arms),
               AS2009 time order, pyKT config entries
 models/       tree probe (kt12b_generic -> kt14_pairs2 and its feature modules), pyKT wrapper (kt17_plugin),
-              CoKT re-implementation (kt17_cokt), Best-LR+ (kt25_bestlrplus), pyKT cache builder
+              CoKT re-implementation (kt17_cokt), Best-LR+ (kt25_bestlrplus) and its refit switch
+              (kt25_bestlrplus_fix), pyKT cache builder
 analysis/     paired analysis (gt_analyze3), rankings / horizon / controls (p1_rank_horizon), H5 pooling (h5_pool),
               pyKT fidelity check (pykt_fidelity, pykt_reference_auc.csv), title rule (title_rule),
-              school map (make_school_map) and school split summary;
+              school map (make_school_map) and school split summary; v2.4 statistics (paired_v24, paired_boot,
+              v24_io), verdicts and text rules, launcher (run_registered) and manifest guard;
               cluster/ holds the versions run on the cluster, byte for byte
 checks/       invariant checks for every arm, fixture tests of the analysis code and the title rule,
-              sealing and audit scripts, the scripts that wrote registration/, consistency check of Addendum v2.2
+              sealing and audit scripts, the scripts that wrote registration/, consistency check of Addendum v2.2;
+              v2.4 blinding, freeze, manifest and receipt scripts; checks of section 12 (c12_*)
 registration/ tables registered with Addendum v2.2 (eligibility, balance, H3 register, named cells,
-              clock evidence, equivalence bound, NeurIPS 2020 group link)
+              clock evidence, equivalence bound, NeurIPS 2020 group link); v2.4 run definitions and rosters
+              (v24_*), results of the section 12 checks (c12/), metadata tables (e18/), receipts
 paper/        table and macro generators, claim checks
 configs/      held-out schools of the AS2009 school split
-scripts/      numbered steps 00-07
+scripts/      numbered steps 00-07; submit_v24.sh for the registered v2 runs
 third_party/  the three local changes to pyKT; a note on the CoKT re-implementation
 results/      frozen analysis outputs
 ```

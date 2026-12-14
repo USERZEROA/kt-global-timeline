@@ -1,0 +1,7 @@
+check	granularity	benchmark	model	arm	q	fold	seed	R_draw	path	status	reason	evidence_sha256	check_script_sha256
+X3.fullpath	path		dkt	G2,PG2	70				kt17_more.py:dkt@b4e6e7988db72f55 (training step)	pass		b11431570f4a93cb023940274ce66277f78e409169611ba81fe6094507e900ea	b6f127e4d0656dbbf3816634c37538ca069a49590a30034e669e015bdc2467a9
+X3.fullpath	path		sakt	G2,PG2	70				kt17_more.py:sakt@b4e6e7988db72f55 (training step)	pass		b11431570f4a93cb023940274ce66277f78e409169611ba81fe6094507e900ea	b6f127e4d0656dbbf3816634c37538ca069a49590a30034e669e015bdc2467a9
+X3.fullpath	path	assist2017		G2	70				assist2017_gt70m2	pass		d6829f829aa32c73ca709ae3dcedf152597b8e653df2b4f3c4cea9cbd362f3a5	8e098d712dff7b1bc35f2077f578d0e83f42b826405cc314ed66fc524effad60
+X3.fullpath	path	assist2017		PG2	70				assist2017_pg70um2	pass		d6829f829aa32c73ca709ae3dcedf152597b8e653df2b4f3c4cea9cbd362f3a5	8e098d712dff7b1bc35f2077f578d0e83f42b826405cc314ed66fc524effad60
+X3.fullpath	path	nips_task34		G2	70				nips_task34_gt70m2	pass		f4aeaa49f698d385009e095ca84fb221a79c2540fde0aeb909d8f2a0961dd7d1	8e098d712dff7b1bc35f2077f578d0e83f42b826405cc314ed66fc524effad60
+X3.fullpath	path	nips_task34		PG2	70				nips_task34_pg70um2	pass		f4aeaa49f698d385009e095ca84fb221a79c2540fde0aeb909d8f2a0961dd7d1	8e098d712dff7b1bc35f2077f578d0e83f42b826405cc314ed66fc524effad60

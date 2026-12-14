@@ -1,0 +1,116 @@
+{
+ "kt17_more.py:dkt": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 1.1920928955078125e-07,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.4708334505558014,
+     "ext": 0.4708334505558014,
+     "full": 0.4708334505558014
+    },
+    "199": {
+     "cut": 0.561357319355011
+    },
+    "2": {
+     "cut": 0.5082963705062866,
+     "ext": 0.5082963705062866,
+     "full": 0.5082963705062866
+    }
+   }
+  },
+  "executed_sha256": "6b56949e757ddfae5a11d46ca792e794b964b74eccff6513c1364ce5d2f1d3ac",
+  "script_sha256": "b4e6e7988db72f552daca55cf13583f26e6032743eb482c4f8f0ff7e6aa37bbc"
+ },
+ "kt17_more.py:dtransformer": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 1.7881393432617188e-07,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.5551794171333313,
+     "ext": 0.5551794171333313,
+     "full": 0.5551794171333313
+    },
+    "199": {
+     "cut": 0.6201028227806091
+    },
+    "2": {
+     "cut": 0.5369805693626404,
+     "ext": 0.5369805693626404,
+     "full": 0.5369805693626404
+    }
+   }
+  },
+  "executed_sha256": "6b56949e757ddfae5a11d46ca792e794b964b74eccff6513c1364ce5d2f1d3ac",
+  "script_sha256": "b4e6e7988db72f552daca55cf13583f26e6032743eb482c4f8f0ff7e6aa37bbc"
+ },
+ "kt17_more.py:sakt": {
+  "12.1": {
+   "extra": 0,
+   "label_mismatch": 0,
+   "max_abs_diff": 1.7881393432617188e-07,
+   "missing": 0,
+   "n": 633,
+   "pass": true,
+   "permutation_keys_equal": true,
+   "permutation_max_abs_diff": 0.0
+  },
+  "12.4": {
+   "max_abs_diff": 0.0,
+   "pass": true,
+   "positions": [
+    2,
+    100,
+    199
+   ],
+   "preds": {
+    "100": {
+     "cut": 0.7904278635978699,
+     "ext": 0.7904278635978699,
+     "full": 0.7904278635978699
+    },
+    "199": {
+     "cut": 0.8042600750923157
+    },
+    "2": {
+     "cut": 0.8037198185920715,
+     "ext": 0.8037198185920715,
+     "full": 0.8037198185920715
+    }
+   }
+  },
+  "executed_sha256": "6b56949e757ddfae5a11d46ca792e794b964b74eccff6513c1364ce5d2f1d3ac",
+  "script_sha256": "b4e6e7988db72f552daca55cf13583f26e6032743eb482c4f8f0ff7e6aa37bbc"
+ }
+}

@@ -1,0 +1,51 @@
+check	granularity	benchmark	model	arm	q	fold	seed	R_draw	path	status	reason	evidence_sha256	check_script_sha256
+12.12	path	algebra2005		G	70				algebra2005_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	algebra2005		R	70			r70	algebra2005_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	algebra2005		R	70			r70b	algebra2005_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	algebra2005		R	70			r70c	algebra2005_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	algebra2005		S	70				algebra2005 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2009		G	70				assist2009_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2009		R	70			r70	assist2009_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2009		R	70			r70b	assist2009_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2009		R	70			r70c	assist2009_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2009		S	70				assist2009 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2012		G	70				assist2012_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2012		R	70			r70	assist2012_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2012		R	70			r70b	assist2012_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2012		R	70			r70c	assist2012_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2012		S	70				assist2012 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2017		G	70				assist2017_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2017		R	70			r70	assist2017_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2017		R	70			r70b	assist2017_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2017		R	70			r70c	assist2017_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	assist2017		S	70				assist2017 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	bridge2algebra2006		G	70				bridge2algebra2006_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	bridge2algebra2006		R	70			r70	bridge2algebra2006_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	bridge2algebra2006		R	70			r70b	bridge2algebra2006_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	bridge2algebra2006		R	70			r70c	bridge2algebra2006_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	bridge2algebra2006		S	70				bridge2algebra2006 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	ednet		G	70				ednet_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	ednet		R	70			r70	ednet_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	ednet		R	70			r70b	ednet_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	ednet		R	70			r70c	ednet_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	ednet		S	70				ednet train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	junyi2015		G	70				junyi2015_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	junyi2015		R	70			r70	junyi2015_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	junyi2015		R	70			r70b	junyi2015_r70b train_valid	not_applicable	arm not built for this benchmark		528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	junyi2015		R	70			r70c	junyi2015_r70c train_valid	not_applicable	arm not built for this benchmark		528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	junyi2015		S	70				junyi2015 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	nips_task34		G	70				nips_task34_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	nips_task34		R	70			r70	nips_task34_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	nips_task34		R	70			r70b	nips_task34_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	nips_task34		R	70			r70c	nips_task34_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	nips_task34		S	70				nips_task34 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	slepemapy		G	70				slepemapy_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	slepemapy		R	70			r70	slepemapy_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	slepemapy		R	70			r70b	slepemapy_r70b train_valid	not_applicable	arm not built for this benchmark		528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	slepemapy		R	70			r70c	slepemapy_r70c train_valid	not_applicable	arm not built for this benchmark		528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	slepemapy		S	70				slepemapy train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	xes3g5m		G	70				xes3g5m_gt70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	xes3g5m		R	70			r70	xes3g5m_r70 train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	xes3g5m		R	70			r70b	xes3g5m_r70b train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	xes3g5m		R	70			r70c	xes3g5m_r70c train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c
+12.12	path	xes3g5m		S	70				xes3g5m train_valid	pass			528b72d96292f9f61455a455ec8baa0d790d38a36b2d0e42fe631da1d5e9915c

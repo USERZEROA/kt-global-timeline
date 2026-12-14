@@ -1,0 +1,141 @@
+# Registered parameters of Addendum v2.2, section 8.7 (ADDENDUM_v2_2.md l.604-633, commit 9de01ea1),
+# with the per-run bootstrap sizes of section 9.4 (l.653-672) and the fixed lists of sections 4.1-4.6.
+#
+# Format: a subset of YAML in which every value is a JSON literal (number, "string", true, false, null,
+# [list], {object}); mappings use two-space indentation; comments start a line or follow "  # ".
+# analysis/params.py parses this subset without PyYAML and, where PyYAML is installed, checks that both
+# parsers agree. Do not use YAML-only syntax (anchors, block lists, unquoted strings).
+#
+# Units: "points" are AUC x 100 (ADDENDUM_v2_2.md l.5). Shares are fractions in [0, 1]. Tolerances under
+# tol are in AUC (identity) and in probability (invariance), as section 8.7 states them.
+# Owner: package A (spec analysis/v24_interfaces.md, S1). Values may change only by a registered text.
+
+schema: "S1/1"
+registered_in: "ADDENDUM_v2_2.md section 8.7, l.604-633"
+
+interval_level: 0.95  # l.608
+interval_method: "percentile"  # l.608: percentile of the bootstrap draws (numpy.percentile, default linear rule, as ci_v22)
+
+B:
+  two_level_h1_h4: 1000  # l.609: registered two-level intervals of H1-H4 and D
+  fold_paired: 1000  # l.609: fold-paired H1-H4, headline S-G (plain), headline S-PG
+  learner_item: 2000  # l.610: learner x item, school and class intervals; headline S-G learner x item paired
+  h5_lead_h6: 2000  # l.611: H5, first-week statistics, lead rule; H6 and every pair statistic
+  run_c_v21: 2000  # l.612: run C, learner bootstrap of the version 2.1 paths
+  mc_sensitivity: 20000  # l.613: Monte Carlo sensitivity (section 6.9)
+
+window:
+  days: 7  # l.614: first-week window [T, T + 7 days)
+  min_events: 2000  # l.614: scored events
+  min_learners: 50  # l.614: test learners
+
+stratified_cell:
+  min_events: 2000  # l.615: flagged below
+  min_learners: 50  # l.615: flagged below
+
+h4:
+  min: 10  # l.616: occurrences in the fold's G training rows
+  secondary_min: 100  # l.616: secondary analysis 20
+
+lead:
+  min_points: 1.0  # l.617: median at least +1.0 point (>=)
+  lower_above_points: 0.0  # l.617: lower end strictly above zero, in both versions
+
+m_points: 0.37  # l.618: equivalence bound m, points; registered readings need the interval inside (-m, +m)
+m_auc: 0.0037  # l.618: the same bound in AUC
+m_sensitivity_points: 1.0  # l.618: +-1.0 point, sensitivity only
+
+fidelity_margin_points: 1.5  # l.619: pyKT fidelity margin (0.015 AUC)
+
+cluster:
+  min: 10  # l.620: identified contributing clusters needed to interpret (>=)
+  sensitivity: 30  # l.620
+
+class_link_min: 0.99  # l.621: share of post-T scored events linked (>=)
+
+nan:
+  flag_share: 0.01  # l.622: a cell is flagged when n_nan / B > 0.01 (strictly above 1%)
+  rule: "dropped; flagged above 1%; bound sensitivity"  # l.622
+
+mc:
+  flag_se: 2.0  # l.623: flagged when |p_hat - 0.025| < 2 * SE (strict)
+  tail_target: 0.025  # l.623
+
+balance:
+  ratio_lo: 0.95  # l.624: per-fold position ratios in [0.95, 1.05] (closed)
+  ratio_hi: 1.05  # l.624
+  ks_max: 0.05  # l.624: largest ECDF difference of kept lengths at most 0.05 (<=)
+
+tol:
+  identity: 1.0e-8  # l.625: arithmetic identities, in AUC (1e-6 in points)
+  invariance: 1.0e-6  # l.626: invariance checks, in probability
+
+seeds_rule: "seed 0 for contrasts that involve PG or a new model; every seed present otherwise (Addendum v2.1)"  # l.627
+
+closure_utc: "2020-03-20T00:00:00Z"  # l.628: an event at the boundary is in the later segment
+closure_ms: 1584662400000  # l.628, the same instant in ms (p1_rank_horizon.py CLOSURE_MS default)
+
+strata:
+  time_days: [[0, 7], [7, 30], [30, null]]  # l.629: half-open [lo, hi), null = no upper end
+  row_history: [[1, 9], [10, 49], [50, null]]  # l.630: closed integer ranges of earlier positions in the row
+  exposure: [[0, 0], [1, 9], [10, null]]  # l.631: closed integer ranges of occurrences
+
+aa_flag: 0.10  # l.632: more than 10% of A/A intervals excluding zero (strict)
+
+freeze_cap: "2027-01-31 23:59 America/New_York"  # l.633, section 5.4
+
+# Per-run bootstrap sizes (section 9.4, l.659-670): third argument of the script, not section 8.7 values.
+runs:
+  A: {"script": "gt_analyze3.py", "q": "70", "argv_B": 1000}  # l.659
+  A2: {"script": "gt_analyze3.py", "q": "70", "argv_B": 1000, "CL_B": 2000}  # l.660
+  B: {"script": "gt_analyze3.py", "q": ["50", "60", "80", "90"], "argv_B": 1000}  # l.661
+  C: {"script": "p1_rank_horizon.py", "q": "70", "argv_B": 2000, "V22_B": 2000}  # l.662, l.670
+  D: {"script": "p1_rank_horizon.py", "q": "70", "argv_B": 500, "V22_B": 2000}  # l.664-667, l.670
+  E: {"script": "p1_rank_horizon.py", "q": ["50", "60", "70", "80", "90"], "argv_B": 500, "V22_B": 2000}  # l.663, l.670
+  F: {"script": "pykt_fidelity.py"}  # l.668
+
+# Fixed lists used by verdicts.py and the statistics (not section 8.7; sources given per key).
+lists:
+  benchmarks: ["assist2017", "nips_task34", "assist2009", "ednet", "algebra2005", "bridge2algebra2006", "assist2012", "xes3g5m", "junyi2015", "slepemapy"]  # sections 4.6, 15.1; title_rule.BENCHMARKS
+  main_benchmarks: ["assist2017", "algebra2005", "assist2009", "nips_task34", "ednet"]  # H1, the five main benchmarks of arXiv v1 (gt_analyze3.py DS order)
+  h1_models: ["dkt", "sakt", "dtransformer", "qdktb", "cokt"]  # l.156, l.199
+  h2_models: ["ours", "akt", "simplekt", "sparsekt", "qdkt", "dkt", "sakt", "dtransformer", "qdktb"]  # l.200 (probe = ours)
+  h2_benchmarks: ["junyi2015", "slepemapy"]  # l.157
+  h4_benchmarks: ["assist2017", "nips_task34"]  # l.159
+  h3_h4_h5_models: ["ours", "akt", "simplekt", "sparsekt", "qdkt", "dkt", "sakt", "dtransformer", "qdktb", "cokt", "bestlrplus"]  # l.132, l.171
+  original_models: ["ours", "akt", "simplekt", "sparsekt", "qdkt"]  # section 10.3: every seed; the probe and the four original sequence models
+  new_models: ["dkt", "sakt", "dtransformer", "qdktb", "cokt"]  # section 10.3: seed 0
+  headline_models: ["akt", "simplekt", "sparsekt", "dtransformer", "dkt", "sakt"]  # l.136
+  published_implementations: ["dkt", "sakt", "akt", "simplekt", "sparsekt", "dtransformer", "qdkt", "bestlrplus"]  # l.136
+  main25_models: ["ours", "akt", "simplekt", "sparsekt", "qdkt"]  # secondary 1, l.736: the 25 gaps of the main table (x main_benchmarks); rule 7, l.443
+  h6_benchmark: "nips_task34"  # l.183
+  h6_pairs: [["bestlrplus", "qdkt"], ["bestlrplus", "qdktb"]]  # l.161, l.183: Best-LR+ minus the comparison model
+  h5_benchmark: "assist2017"  # l.160
+  h5_required_cutoffs: ["50", "70", "80"]  # l.175, Table 6.3
+  registered_q: "70"  # sections 4-6
+  cutoffs: ["50", "60", "70", "80", "90"]  # section 6.3
+  named_benchmark: "assist2017"  # rule 2, l.433
+  title_min_pass: 6  # l.391 (also title_rule.MIN_PASS)
+
+_source:
+  interval_level: "ADDENDUM_v2_2.md l.608"
+  B: "ADDENDUM_v2_2.md l.609-613"
+  window: "ADDENDUM_v2_2.md l.614"
+  stratified_cell: "ADDENDUM_v2_2.md l.615"
+  h4: "ADDENDUM_v2_2.md l.616"
+  lead: "ADDENDUM_v2_2.md l.617"
+  m_points: "ADDENDUM_v2_2.md l.618, l.429"
+  fidelity_margin_points: "ADDENDUM_v2_2.md l.619"
+  cluster: "ADDENDUM_v2_2.md l.620"
+  class_link_min: "ADDENDUM_v2_2.md l.621"
+  nan: "ADDENDUM_v2_2.md l.622, section 6.8 l.371"
+  mc: "ADDENDUM_v2_2.md l.623, section 6.9 l.375"
+  balance: "ADDENDUM_v2_2.md l.624"
+  tol: "ADDENDUM_v2_2.md l.625-626"
+  seeds_rule: "ADDENDUM_v2_2.md l.627"
+  closure_utc: "ADDENDUM_v2_2.md l.628"
+  strata: "ADDENDUM_v2_2.md l.629-631"
+  aa_flag: "ADDENDUM_v2_2.md l.632"
+  freeze_cap: "ADDENDUM_v2_2.md l.633, l.220"
+  runs: "ADDENDUM_v2_2.md section 9.4, l.655-670"
+  lists: "ADDENDUM_v2_2.md sections 4.1-4.6, 5.1, 7 (line given per key)"

@@ -17,6 +17,10 @@ python -I gt_analyze3.py <kit> [q=70] [B=1000]
 Addendum v2.2 switches (all off by default; off = the version 2.1 code paths): EXTRA_DS, ONLY_DS, ASSERT_KEYS, H4,
 H4_UNSEEN, H4_DECOMP, DECOMP_CI, EXTRA_ARMS, OUT_SUFFIX, BESTLR, RETUNED, WITHIN_ITEM, CLUSTER_CI [CL_B, SCHOOL_MAP].
 See ADDENDUM_v2_2.md.
+Addendum v2.4 switch (off by default; off = no change to any output byte): FITDRAWS_OUT=<dir> [V24_RUN_ID,
+FITDRAWS_MASKS, FITDRAWS_BLOCKS] writes the per-fit draw cache read by paired_v24.py (analysis/v24_interfaces.md, S3);
+V24_REG_OUT=<file> writes S4 mirror records (v24.reg.*) of the registered H1-H3 cells and the v2 H4 interval, with the
+points and intervals of the JSON and the section 6.9 tail shares of the same draws.
 """
 import json
 import sys
@@ -68,6 +72,27 @@ SCHOOL_MAP = os.environ.get("SCHOOL_MAP", "")                                   
 assert all(c in ("item", "school") for c in CLUSTER), f"CLUSTER_CI: {CLUSTER}"
 assert "school" not in CLUSTER or SCHOOL_MAP, "CLUSTER_CI=school needs SCHOOL_MAP"
 V22_MODELS = (["bestlrplus"] if BESTLR else []) + RT_MODELS                         # read after every v2.1 model: the v2.1 stream is unchanged
+# ---- addendum v2.4: off by default; when set, the run also writes the per-fit draw cache and changes no other byte ----
+FITDRAWS_OUT = os.environ.get("FITDRAWS_OUT", "")                                   # directory of fitdraws__<run>__<ds>__<family>.npz/.json
+CLASS_MAP = os.environ.get("CLASS_MAP", "")                                         # with FITDRAWS_OUT: class families (analysis/make_class_map.py)
+FMETA = {}                                                                          # path -> (arm suffix, seed tag), filled only when FITDRAWS_OUT is set
+ROLE = {}                                                                           # path -> S8 role, filled only when FITDRAWS_OUT or V24_MANIFEST is set
+V24_REG_OUT = os.environ.get("V24_REG_OUT", "")                                     # S4 mirror records of the registered cells with their tail shares
+REG = []                                                                            # (ds, model, kind, name, draws), kept only when V24_REG_OUT is set
+GUARD = None                                                                        # V24_MANIFEST: every prediction file is read through the manifest guard (S8)
+if os.environ.get("V24_MANIFEST"):
+    import manifest_guard  # noqa: E402
+    GUARD = manifest_guard.from_env()
+    if RETUNED:                                                                     # the selection is an input as well
+        GUARD.read_bytes(RETUNED, None)
+
+
+def _src(path):
+    """addendum v2.4: the path itself (V24_MANIFEST unset), or the bytes read through the manifest guard"""
+    if GUARD is None:
+        return path
+    import io
+    return io.BytesIO(GUARD.read_bytes(path, None)[1])
 
 
 def rng_for(*parts):
@@ -136,6 +161,39 @@ def auc_b(order, s, y, lidx, W):
     return out
 
 
+@nb.njit(parallel=True, cache=True)
+def blocks_b(order, s, y, cls, lidx, W, K):
+    """addendum v2.4 (rule 3): pair blocks of one fit, index 0 with unit weights and 1..B under the learner weights: for
+    positive class i and negative class j, [.., i, j, 0] = weighted correctly ordered pairs (ties 1/2), [.., i, j, 1] =
+    weighted pairs; summed over the blocks they rebuild the weighted AUC of wauc"""
+    nB = W.shape[0]; n = len(order); out = np.zeros((nB + 1, K, K, 2))
+    for b in nb.prange(nB + 1):
+        w = np.ones(len(s)) if b == 0 else W[b - 1][lidx].astype(np.float64)
+        neg_below = np.zeros(K); wp = np.zeros(K); wn = np.zeros(K); tp = np.zeros(K); tn = np.zeros(K)
+        i = 0
+        while i < n:
+            j = i
+            tp[:] = 0.0; tn[:] = 0.0
+            while j < n and s[order[j]] == s[order[i]]:
+                e = order[j]
+                if y[e] > 0.5:
+                    tp[cls[e]] += w[e]
+                else:
+                    tn[cls[e]] += w[e]
+                j += 1
+            for a in range(K):
+                if tp[a] > 0:
+                    for c in range(K):
+                        out[b, a, c, 0] += tp[a] * (neg_below[c] + 0.5 * tn[c])
+            for c in range(K):
+                neg_below[c] += tn[c]; wp[c] += tp[c]; wn[c] += tn[c]
+            i = j
+        for a in range(K):
+            for c in range(K):
+                out[b, a, c, 1] = wp[a] * wn[c]
+    return out
+
+
 def files(ds, model, arm, f):
     """all replicate files (seeds, draws) of one model / arm / fold"""
     out = []
@@ -163,6 +221,11 @@ def files(ds, model, arm, f):
             p = next((c for c in cands if c.exists() and (FREEZE is None or c.stat().st_mtime < FREEZE)), None)
             if p:
                 out.append(p)
+            if p and (FITDRAWS_OUT or GUARD is not None):   # addendum v2.4: remember the replicate of each file
+                FMETA[p] = (suf, st)
+                ROLE[p] = {"benchmark": ds, "model_variant": model, "canonical_arm": {"std": "S", "gt": "G", "pgu": "PG", "pg": "PG_ROW", "r": "R", "p": "P",
+                           "lp": "LP", "v": "V"}.get(arm, arm), "q": None if arm == "std" else q, "fold": f, "seed": {"": 0, "_s1": 1, "_s2": 2}[st],
+                           "R_draw": suf[1:] if arm == "r" else None}
     return out
 
 
@@ -180,9 +243,9 @@ for ds in DS:
     info = kit / "pykt-toolkit" / "data" / f"{ds}_gt{q}" / "gt_info.json"
     if not info.exists():
         continue
-    T = json.load(open(info))["T"]
+    T = json.load(open(info) if GUARD is None else _src(info))["T"]
     src = kit / "ours_data" / ("assist2009_asof" if ds == "assist2009" else ds)
-    te = pd.read_csv(src / "test_sequences_quelevel.csv")
+    te = pd.read_csv(_src(src / "test_sequences_quelevel.csv"))
     col = "asof_time" if "asof_time" in te.columns else "timestamps"
     Tt = [np.array([float(v) for v in s.split(",")]) for s in te[col].astype(str)]
     Qt = [np.array([int(v) for v in s.split(",")]) for s in te["questions"].astype(str)]
@@ -201,7 +264,7 @@ for ds in DS:
         key = (arm, f)
         if key not in item_counts:
             d = kit / "pykt-toolkit" / "data" / (ds + ARMS[arm][0].format(f=f)) if arm != "std" else kit / "ours_data" / ds
-            tv = pd.read_csv(d / "train_valid_sequences_quelevel.csv", usecols=["fold", "questions"])
+            tv = pd.read_csv(_src(d / "train_valid_sequences_quelevel.csv"), usecols=["fold", "questions"])
             c = {}
             for fo, s in zip(tv["fold"], tv["questions"].astype(str)):
                 if fo == f:
@@ -219,7 +282,12 @@ for ds in DS:
 
     def load(path, f, m=None):
         if path not in cache:
-            A = np.load(path); ro, po = A[0].astype(np.int64), A[1].astype(np.int64)
+            if GUARD is None:
+                A = np.load(path)
+            else:                                          # addendum v2.4: the bytes used are the bytes whose SHA-256 was checked
+                import io
+                A = np.load(io.BytesIO(GUARD.read_bytes(path, ROLE[path])[1]))
+            ro, po = A[0].astype(np.int64), A[1].astype(np.int64)
             t = np.array([Tt[r][p_] for r, p_ in zip(ro, po)]); mk = t >= T
             ro, po, p, y = ro[mk], po[mk], A[2][mk].astype(np.float64), A[3][mk].astype(np.float64)
             k = ro * 1000 + po; o = np.argsort(k); ro, po, p, y, k = ro[o], po[o], p[o], y[o], k[o]
@@ -239,6 +307,8 @@ for ds in DS:
             o2 = np.argsort(p, kind="mergesort")
             cache[path] = {"p": p, "y": y, "q": qq, "li": li, "g": off[ro] + po, "pt": SG.wauc(o2, p, y, np.ones(len(y))),
                            "bv": auc_b(o2, p, y, li, W)}
+            if FITDRAWS_OUT:                               # addendum v2.4: event keys for the class and segment masks
+                cache[path]["ro"], cache[path]["po"] = ro, po
         return cache[path]
 
     # ---- addendum v2.2 helpers (used only when H4 or DECOMP_CI is set) ----
@@ -292,6 +362,8 @@ for ds in DS:
             for (f, _), x, s in zip(reps, L, masks):
                 n_ev[f] = int(s.sum()); n_l[f] = int(len(np.unique(x["li"][s]))); share.append(float(s.mean()))
         c, nn = ci_v22(100 * (v["std"][1] - v["gt"][1]))
+        if V24_REG_OUT and name == "h4" and H4_MIN == 10:                  # addendum v2.4: keep the draws for the mirror record
+            REG.append((ds, m, "h4", name, 100 * (v["std"][1] - v["gt"][1])))
         return {"statistic": name, "min_occurrences": H4_MIN, "folds": folds, "replicates": nrep, "std": 100 * v["std"][0],
                 "gt": 100 * v["gt"][0],
                 "value": 100 * (v["std"][0] - v["gt"][0]), "ci": c, "boot_nan": nn, "share_of_events": float(np.mean(share)),
@@ -311,6 +383,8 @@ for ds in DS:
         out["D"] = out["later_time"] - out["less_data"]
         for name, vec in (("later_time", lt), ("less_data", ld), ("D", lt - ld)):
             out[name + "_ci"], out[name + "_boot_nan"] = ci_v22(100 * vec)
+        if V24_REG_OUT and M == "r":                       # addendum v2.4: keep the D draws for the mirror record
+            REG.append((ds, m, "decomp", "r", 100 * (lt - ld)))
         return out
 
     def within_item(m, avail):
@@ -340,7 +414,7 @@ for ds in DS:
         cl["WI"] = np.random.default_rng([2026, 24]).multinomial(len(post_items), np.full(len(post_items), 1.0 / len(post_items)),
                                                                  size=CL_B).astype(np.int32)
         if "school" in CLUSTER:
-            smap = pd.read_csv(SCHOOL_MAP, dtype=str); smap = smap[smap["dataset"] == ds]
+            smap = pd.read_csv(_src(SCHOOL_MAP), dtype=str); smap = smap[smap["dataset"] == ds]
             if len(smap):
                 sch = dict(zip(smap["uid"], smap["school"]))
                 lab = [sch.get(str(u), f"none:{u}") for u in ul]       # a learner without a school is a cluster of its own
@@ -416,6 +490,126 @@ for ds in DS:
             out[name + "_ci"], out[name + "_boot_nan"] = ci_v22(100 * vec)
         return out
 
+    fd = {}
+
+    def v24_fitdraws(m, avail):
+        """addendum v2.4 (S3): for every replicate file of this model, the point AUC and the B draws under the learner
+        weights of this run (family v21: W; learner_item: CL draws; school: school draws) on each mask; reads only the
+        files and the cache that the version 2.1 paths already loaded, and draws no random number"""
+        import v24_io as V
+        import paired_boot as PB
+        if not fd:
+            rid = os.environ.get("V24_RUN_ID") or f"gt3_q{q}{OUT_SUFFIX}"
+            tl = PB.sha256_learners(ul)
+            fd["v21"] = (V.FitdrawsWriter(FITDRAWS_OUT, rid, ds, "v21", B, PB.sha256_array(W), tl), None)
+            if "WL" in cl:
+                fd["learner_item"] = (V.FitdrawsWriter(FITDRAWS_OUT, rid, ds, "learner_item", CL_B,
+                                                       PB.sha256_array(cl["WL"]), tl), "item")
+                fd["learner_item"][0].extra = {"item_draw_sha256": PB.sha256_array(cl["WI"]), "n_items": int(len(cl["items"]))}
+            if "WSL" in cl:
+                fd["school"] = (V.FitdrawsWriter(FITDRAWS_OUT, rid, ds, "school", CL_B, PB.sha256_array(cl["WSL"]), tl), "school")
+                fd["school"][0].extra = {"school_info": cl["school_info"]}
+            for w_, _ in fd.values():
+                w_.extra.update({"T": T, "q": q, "arms": {a: ARMS[a] for a in ARMS}, "seeds": list(SEEDS),
+                                 "script": "gt_analyze3.py"})
+            fd["occ"] = {}
+            fd["sch"] = None
+            if CLASS_MAP:                                  # section 6.7 classes: one class draw shared by every version
+                cm = pd.read_csv(_src(CLASS_MAP), dtype=str, keep_default_na=False); cm = cm[cm["dataset"] == ds]
+                if len(cm):
+                    modal = {}
+                    for u_, mc_ in zip(cm["uid"], cm["modal_class"]):
+                        if mc_:
+                            modal[u_] = mc_
+                    lmod = [modal.get(str(u), f"none:{u}") for u in ul]
+                    ev_cls = {int(r_) * 1000 + int(p_): c_ for r_, p_, c_ in zip(cm["row"], cm["pos"], cm["class"]) if c_}
+                    classes = sorted(set(lmod) | set(ev_cls.values())); cix = {c_: i for i, c_ in enumerate(classes)}
+                    WC = PB.class_weights(ds, "class_modal", len(classes), CL_B); lm_idx = np.array([cix[c_] for c_ in lmod], np.int64)
+                    fd["cls"] = {"WM": WC[:, lm_idx], "WC": WC, "WL": PB.learner_weights(ul, CL_B, "cl_learner"), "cix": cix,
+                                 "ev": ev_cls, "lmod": np.array(lmod, dtype=object), "lm_idx": lm_idx, "classes": classes}
+                    for fam_ in ("class_modal", "class_actual", "class_actual_modal"):
+                        fd[fam_] = (V.FitdrawsWriter(FITDRAWS_OUT, rid, ds, fam_, CL_B, PB.sha256_array(fd["cls"]["WL"] if fam_ == "class_actual" else fd["cls"]["WM"]), tl), fam_)
+                        fd[fam_][0].extra = {"T": T, "q": q, "arms": {a: ARMS[a] for a in ARMS}, "seeds": list(SEEDS), "script": "gt_analyze3.py",
+                                             "class_draw_sha256": PB.sha256_array(WC), "n_classes": len(classes), "class_map_sha256": V.file_sha256(CLASS_MAP)}
+            if "WSL" in cl:
+                smap = pd.read_csv(_src(SCHOOL_MAP), dtype=str); smap = smap[smap["dataset"] == ds]
+                sch = dict(zip(smap["uid"], smap["school"])); fd["sch"] = np.array([sch.get(str(u), "") for u in ul], dtype=object)
+        masks = [k for k in os.environ.get("FITDRAWS_MASKS", "post,h4_10,occ_0,occ_10_99,occ_100p").split(",") if k]
+        blk_arms = [k for k in os.environ.get("FITDRAWS_BLOCKS", "std,gt").split(",") if k]
+        canon = {"std": "S", "gt": "G", "pgu": "PG", "pg": "PG_ROW", "r": "R", "p": "P", "lp": "LP", "v": "V"}
+        for a in ARMS:
+            for f in range(5):
+                for p_ in avail[a][f]:
+                    x = load(p_, f, m); suf, st = FMETA[p_]; suf = suf.format(f=f)
+                    seed = {"": 0, "_s1": 1, "_s2": 2}[st]; rdraw = suf[1:] if a == "r" else None
+                    if f not in fd["occ"]:
+                        c_ = counts("gt", f); o_ = np.zeros(max(c_) + 1 if c_ else 1, np.int64)
+                        for k_, v_ in c_.items():
+                            o_[k_] = v_
+                        fd["occ"][f] = o_
+                    ctx = {"T": T, "occ": fd["occ"][f]}; sha = V.file_sha256(p_)
+                    xm = {"t": np.full(len(x["y"]), float(T)), "q": x["q"], "y": x["y"]}   # every loaded event is post-T
+                    if "ro" in x:
+                        xm["t"] = np.array([Tt[r_][p_] for r_, p_ in zip(x["ro"], x["po"])])
+                    if "cls" in fd:
+                        C_ = fd["cls"]; k_ev = x["ro"] * 1000 + x["po"]
+                        ecls = np.array([C_["cix"][C_["ev"].get(int(k_), C_["lmod"][l_])] for k_, l_ in zip(k_ev, x["li"])], np.int64)
+                    for fam, (wr, kind) in ((k_, v_) for k_, v_ in fd.items() if k_ not in ("occ", "sch", "cls")):
+                        fam_masks = [k for k in masks if k in ("post", "h4_10")] + (["seg_pre", "seg_post"] if fam.startswith("class") else [])
+                        for mk in (masks if fam == "v21" else fam_masks):
+                            s_ = np.ones(len(x["y"]), bool) if mk == "post" else V.mask(mk, xm, ctx)
+                            p2, y2, l2 = x["p"][s_], x["y"][s_], x["li"][s_]
+                            o = np.argsort(p2, kind="mergesort")
+                            if fam == "v21" and mk == "post":
+                                pt, bv = x["pt"], x["bv"]
+                            else:
+                                pt = SG.wauc(o, p2, y2, np.ones(len(y2)))
+                                if kind is None:
+                                    bv = auc_b(o, p2, y2, l2, W)
+                                elif kind == "item":
+                                    bv = auc_b2(o, p2, y2, l2, cl["WL"], np.searchsorted(cl["items"], x["q"][s_].astype(np.int64)), cl["WI"])
+                                elif kind == "school":
+                                    bv = auc_b(o, p2, y2, l2, cl["WSL"])
+                                elif kind == "class_modal":
+                                    bv = auc_b(o, p2, y2, l2, fd["cls"]["WM"])
+                                elif kind == "class_actual":
+                                    bv = auc_b2(o, p2, y2, l2, fd["cls"]["WL"], ecls[s_], fd["cls"]["WC"])
+                                else:                       # class_actual_modal (sensitivity): modal-class times answer-class multiplicity
+                                    bv = auc_b2(o, p2, y2, l2, fd["cls"]["WM"], ecls[s_], fd["cls"]["WC"])
+                            cnt = {"n_events": int(s_.sum()), "n_pos": int((y2 > 0.5).sum()), "n_neg": int((y2 <= 0.5).sum()),
+                                   "n_learners": int(len(np.unique(l2)))}
+                            if kind == "school":                # section 6.7: identified contributing schools in this mask
+                                lab = fd["sch"][np.unique(l2)]
+                                cnt.update({"n_clusters": int(len({v_ for v_ in lab if v_})), "n_learners_without_school": int(sum(1 for v_ in lab if not v_)),
+                                            "n_events_without_school": int(sum(1 for v_ in fd["sch"][l2] if not v_))})
+                                if cnt["n_clusters"] < 30:          # leave one identified school out: point AUC per school
+                                    le = fd["sch"][l2]; loo = {}
+                                    for sc_ in sorted({v_ for v_ in lab if v_}):
+                                        k2 = le != sc_; o3 = np.argsort(p2[k2], kind="mergesort")
+                                        v3 = SG.wauc(o3, p2[k2], y2[k2], np.ones(int(k2.sum())))
+                                        loo[str(sc_)] = None if not np.isfinite(v3) else float(v3)
+                                    cnt["loo_points"] = loo
+                            if kind is not None and kind.startswith("class"):   # section 6.7: contributing classes in this mask
+                                lab = fd["cls"]["lm_idx"][l2] if kind == "class_modal" else ecls[s_]
+                                cnt.update({"n_clusters": int(len(np.unique(lab))), "n_learners_without_school": 0, "n_events_without_school": 0})
+                                if cnt["n_clusters"] < 30:
+                                    loo = {}
+                                    for c_ in np.unique(lab):
+                                        k2 = lab != c_; o3 = np.argsort(p2[k2], kind="mergesort")
+                                        v3 = SG.wauc(o3, p2[k2], y2[k2], np.ones(int(k2.sum())))
+                                        loo[fd["cls"]["classes"][int(c_)]] = None if not np.isfinite(v3) else float(v3)
+                                    cnt["loo_points"] = loo
+                            blk = None
+                            if fam == "v21" and mk == "post" and a in blk_arms:
+                                cls = V.exposure_class(fd["occ"][f], x["q"])
+                                blk = blocks_b(o, p2, y2, cls, l2, W, 3)
+                            wr.add(m, canon.get(a, a), q, f, seed, rdraw, mk, np.concatenate([[pt], bv]), cnt, "", sha, blocks=blk)
+
+    def v24_close():
+        for k_, v_ in fd.items():
+            if k_ not in ("occ", "sch", "cls"):
+                v_[0].close()
+
     res = {"T": T, "models": {}}
     print(f"\n=== {ds} (q={q}%, T={T:.0f}); post-T test events; AUC x100; 95% two-level bootstrap (learners x replicates, B={B})")
     for m in list(CROSS) + SEQ + V22_MODELS:
@@ -441,6 +635,8 @@ for ds in DS:
                 return pts.mean(), bv[pick, np.arange(B)[:, None]].mean(1)
             p1, v1 = arm_vec(a1); p2, v2 = arm_vec(a2)
             d = v1 - v2
+            if V24_REG_OUT and f"{a1}-{a2}" in ("std-pgu", "std-gt"):   # addendum v2.4: keep the draws for the mirror record
+                REG.append((ds, m, "contrast", f"{a1}-{a2}", 100 * d))
             rm["contrasts"][f"{a1}-{a2}"] = {"folds": folds, "value": 100 * float(p1 - p2),
                                              "ci": [100 * float(np.percentile(d, 2.5)), 100 * float(np.percentile(d, 97.5))]}
         if H4:                                             # addendum v2.2 (b)
@@ -484,6 +680,8 @@ for ds in DS:
             if vals["std"] and vals["gt"]:
                 hist[name] = {"std": 100 * float(np.mean(vals["std"])), "gt": 100 * float(np.mean(vals["gt"])), "delta": 100 * float(np.mean(vals["std"]) - np.mean(vals["gt"]))}
         rm["cold_start"] = strat; rm["history_length"] = hist
+        if FITDRAWS_OUT:                                   # addendum v2.4 (S3): no effect on the outputs above
+            v24_fitdraws(m, avail)
         rm["event_overlap_with_first_model"] = float(np.mean([v for (mm, ff), v in overlap.items() if mm == m])) if any(mm == m for mm, _ in overlap) else None
         if rm["arms"]:
             res["models"][m] = rm
@@ -513,7 +711,46 @@ for ds in DS:
                 print(f"      within-item AUC: std {h['std']:.2f} gt {h['gt']:.2f} gap {h['value']:+.2f} {fmt_ci(h['ci'])}")
             for kind, d in ((k_, v_) for k_, v_ in (rm.get("clustered") or {}).items() if k_ in ("item", "school") and v_):
                 print(f"      {kind}-clustered intervals (B={CL_B}): " + "; ".join(f"{c} {fmt_ci(v['ci'])}" for c, v in d.items()))
+    if FITDRAWS_OUT and fd:                                # addendum v2.4
+        v24_close()
     out_all[ds] = res
+if V24_REG_OUT:                                            # addendum v2.4: S4 mirror records (A-R2), no other output changes
+    import v24_schema as SC_
+    import paired_boot as PB_
+    recs = []
+    sid = {("contrast", "std-pgu"): ("v24.reg.h1", ["S", "PG"], "S-PG", "post", "registered", "10.1", "auc_diff"),
+           ("contrast", "std-gt"): ("v24.reg.h2", ["S", "G"], "S-G", "post", "registered", "4.3", "auc_diff"),
+           ("decomp", "r"): ("v24.reg.h3", ["S", "R", "G"], "D=2R-S-G", "post", "registered", "4.3", "diff_of_diffs"),
+           ("h4", "h4"): ("v24.reg.h4v2", ["S", "G"], "S-G", "h4_10", "v2", "6.2", "auc_diff")}
+    for ds_, m_, kind_, name_, dr in REG:
+        rm_ = out_all[ds_]["models"].get(m_)
+        if rm_ is None:
+            continue
+        if kind_ == "contrast":
+            src = rm_["contrasts"][name_]; pt, ci = src["value"], src["ci"]; folds_ = src["folds"]
+        elif kind_ == "decomp":
+            src = rm_["decomposition"]["r"]; pt, ci = src["D"], src["D_ci"]; folds_ = src["folds"]
+        else:
+            src = rm_["h4_seen"]; pt, ci = src["value"], src["ci"]; folds_ = src["folds"]
+        st_, arms_, con_, mk_, ver_, sec_, kd_ = sid[(kind_, name_)]
+        smy = PB_.summarize(dr, kd_, direction=None if st_ == "v24.reg.h3" else 1, point=pt)   # H1, H2, H4: "above zero"
+        r_ = {"schema": "S4/1", "stat_id": st_, "section": sec_, "run_id": os.environ.get("V24_RUN_ID") or f"gt3_q{q}{OUT_SUFFIX}",
+              "benchmark": ds_, "q": q, "models": [m_], "arms": arms_, "contrast": con_, "mask": mk_, "version": ver_,
+              "seed_set": "s0" if SEEDS == ("",) else "all", "point": pt, "ci_level": 0.95, "folds": list(folds_), "seeds": None,
+              "counts": {}, "inputs": [], "rng": {"learner_family": "v21", "stream_root": "default_rng(2026) and the v2.2 streams"},
+              "units": "points", "passes_rule": None, "evaluable": pt is not None and ci is not None and ci[0] is not None
+              and all(np.isfinite([pt, ci[0], ci[1]])),
+              "reason": None, "reason_detail": None, "extra": {"source": f"gt_paired3_q{q}{OUT_SUFFIX}.json", "ci_from_json": True}}
+        r_.update({k_: smy[k_] for k_ in ("B", "n_valid", "n_nan", "nan_flag", "nan_bound_ci", "tail_share", "tail_direction", "mc_se", "mc_flag")})
+        r_["ci"] = list(ci) if r_["evaluable"] else None
+        if not r_["evaluable"]:
+            r_.update({"reason": "undefined_point", "reason_detail": "point or interval of the JSON is missing or not finite", "point": None, "B": 0, "n_valid": 0, "n_nan": 0, "nan_flag": False,
+                       "nan_bound_ci": None, "tail_share": None, "mc_se": None, "mc_flag": None})
+        r_["record_key"] = SC_.record_key(r_)
+        recs.append(r_)
+    SC_.dump_json(SC_.records_file(recs[0]["run_id"] if recs else "gt3", recs, {"script": "gt_analyze3.py"}), V24_REG_OUT)
+if GUARD is not None:                                      # addendum v2.4: files read = the run's expected entries, before the JSON
+    GUARD.finish()
 (R / "gt").mkdir(exist_ok=True)
 json.dump(out_all, open(R / "gt" / f"gt_paired3_q{q}{OUT_SUFFIX}.json", "w"), indent=1)
 print("\nGT_ANALYZE3_DONE")

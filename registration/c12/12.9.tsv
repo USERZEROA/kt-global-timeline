@@ -1,0 +1,3 @@
+check	granularity	benchmark	model	arm	q	fold	seed	R_draw	path	status	reason	evidence_sha256	check_script_sha256
+12.9	path		dkt						kt17_more.py@663c335378034b8d	pass		785ff3066408c5aeda354f84dd333601801e38885fa1bf310bcaa46cb82eb695	301d06ab0a156a4d0baabc9efc155ca59bb21e7cef0def596e417bfabd1bfa50
+12.9	path		sakt						kt17_more.py@663c335378034b8d	pass		785ff3066408c5aeda354f84dd333601801e38885fa1bf310bcaa46cb82eb695	301d06ab0a156a4d0baabc9efc155ca59bb21e7cef0def596e417bfabd1bfa50
