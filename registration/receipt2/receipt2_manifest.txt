@@ -1,0 +1,10 @@
+# Second receipt of Addendum v2.2 (section 1.6, step 5): the input manifest and its companions, the digest
+# of the first receipt (and of the v2.4a receipt), and the final registered-analysis manifest.
+# Format: SHA-256, two spaces, file name (the files are kept next to this list).
+b0d4d0590e2b25cd331880704dc4ec181e2add8c7fbb1fe34ed9a4a0eba20a9d  manifest_v2freeze.json
+a9f2bd13253ed5ffe92a5e6818aef2ab075ce367b5d4865ba23b4a2f270914b8  binding.json
+0fb8075940ffdcdcdfbde21f7e0664618e4ddc37cf60225e21cbea83db7da00c  manifest_p1x.json
+1361cc4177eacac269096521e5688d88e1dae70587d92899796540e94fe607fe  manifest_postfreeze.json
+304a5eba4ffbe18fe37a2d73d7042905d22013ed9846c56a219b4d6732c1fa01  manifest_job.json
+d275dbad11f973491c6e11aeda37f6646776bf17b1ccf9b145d54d2c1b1c26e2  receipt1_digest.txt
+345b6f702010e85aa0bea49513c147e7ed9bf659c41f8db42015de969ca55ea5  registered_analysis_manifest.tsv
